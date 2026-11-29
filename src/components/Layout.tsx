@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import SketchIcon from './artwork/SketchIcon';
+import Wordmark from './artwork/Wordmark';
 import { resumeData } from '../data/resume';
 import { cn } from '../lib/utils';
 import { useFirebaseHealth } from '../hooks/useFirebaseHealth';
@@ -99,13 +100,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-[#fafafa]/90 backdrop-blur-xl dark:border-slate-800/70 dark:bg-[#0b0f19]/90">
         <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          {/* Wordmark (brand kit, 28 Nov): "Mike" in Figtree Black, closed by the amber full stop. */}
+          {/* Wordmark (Mike, 29 Nov): underline lifting into the amber full stop. */}
           <Link
             to="/"
             aria-label={`${resumeData.name}, home`}
-            className="flex items-baseline text-2xl font-black tracking-[-0.045em] text-brand transition-opacity hover:opacity-80 dark:text-[#5b84ff]"
+            className="flex items-center transition-opacity hover:opacity-80"
           >
-            Mike<span className="text-amber-500 dark:text-amber-400">.</span>
+            <Wordmark height={46} />
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

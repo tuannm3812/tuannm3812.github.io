@@ -5,6 +5,14 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 29 November 2026 — Wordmark: underline into the full stop
+
+Of five creative takes on "Mike.", Mike chose option 2: one blue underline under
+the name that lifts into the amber full stop (`src/components/artwork/Wordmark.tsx`).
+He considered an amber dot on the "i" and chose the full stop instead, which
+keeps the wordmark and the tn favicon one family and stays clear of
+liwang.design's dot-on-i logo. Do not move the dot onto the i.
+
 ## 28 November 2026 — Personal logo and a cleaner layout (mock, awaiting review)
 
 Inspired by liwang.design (borrowing the approach, not the look). Mike chose a
