@@ -45,7 +45,8 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
   // not day-to-day progress (Mike, 21 Nov).
   'Sydney Transit Live Lakehouse': {
     title: 'Sydney Transit Lakehouse',
-    description: "Collects Sydney's live bus, train and metro feeds into a lakehouse.",
+    description:
+      "Collects Sydney's live bus, train, metro, light rail and ferry feeds into a lakehouse.",
     tags: ['Lakehouse', 'Big Data', 'Python'],
   },
   // Flagship, nearly complete (Mike, 21 Nov). Private repo.

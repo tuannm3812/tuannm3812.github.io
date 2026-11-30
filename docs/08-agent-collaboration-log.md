@@ -39,6 +39,25 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-01 - Claude Code (site title and description)
+
+**Branch:** `claude/project-thread-0b66ka`
+**Scope:** Match the site's title and descriptions to Mike's refreshed LinkedIn positioning (Applied AI Engineer).
+
+**Changed**
+
+- Home route title is now "Tuan Nguyen | Applied AI Engineer", and the "Senior Data Professional ... MLOps" description was replaced, in `src/data/routeMeta.ts`, `index.html` (title, meta, Open Graph, Twitter, JSON-LD `jobTitle`) and `metadata.json`.
+- Transit lakehouse copy names all five modes the collector covers (buses, trains, metro, light rail and ferries): `projectCards.ts`, `resume.ts`, `scripts/resume/resume.html`, and the re-rendered `public/assets/tuan-nguyen-resume.pdf` (still 2 pages, no phone).
+
+**Verified**
+
+- `npm run check`; `dist/index.html` carries the new title and Open Graph description.
+
+**Open / Handoff**
+
+- Other route descriptions (Contact, Blog) still mention MLOps. They were left as they are.
+- Cached link previews on LinkedIn and other sites refresh only when re-scraped (for example with LinkedIn Post Inspector).
+
 ## 2026-11-24 - Claude Code (Home gallery and closing band)
 
 **Branch:** `claude/project-thread-6dmp83`

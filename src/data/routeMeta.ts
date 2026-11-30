@@ -16,9 +16,9 @@ export interface RouteMeta {
 export const staticRoutes: RouteMeta[] = [
   {
     path: '/',
-    title: 'Tuan Nguyen | ML & Engineering',
+    title: 'Tuan Nguyen | Applied AI Engineer',
     description:
-      'Personal portfolio of Tuan Nguyen (Mike), Senior Data Professional specializing in Machine Learning, Data Engineering, and MLOps.',
+      'Portfolio of Tuan Nguyen (Mike), an AI builder and Applied AI / ML engineer in Sydney: LLM agents, RAG, evaluation and live data pipelines, with code, posters and demos.',
   },
   {
     path: '/experience',
