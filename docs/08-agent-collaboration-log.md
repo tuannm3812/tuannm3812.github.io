@@ -47,6 +47,7 @@ what should not be touched.
 **Changed**
 
 - Home route title is now "Tuan Nguyen | Applied AI Engineer", and the "Senior Data Professional ... MLOps" description was replaced, in `src/data/routeMeta.ts`, `index.html` (title, meta, Open Graph, Twitter, JSON-LD `jobTitle`) and `metadata.json`.
+- Transit lakehouse copy names all five modes the collector covers (buses, trains, metro, light rail and ferries): `projectCards.ts`, `resume.ts`, `scripts/resume/resume.html`, and the re-rendered `public/assets/tuan-nguyen-resume.pdf` (still 2 pages, no phone).
 
 **Verified**
 
