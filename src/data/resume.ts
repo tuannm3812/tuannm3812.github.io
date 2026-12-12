@@ -256,7 +256,7 @@ export const resumeData: ResumeData = {
       impact: 'Live lakehouse on Transport for NSW real-time feeds',
       stack: ['Python', 'AWS EC2', 'Docker', 'Apache Iceberg', 'DuckDB', 'dbt'],
       points: [
-        'Building a live lakehouse on Transport for NSW real-time feeds: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
+        'Building a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
         'Designed to show which scheduled services never ran and where buses bunch, through dbt marts, a public dashboard and a text-to-SQL analyst.',
       ],
     },
