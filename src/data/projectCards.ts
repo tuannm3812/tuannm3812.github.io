@@ -49,7 +49,8 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
       "Collects Sydney's live bus, train, metro, light rail and ferry feeds into a lakehouse.",
     tags: ['Lakehouse', 'Big Data', 'Python'],
   },
-  // Flagship, nearly complete (Mike, 21 Nov). Private repo.
+  // Flagship (Mike, 21 Nov). Ball tracker passed its check and the match app is
+  // built (Dec). Private repo.
   Dinksight: {
     title: 'Dinksight',
     description: 'Turns pickleball doubles footage into court positions, movement and speed.',

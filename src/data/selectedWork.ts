@@ -84,7 +84,7 @@ export const selectedWork: SelectedWork[] = [
     id: 'transit-lakehouse',
     group: 'product',
     short: 'Transit Lakehouse',
-    label: 'Data Engineering · Live Public Transport',
+    label: 'Data Engineering · Live Dashboard',
     title: 'Sydney Transit Lakehouse',
     subtitle: 'Live feeds show where the timetable and the street disagree.',
     role: 'Data Engineer',
@@ -96,8 +96,9 @@ export const selectedWork: SelectedWork[] = [
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'Building toward a [[ghost-trip tracker]], a [[bunching radar]] and a public dashboard.',
+      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; a text-to-SQL analyst comes next.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
+    // TODO(Mike): add `demo:` with the public dashboard URL (live since 10 Dec).
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
   },
   {

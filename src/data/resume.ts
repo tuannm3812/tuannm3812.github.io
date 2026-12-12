@@ -256,8 +256,8 @@ export const resumeData: ResumeData = {
       impact: 'Live lakehouse on Transport for NSW real-time feeds',
       stack: ['Python', 'AWS EC2', 'Docker', 'Apache Iceberg', 'DuckDB', 'dbt'],
       points: [
-        'Building a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
-        'Designed to show which scheduled services never ran and where buses bunch, through dbt marts, a public dashboard and a text-to-SQL analyst.',
+        'Built a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
+        'Shows which scheduled services never ran and where buses bunch, through a ghost-trip tracker and bunching radar on a live public dashboard; a text-to-SQL analyst comes next.',
       ],
     },
     {
@@ -268,7 +268,7 @@ export const resumeData: ResumeData = {
       impact: 'Pickleball doubles footage turned into court positions, movement and speed',
       stack: ['Python', 'Computer Vision', 'Object Tracking', 'React'],
       points: [
-        'Building computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres and ball tracking with uncertainty evidence.',
+        'Built computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres and ball tracking with uncertainty evidence.',
         'Built an interactive match-analysis dashboard with replay, court maps, shot and bounce analytics, backed by 600+ automated tests.',
       ],
     },
