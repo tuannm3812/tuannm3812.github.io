@@ -39,6 +39,25 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-12 - Claude Code (December project refresh)
+
+**Branch:** `claude/project-thread-std1uc`
+**Scope:** Bring transit and Dinksight copy up to date with their December state (Mike's go, 12 Dec).
+
+**Changed**
+
+- Transit lakehouse: the Home gallery now says the ghost-trip tracker and bunching radar are live on a public dashboard, with a text-to-SQL analyst next (`selectedWork.ts`, `resume.ts`). A TODO marks where the dashboard URL goes as `demo`.
+- Dinksight: the Projects copy says built rather than building (`resume.ts`).
+
+**Verified**
+
+- `npm run check`.
+
+**Open / Handoff**
+
+- Waiting on Mike: transit dashboard URL, Dinksight case-study merge and the 3 Dec poster, whether Dinksight joins the Home gallery, the Lục Âm repo and visibility, the four new Kaggle repos (NFL Big Data Bowl 2027, Gemma 4 Agent, CASMI26, Name That LLM), and the Kiva Looker link.
+- The public resume PDF (`scripts/resume/resume.html`, generated from Mike's content file) still says transit is "Building".
+
 ## 2026-12-01 - Claude Code (site title and description)
 
 **Branch:** `claude/project-thread-0b66ka`
