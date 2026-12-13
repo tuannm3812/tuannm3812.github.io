@@ -11,7 +11,7 @@ Mike asked for "beautiful landscape posters" as project thumbnails, then said
 he prefers his own landscape posters, and the landscape cover slide from the
 project's deck where there is no landscape poster. Landscape posters: Text-to-SQL,
 Agent Harness, Sydney Transit Lakehouse, Kiva, FarmLens, CircleU. Deck covers
-(slide 1, 1200 x 675): Dinksight, AI Meal Planner, Wildfire, and the Smart
+(slide 1, padded to 1200 x 849 with its own background): Dinksight, AI Meal Planner, Wildfire, and the Smart
 Intersection Concept as before. Half-time Briefing keeps its screen capture.
 Pocket Dojo has neither, so it keeps the site's drawn cover. The full poster
 still opens on click.

@@ -50,8 +50,10 @@ portfolio thumbnails.
   exists, otherwise the landscape cover slide of the project's deck. No drawn
   posters. Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens and CircleU keep
   their landscape posters; Smart Intersection keeps its deck cover; Half-time
-  keeps its screen capture. `{dinksight,meal,fire}-thumb.webp` are now 1200 x 675
-  exports of slide 1 of each showcase deck (they were crops of portrait posters).
+  keeps its screen capture. `{dinksight,meal,fire}-thumb.webp` are now 1200 x 849
+  exports of slide 1 of each showcase deck, padded top and bottom with the
+  slide's own background so no text is lost in the 16:10 crop (they were crops
+  of portrait posters).
   Full posters (`*.jpg`, `*.pdf`) are unchanged.
 - Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
 - `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
