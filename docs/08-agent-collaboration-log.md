@@ -39,6 +39,32 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-13 - Claude Code (landscape poster thumbnails)
+
+**Branch:** `claude/portfolio-project-posters` (stacked on PR 15, which stacks on PR 14)
+**Scope:** Mike asked for project updates and "beautiful landscape posters" as
+portfolio thumbnails.
+
+**Changed**
+- `public/assets/posters/*-thumb.webp`: 11 thumbnails redrawn as flat 1600 x 1132
+  landscape posters (same paths), plus a new `pocketdojo-thumb.webp`. Full
+  posters (`*.jpg`, `*.pdf`) are unchanged and still open on click.
+- `projectVisuals.ts`: Pocket Dojo now uses its poster instead of a drawn cover.
+- `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
+  names the plain-English analyst being built next.
+- `projectCards.ts`: Dinksight description now covers ball tracks and landing maps.
+- Decision record in docs/15 (13 Dec, awaiting review).
+
+**Verified**
+- `node scripts/ui-audit.mjs` (0 findings); every poster path in the data exists.
+- `npm run check` not run: `node_modules` was absent and installing the
+  lockfile waits on Mike's go.
+
+**Open**
+- Poster generator (cairosvg) is kept outside the repo, in the project's shared
+  folder (`portfolio-posters-2026-12-13/source/`).
+- Merge order: PR 14, then PR 15, then this branch.
+
 ## 2026-12-13 - Claude Code (clean redesign)
 
 **Branch:** `claude/project-thread-4ylgq5` (stacked on PR 14; merges draft PR 12)

@@ -5,6 +5,16 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 13 December 2026 — Landscape poster thumbnails (awaiting review)
+
+Mike asked for "beautiful landscape posters" as project thumbnails. Each card
+thumbnail is now a drawn landscape poster (1600 x 1132, A-series) instead of a
+crop of the dense academic poster: label, title and one line on the left in
+Figtree, one motif from the project's own work on the right, one solid colour
+per project. Flat, per the no-gradients rule; no third-party logos. Copy stays
+above the 16:10 card crop. Numbers come only from the site's own copy. The full
+poster still opens on click. Supersedes the poster crops used since 17 Nov.
+
 ## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
 
 Mike asked for a very clean UI in the spirit of Google DeepMind's website, then

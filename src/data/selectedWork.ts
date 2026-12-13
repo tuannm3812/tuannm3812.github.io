@@ -96,9 +96,10 @@ export const selectedWork: SelectedWork[] = [
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; a text-to-SQL analyst comes next.',
+      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; building next: a [[plain-English analyst]] that writes the SQL.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
-    // TODO(Mike): add `demo:` with the public dashboard URL (live since 10 Dec).
+    // Public dashboard live since 10 Dec (repo README).
+    demo: 'https://sydney-transit-lakehouse.pages.dev',
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
   },
   {

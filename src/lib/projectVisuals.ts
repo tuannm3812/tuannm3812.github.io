@@ -22,6 +22,7 @@ const EXTRA_THUMBS: Record<string, string> = {
   'UTS Tech Festival 2026 GenAI Hackathon': '/assets/posters/techfest-thumb.webp',
   'FarmLens: NSW Crop Suitability Explorer': '/assets/posters/farmlens-thumb.webp',
   'Half-time Briefing: Microsoft x Premier League Hackathon': '/assets/posters/halftime-thumb.webp',
+  'Pocket Dojo': '/assets/posters/pocketdojo-thumb.webp',
 };
 
 export function getProjectPoster(project: Pick<Project, 'title'>): string | undefined {

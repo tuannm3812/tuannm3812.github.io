@@ -50,10 +50,10 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
     tags: ['Lakehouse', 'Big Data', 'Python'],
   },
   // Flagship (Mike, 21 Nov). Ball tracker passed its check and the match app is
-  // built (Dec). Private repo.
+  // built (Dec), with a landing map of ball bounces. Private repo.
   Dinksight: {
     title: 'Dinksight',
-    description: 'Turns pickleball doubles footage into court positions, movement and speed.',
+    description: 'Turns pickleball doubles footage into player movement, ball tracks and landing maps.',
     tags: ['Computer Vision', 'Dashboards', 'Python'],
   },
   // Built at OpenAI Builder Days; the more complete of Mike's two products
