@@ -46,11 +46,14 @@ what should not be touched.
 portfolio thumbnails.
 
 **Changed**
-- `public/assets/posters/{t2sql,harness,transit,kiva}-thumb.webp` redrawn as
-  flat 1600 x 1132 landscape posters (same paths), plus a new
-  `pocketdojo-thumb.webp`. Mike's own covers stay for the other seven (his
-  feedback, 13 Dec). Full posters (`*.jpg`, `*.pdf`) are unchanged.
-- `projectVisuals.ts`: Pocket Dojo now uses its poster instead of a drawn cover.
+- Thumbnails follow Mike's rule (13 Dec): his own landscape poster where one
+  exists, otherwise the landscape cover slide of the project's deck. No drawn
+  posters. Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens and CircleU keep
+  their landscape posters; Smart Intersection keeps its deck cover; Half-time
+  keeps its screen capture. `{dinksight,meal,fire}-thumb.webp` are now 1200 x 675
+  exports of slide 1 of each showcase deck (they were crops of portrait posters).
+  Full posters (`*.jpg`, `*.pdf`) are unchanged.
+- Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
 - `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
   names the plain-English analyst being built next.
 - `projectCards.ts`: Dinksight description now covers ball tracks and landing maps.
