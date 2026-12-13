@@ -5,38 +5,26 @@ import SectionHeading from '../components/SectionHeading';
 import SketchIcon, { type SketchIconName } from '../components/artwork/SketchIcon';
 import { EMPLOYER_LOGO } from '../data/orgLogos';
 
-// Skill groups use the same type colours as the drawn project covers:
-// blue for agents and code, green for data, amber for models.
-const SKILL_STYLE: Record<string, { icon: SketchIconName; tone: string; chip: string }> = {
+// Skill groups each get a Material icon. Since the clean redesign (13 Dec)
+// colour no longer codes the group: chips are neutral grey, blue is the accent.
+const SKILL_STYLE: Record<string, { icon: SketchIconName }> = {
   'Languages & Engineering': {
     icon: 'code',
-    tone: 'border-t-brand dark:border-t-sky-300',
-    chip: 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-200',
   },
   'Data Platforms': {
     icon: 'database',
-    tone: 'border-t-emerald-600 dark:border-t-emerald-400',
-    chip: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
   },
   'Pipelines & Analytics': {
     icon: 'flow',
-    tone: 'border-t-emerald-600 dark:border-t-emerald-400',
-    chip: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
   },
   'Machine Learning': {
     icon: 'scatter',
-    tone: 'border-t-amber-600 dark:border-t-amber-400',
-    chip: 'bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200',
   },
   'Production & MLOps': {
     icon: 'rocket',
-    tone: 'border-t-amber-600 dark:border-t-amber-400',
-    chip: 'bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200',
   },
   'AI, LLMs & Agents': {
     icon: 'nodes',
-    tone: 'border-t-brand dark:border-t-sky-300',
-    chip: 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-200',
   },
 };
 
@@ -67,16 +55,9 @@ function CareerPath() {
         viewBox="0 0 1000 40"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="absolute left-[12%] top-[32px] hidden h-10 w-[76%] md:block"
+        className="absolute left-[12%] top-[16px] hidden h-10 w-[76%] text-slate-300 md:block dark:text-slate-700"
       >
-        <path
-          d="M4 22 C 120 6, 220 34, 340 20 S 560 8, 680 22 S 880 30, 996 14"
-          fill="none"
-          stroke="#f59e0b"
-          strokeWidth={4}
-          strokeLinecap="round"
-          strokeDasharray="2 12"
-        />
+        <path d="M4 20 H 996" fill="none" stroke="currentColor" strokeWidth={1.5} />
       </svg>
       <ol className="relative grid gap-6 md:grid-cols-4 md:gap-4">
         {CAREER_PATH.map((stop, i) => (
@@ -88,14 +69,14 @@ function CareerPath() {
             transition={{ delay: i * 0.12 }}
             className="flex items-center gap-4 md:flex-col md:text-center"
           >
-            <span className="flex h-[104px] w-[104px] flex-shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
-              <SketchIcon name={stop.icon} size={60} />
+            <span className="relative flex-shrink-0 rounded-[22px] bg-white p-1 dark:bg-[#0b0f19]">
+              <SketchIcon name={stop.icon} size={64} variant="tile" />
             </span>
-            <span className="space-y-0.5">
-              <span className="block font-hand text-2xl font-bold leading-none text-brand dark:text-sky-300">
+            <span className="space-y-1">
+              <span className="block text-sm font-semibold text-brand dark:text-[#8aa8ff]">
                 {stop.year} · {stop.hand}
               </span>
-              <span className="block font-semibold">{stop.title}</span>
+              <span className="block text-lg font-semibold tracking-[-0.01em]">{stop.title}</span>
               <span className="block text-sm text-slate-500 dark:text-slate-400">{stop.org}</span>
             </span>
           </motion.li>
@@ -111,9 +92,9 @@ function Highlighted({ text }: { text: string }) {
     <>
       {text.split(/(\[\[.*?\]\]|\d+(?:\.\d+)?%|\d+\+)/).map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="key-term">
+          <strong key={i} className="font-semibold text-[#1f1f1f] dark:text-white">
             {part.replace(/^\[\[|\]\]$/g, '')}
-          </mark>
+          </strong>
         ) : (
           <span key={i}>{part}</span>
         ),
@@ -129,15 +110,14 @@ function splitRole(role: string) {
 
 export default function Experience() {
   return (
-    <div className="max-w-5xl mx-auto space-y-16">
+    <div className="max-w-5xl mx-auto space-y-28">
       {/* Page Header */}
-      <div className="border-b border-slate-100 pb-8 dark:border-slate-800/65">
-        <div className="space-y-3">
-          <p className="hand-eyebrow">Experience</p>
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+      <div className="pt-16 md:pt-20">
+        <div className="space-y-6">
+          <h1 className="page-title">
             Where I've done <span className="hand-underline">the work.</span>
           </h1>
-          <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl">
+          <p className="lede max-w-2xl">
             Seven years across audit, AI consulting and ML insights, now building AI systems in
             Sydney.
           </p>
@@ -145,11 +125,11 @@ export default function Experience() {
       </div>
 
       {/* Work Experience */}
-      <section className="space-y-8">
-        <SectionHeading hand="From Audit to AI" title="Experience" />
+      <section className="space-y-14">
+        <SectionHeading title="From audit to AI" />
         <CareerPath />
 
-        <ol className="space-y-6">
+        <ol className="space-y-12">
           {resumeData.experience.map((exp, index) => {
             const { title, team } = splitRole(exp.role);
             return (
@@ -159,17 +139,19 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="grid gap-3 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8"
+                className="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10"
               >
-                <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-1">
+                <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-7">
                   <OrgLogo id={EMPLOYER_LOGO[exp.company]} size={44} framed={false} />
                   <p className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400">
                     {exp.period}
                   </p>
                 </div>
-                <div className="surface-card space-y-4 p-6">
+                <div className="space-y-4 border-t border-slate-200 pt-6 dark:border-slate-800">
                   <div className="min-w-0 space-y-1">
-                    <h3 className="text-xl font-bold leading-snug tracking-tight">{title}</h3>
+                    <h3 className="text-2xl font-semibold leading-snug tracking-[-0.015em]">
+                      {title}
+                    </h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
                       <span className="font-semibold text-slate-900 dark:text-white">
                         {exp.company}
@@ -201,10 +183,10 @@ export default function Experience() {
       </section>
 
       {/* Education */}
-      <section className="space-y-8">
-        <SectionHeading hand="Still Learning" title="Education" />
+      <section className="space-y-10">
+        <SectionHeading title="Education" />
 
-        <ol className="space-y-6">
+        <ol className="space-y-12">
           {resumeData.education.map((edu, index) => (
             <motion.li
               key={edu.institution}
@@ -212,17 +194,19 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08 }}
-              className="grid gap-3 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8"
+              className="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10"
             >
-              <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-1">
+              <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-7">
                 <OrgLogo id={EMPLOYER_LOGO[edu.institution]} size={44} framed={false} />
                 <p className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400">
                   {edu.period}
                 </p>
               </div>
-              <div className="surface-card space-y-4 p-6">
+              <div className="space-y-4 border-t border-slate-200 pt-6 dark:border-slate-800">
                 <div className="min-w-0 space-y-1">
-                  <h3 className="text-xl font-bold leading-snug tracking-tight">{edu.degree}</h3>
+                  <h3 className="text-2xl font-semibold leading-snug tracking-[-0.015em]">
+                    {edu.degree}
+                  </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400">
                     <span className="font-semibold text-slate-900 dark:text-white">
                       {edu.institution}
@@ -253,10 +237,10 @@ export default function Experience() {
       </section>
 
       {/* Technical Skill Matrix */}
-      <section className="space-y-8 pb-24">
-        <SectionHeading hand="What I Reach For" title="Skills" />
+      <section className="space-y-10 pb-24">
+        <SectionHeading title="Skills" />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {resumeData.technologyStack.map((stack, index) => {
             const style = SKILL_STYLE[stack.title] ?? SKILL_STYLE['Languages & Engineering'];
             return (
@@ -266,25 +250,25 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className={`surface-card flex flex-col justify-between border-t-4 p-5 ${style.tone}`}
+                className="flex flex-col justify-between border-t border-slate-200 pt-6 dark:border-slate-800"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <SketchIcon name={style.icon} size={44} />
-                    <h3 className="font-bold text-slate-950 dark:text-white leading-tight">
+                  <div className="flex items-center gap-4">
+                    <SketchIcon name={style.icon} size={48} variant="tile" />
+                    <h3 className="text-lg font-semibold leading-tight tracking-[-0.01em]">
                       {stack.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">
                     {stack.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 mt-4 dark:border-slate-800">
+                <div className="mt-5 flex flex-wrap gap-1.5">
                   {stack.tools.map((tool) => (
                     <span
                       key={tool}
-                      className={`rounded-full px-2.5 py-1 text-xs font-semibold ${style.chip}`}
+                      className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {tool}
                     </span>

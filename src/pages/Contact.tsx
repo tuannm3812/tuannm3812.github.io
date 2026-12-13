@@ -17,27 +17,31 @@ const CHANNELS: { label: string; value: string; href?: string; icon: React.React
     label: 'Email',
     value: resumeData.email,
     href: `mailto:${resumeData.email}`,
-    icon: <SketchIcon name="mail" size={32} />,
+    icon: <SketchIcon name="mail" size={48} variant="tile" />,
   },
   {
     label: 'LinkedIn',
     value: 'in/tuan-m-nguyen',
     href: resumeData.linkedin,
-    icon: <SketchIcon name="linkedin" size={32} />,
+    icon: <SketchIcon name="linkedin" size={48} variant="tile" />,
   },
   {
     label: 'GitHub',
     value: 'tuannm3812',
     href: resumeData.github,
-    icon: <SketchIcon name="github" size={32} />,
+    icon: <SketchIcon name="github" size={48} variant="tile" />,
   },
   {
     label: 'Kaggle',
     value: 'tuannm3812',
     href: resumeData.kaggle,
-    icon: <SketchIcon name="kaggle" size={32} />,
+    icon: <SketchIcon name="kaggle" size={48} variant="tile" />,
   },
-  { label: 'Based In', value: resumeData.location, icon: <SketchIcon name="pin" size={32} /> },
+  {
+    label: 'Based In',
+    value: resumeData.location,
+    icon: <SketchIcon name="pin" size={48} variant="tile" />,
+  },
 ];
 
 export default function Contact() {
@@ -110,25 +114,22 @@ export default function Contact() {
   const displayError = status === 'error' && submitError ? toDisplayMessage(submitError) : null;
 
   return (
-    <div className="grid min-w-0 gap-10 py-8 md:grid-cols-2">
+    <div className="grid min-w-0 gap-14 pt-16 pb-16 md:grid-cols-2 md:pt-20">
       <div className="min-w-0 space-y-8">
-        <div className="space-y-3">
-          <p className="hand-eyebrow">Contact</p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+        <div className="space-y-6">
+          <h1 className="page-title">
             Let's <span className="hand-underline">talk.</span>
           </h1>
-          <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 sm:text-lg">
+          <p className="lede">
             Have a project, a role or a messy data question? Send a note and I'll get back to you.
           </p>
         </div>
 
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-x-8 sm:grid-cols-2">
           {CHANNELS.map(({ label, value, href, icon }) => {
             const body = (
               <>
-                <div className="icon-tile shrink-0 transition-all group-hover:border-brand/40">
-                  {icon}
-                </div>
+                <div className="shrink-0">{icon}</div>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
                   <p className="break-all font-semibold transition-colors group-hover:text-brand">
@@ -137,7 +138,8 @@ export default function Contact() {
                 </div>
               </>
             );
-            const box = 'surface-card group flex items-center gap-4 p-4';
+            const box =
+              'group flex items-center gap-4 border-t border-slate-200 py-4 dark:border-slate-800';
             return (
               <li key={label} className={label === 'Email' ? 'sm:col-span-2' : undefined}>
                 {href ? (
@@ -145,7 +147,7 @@ export default function Contact() {
                     href={href}
                     target={href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                    className={`${box} surface-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40`}
+                    className={`${box} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40`}
                   >
                     {body}
                   </a>
@@ -158,7 +160,7 @@ export default function Contact() {
         </ul>
       </div>
 
-      <div className="surface-card relative min-w-0 overflow-hidden p-6 shadow-xl shadow-slate-200/70 dark:shadow-black/20">
+      <div className="relative min-w-0 overflow-hidden rounded-[28px] bg-[#f1f3f4] p-6 sm:p-8 dark:bg-slate-900">
         {status === 'success' ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -207,7 +209,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className={cn(
-                    'w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-800',
+                    'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
                     errors.name && 'border-red-500',
                   )}
                   placeholder="Your name"
@@ -229,7 +231,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={cn(
-                    'w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-800',
+                    'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
                     errors.email && 'border-red-500',
                   )}
                   placeholder="you@company.com"
@@ -251,7 +253,7 @@ export default function Contact() {
                   rows={4}
                   maxLength={5000}
                   className={cn(
-                    'w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-800',
+                    'w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
                     errors.message && 'border-red-500',
                   )}
                   placeholder="Tell me about the project, role or question"
@@ -280,7 +282,7 @@ export default function Contact() {
                   ? 'Sending...'
                   : status === 'queued'
                     ? 'Waiting for connection...'
-                    : 'Send Message'}
+                    : 'Send message'}
                 <Send
                   size={18}
                   className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"

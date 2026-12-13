@@ -196,15 +196,14 @@ export default function Blog() {
   }
 
   return (
-    <div className="space-y-8 pb-24">
+    <div className="space-y-12 pb-24">
       {/* The page header only frames the list; an open post leads with its own title. */}
       {!selectedPost && (
-        <div className="max-w-3xl space-y-3">
-          <p className="hand-eyebrow">Blog</p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+        <div className="max-w-3xl space-y-6 pt-16 md:pt-20">
+          <h1 className="page-title">
             Notes from <span className="hand-underline">the work.</span>
           </h1>
-          <p className="text-lg text-slate-500 dark:text-slate-400">
+          <p className="lede">
             What I learned building, competing and debugging, written up while it was fresh.
           </p>
         </div>
@@ -220,8 +219,7 @@ export default function Blog() {
             className="space-y-6"
           >
             <SectionHeading
-              hand="Written While It Was Fresh"
-              title="Latest Notes"
+              title="Latest notes"
               aside={`${blogPosts.length} ${blogPosts.length === 1 ? 'post' : 'posts'}`}
             />
             <div className="grid gap-4 md:grid-cols-2">

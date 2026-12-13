@@ -9,18 +9,18 @@ export interface WorkingStyle {
 
 export const workingStyle: WorkingStyle[] = [
   {
-    icon: <SketchIcon name="database" size={40} />,
-    title: 'Start With the Data Contract',
+    icon: <SketchIcon name="database" size={56} variant="tile" />,
+    title: 'Start with the data contract',
     desc: 'I define the source, schema, validation, and review path before chasing model complexity.',
   },
   {
-    icon: <SketchIcon name="package" size={40} />,
-    title: 'Ship a Usable Workflow',
+    icon: <SketchIcon name="package" size={56} variant="tile" />,
+    title: 'Ship a usable workflow',
     desc: 'The strongest project evidence is runnable: APIs, dashboards, tests, demos, and documented trade-offs.',
   },
   {
-    icon: <SketchIcon name="eye" size={40} />,
-    title: 'Make Decisions Explainable',
+    icon: <SketchIcon name="eye" size={56} variant="tile" />,
+    title: 'Make decisions explainable',
     desc: 'I keep retrieval, metrics, diagnostics, and business context visible so reviewers can trust the result.',
   },
 ];

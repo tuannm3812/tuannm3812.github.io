@@ -1,42 +1,52 @@
-// The "Mike." wordmark (Mike, 29 Nov): Figtree Black in brand blue, with one
-// underline that lifts into the amber full stop. The tn tile in
-// public/favicon.svg is its small partner. Usage rules: docs/15, 29 Nov.
+// The logo (Mike, 13 Dec 2026, option L3 / R2): grey scattered points, one
+// blue line fitted through them, ending in the amber full stop, then "Mike"
+// in Figtree Medium. Messy data in, one clear answer out. The mark alone is
+// the favicon (public/favicon.svg). Decision record: docs/15, 13 Dec 2026.
+
+export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <g className="fill-slate-400/70 dark:fill-slate-600">
+        <circle cx="10" cy="38" r="3.5" />
+        <circle cx="24" cy="54" r="3.5" />
+        <circle cx="26" cy="31" r="3" />
+        <circle cx="40" cy="44" r="3" />
+      </g>
+      <path
+        d="M8 54 C 22 46 32 38 44 22"
+        fill="none"
+        strokeWidth={7}
+        strokeLinecap="round"
+        className="stroke-brand dark:stroke-[#5b84ff]"
+      />
+      <circle cx="53" cy="11" r="6" className="fill-amber-500 dark:fill-amber-400" />
+    </svg>
+  );
+}
 
 export default function Wordmark({
-  height = 40,
+  height = 32,
   className,
 }: {
   height?: number;
   className?: string;
 }) {
   return (
-    <svg
-      viewBox="10 20 300 150"
-      height={height}
-      width={height * 2}
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      <text
-        x="20"
-        y="120"
-        fontFamily="Figtree, sans-serif"
-        fontWeight={900}
-        fontSize={120}
-        letterSpacing={-5.4}
-        className="fill-brand dark:fill-[#5b84ff]"
+    <span className={`inline-flex items-center gap-2 ${className ?? ''}`}>
+      <LogoMark size={height} />
+      <span
+        className="font-medium tracking-[-0.04em] text-[#1f1f1f] dark:text-white"
+        style={{ fontSize: height * 0.72, lineHeight: 1 }}
       >
         Mike
-      </text>
-      <path
-        d="M24 150 H268 Q292 150 292 128"
-        fill="none"
-        strokeWidth={9}
-        strokeLinecap="round"
-        className="stroke-brand dark:stroke-[#5b84ff]"
-      />
-      <circle cx="292" cy="110" r="12" className="fill-amber-500 dark:fill-amber-400" />
-    </svg>
+      </span>
+    </span>
   );
 }

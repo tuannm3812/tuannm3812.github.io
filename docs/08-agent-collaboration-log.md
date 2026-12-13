@@ -39,6 +39,29 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-13 - Claude Code (clean redesign)
+
+**Branch:** `claude/project-thread-4ylgq5` (stacked on PR 14; merges draft PR 12)
+**Scope:** DeepMind-inspired clean restyle of every page, new logo, Material
+Symbols icons, newer Dinksight poster from Mike's Mac.
+
+**Changed**
+- `src/index.css`: type scale, pill buttons, `.media-mat`, white page.
+- `Layout`, `Home`, `Projects`, `Experience`, `Contact`, `Blog`,
+  `SectionHeading`, `ShowcaseCard`, `SelectedWorkGallery` restyled.
+- `artwork/SketchIcon.tsx` now draws Material Symbols (`materialPaths.ts`,
+  generated from `@material-symbols/svg-400`); `artwork/Wordmark.tsx` is the new
+  logo; `public/favicon.svg` and `public/apple-touch-icon.png` replaced.
+- `public/assets/posters/dinksight*.{jpg,webp}` from the Dinksight showcase poster (11 Dec).
+- Decision record in docs/15 (13 Dec).
+
+**Verified**
+- `npm run check` passes. Desktop, phone and dark screenshots checked.
+
+**Open**
+- `public/assets/artwork/` still holds the old Lucide-style standalone SVGs.
+- Merge order: PR 14 first, then this branch.
+
 ## 2026-12-12 - Claude Code (December project refresh)
 
 **Branch:** `claude/project-thread-std1uc`

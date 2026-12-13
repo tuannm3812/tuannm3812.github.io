@@ -37,8 +37,8 @@
 
 @layer utilities {
   .site-backdrop {
-    /* Plain paper, no grid (brand kit, 28 Nov): the work carries the colour. */
-    background-color: #fafafa;
+    /* Plain white page (clean redesign, 13 Dec): the work carries the colour. */
+    background-color: #ffffff;
   }
 
   .dark .site-backdrop {
@@ -91,12 +91,36 @@
     @apply inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand;
   }
 
+  /* Pill buttons (clean redesign, 13 Dec): dark filled for the main action,
+     thin grey outline for the second. No lift, no shadow. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:bg-white dark:text-slate-950 dark:hover:bg-brand dark:hover:text-white;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f1f1f] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:bg-white dark:text-[#1f1f1f] dark:hover:bg-[#5b84ff] dark:hover:text-white;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300 px-6 text-[15px] font-semibold text-[#1f1f1f] transition-colors hover:border-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 dark:border-slate-700 dark:text-slate-100 dark:hover:border-slate-300;
+  }
+
+  /* Type scale (clean redesign, 13 Dec): large, medium weight, tight tracking. */
+  .display-title {
+    @apply text-[2.75rem] leading-[1.04] font-medium tracking-[-0.035em] text-balance sm:text-6xl lg:text-[5.5rem] lg:leading-[1.02];
+  }
+
+  .page-title {
+    @apply text-[2.5rem] leading-[1.05] font-medium tracking-[-0.03em] text-balance md:text-6xl;
+  }
+
+  .section-title {
+    @apply text-[2rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance md:text-[3.25rem];
+  }
+
+  .lede {
+    @apply text-lg leading-relaxed text-slate-600 text-pretty md:text-[1.375rem] md:leading-[1.5] dark:text-slate-400;
+  }
+
+  /* Poster or image on a soft grey mat with large rounded corners. */
+  .media-mat {
+    @apply overflow-hidden rounded-[20px] bg-[#f1f3f4] p-3 sm:p-4 dark:bg-slate-900;
   }
 
   /* Custom scrollbars */

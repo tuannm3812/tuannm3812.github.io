@@ -5,6 +5,37 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
+
+Mike asked for a very clean UI in the spirit of Google DeepMind's website, then
+said "ok do that" to the proposal's defaults. Inspiration only: no DeepMind or
+Google marks, colours or assets.
+
+- **Type:** headlines in Figtree Medium (500), large and tight (`.display-title`,
+  `.page-title`, `.section-title` in `src/index.css`), sentence case.
+- **Space and page:** plain white page, about 120 px between Home sections, thin
+  plain header, plain text nav (active page darker, not a pill).
+- **Buttons:** pills; dark filled for the main action, grey outline for the second.
+- **Cards:** borderless. Poster or cover on a soft grey mat (`.media-mat`, 20 px
+  corners) above label, title, one line, neutral grey tags and links.
+- **Handwriting:** one Caveat accent per page, in its h1 only. Handwritten
+  eyebrows and the amber key-term marker are gone (key terms are semibold).
+- **Home:** full-width hero, wide rounded photo, three poster cards, How I work
+  as three numbered columns, plain closing line.
+- **Projects:** the interactive poster gallery moved here from Home and leads
+  the unfiltered page; cards skip projects it already shows. Its own group filter
+  was dropped (the page filter remains).
+- **Logo:** option L3 / R2 — grey scattered points with one blue line fitted
+  through them, ending in the amber full stop, beside "Mike" in Figtree Medium.
+  Supersedes the 29 Nov wordmark and the tn favicon. Mark files are in the
+  project's shared folder (`portfolio-redesign/deepmind-clean-2026-12-12/logo-l3/`).
+- **Icons:** Google's Material Symbols (Rounded, Apache-2.0) in brand blue,
+  outline for running content and a filled soft-blue tile with the amber dot for
+  feature lists. Supersedes the Lucide-over-amber-dot set (18 Nov). GitHub and
+  LinkedIn stay Lucide; Kaggle stays the drawn "k".
+- **Motion:** only the hero fades in on load; reduced motion is respected.
+- Folds in draft PR 12 (plain backdrop, grey tags, unboxed lists).
+
 ## 29 November 2026 — Wordmark: underline into the full stop
 
 Of five creative takes on "Mike.", Mike chose option 2: one blue underline under
