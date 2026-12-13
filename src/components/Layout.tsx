@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import SketchIcon from './artwork/SketchIcon';
+import Wordmark from './artwork/Wordmark';
 import { resumeData } from '../data/resume';
 import { cn } from '../lib/utils';
 import { useFirebaseHealth } from '../hooks/useFirebaseHealth';
@@ -97,17 +98,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-white/80 shadow-sm shadow-slate-200/40 backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/80 dark:shadow-black/20">
-        <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl dark:border-slate-800/70 dark:bg-[#0b0f19]/90">
+        <nav className="max-w-7xl mx-auto px-4 md:px-8 h-[68px] flex items-center justify-between">
+          {/* Logo (Mike, 13 Dec): scatter fitted to one line, ending in the amber dot. */}
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-1 text-xl font-black tracking-tighter transition-colors hover:text-brand"
+            aria-label={`${resumeData.name}, home`}
+            className="flex items-center transition-opacity hover:opacity-80"
           >
-            <span className="truncate">{resumeData.name}</span>
-            <span className="text-brand">.</span>
+            <Wordmark height={30} />
           </Link>
 
-          <div className="hidden md:flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/85 p-1 shadow-sm shadow-slate-200/40 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/75 dark:shadow-black/20">
+          <div className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
               const isActive =
                 location.pathname === item.path ||
@@ -117,16 +119,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   key={item.path}
                   to={item.path}
                   className={cn(
-                    'rounded-full px-3.5 py-2 text-sm font-bold transition-all',
+                    'px-3 py-2 text-[15px] transition-colors',
                     isActive
-                      ? 'bg-slate-950 text-white shadow-sm shadow-slate-950/10 dark:bg-white dark:text-slate-950 dark:shadow-white/10'
-                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-white',
+                      ? 'font-semibold text-[#1f1f1f] dark:text-white'
+                      : 'font-medium text-slate-500 hover:text-[#1f1f1f] dark:text-slate-400 dark:hover:text-white',
                   )}
                 >
                   {item.name}
                 </Link>
               );
             })}
+            <Link
+              to="/contact"
+              className="ml-4 hidden items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 lg:inline-flex dark:text-slate-400 dark:hover:text-white"
+            >
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"
+              />
+              Open to work
+            </Link>
             <button
               onClick={toggleTheme}
               className="ml-1 rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-300 dark:hover:bg-slate-800 flex items-center justify-center h-9 w-9 focus-visible:outline-none"
@@ -181,7 +193,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-b border-slate-200 bg-white/95 px-4 py-4 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95"
+              className="md:hidden border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95"
             >
               <div className="flex flex-col gap-4">
                 {navItems.map((item) => {
@@ -193,10 +205,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       key={item.path}
                       to={item.path}
                       className={cn(
-                        'rounded-lg px-3 py-2 text-lg font-bold tracking-tight transition-all',
+                        'px-1 py-2 text-2xl tracking-tight transition-colors',
                         isActive
-                          ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white',
+                          ? 'font-semibold text-[#1f1f1f] dark:text-white'
+                          : 'font-medium text-slate-500 hover:text-[#1f1f1f] dark:text-slate-400 dark:hover:text-white',
                       )}
                     >
                       {item.name}
@@ -209,7 +221,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </header>
 
-      <main id="main-content" className="flex-1 pt-24 pb-16">
+      <main id="main-content" className="flex-1 pt-[68px] pb-24">
         {/* Fade the new page in, with no exit animation. An AnimatePresence
             "wait" exit here could stall (seen on /projects, 18 Nov) and leave the
             page at opacity 0 until a reload, because `children` is already the
@@ -219,16 +231,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mx-auto max-w-7xl min-w-0 px-4"
+          className="mx-auto max-w-7xl min-w-0 px-4 md:px-8"
         >
           <ErrorBoundary>{children}</ErrorBoundary>
         </motion.div>
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white/85 py-12 transition-colors dark:border-slate-800/80 dark:bg-slate-950/85">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+      <footer className="border-t border-slate-200 py-12 transition-colors dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-center md:text-left">
-            <h3 className="text-lg font-bold">{resumeData.name}</h3>
+            <Wordmark height={26} />
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-sm">
               Building practical machine learning, data engineering, and applied AI workflows.
             </p>
@@ -238,35 +250,35 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               href={resumeData.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="icon-tile hover:-translate-y-0.5 hover:border-brand/50 transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#e8eefe] dark:hover:bg-[#5b84ff]/15"
               aria-label="LinkedIn"
             >
-              <SketchIcon name="linkedin" size={30} />
+              <SketchIcon name="linkedin" size={26} />
             </a>
             <a
               href={resumeData.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="icon-tile hover:-translate-y-0.5 hover:border-brand/50 transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#e8eefe] dark:hover:bg-[#5b84ff]/15"
               aria-label="GitHub"
             >
-              <SketchIcon name="github" size={30} />
+              <SketchIcon name="github" size={26} />
             </a>
             <a
               href={resumeData.kaggle}
               target="_blank"
               rel="noopener noreferrer"
-              className="icon-tile hover:-translate-y-0.5 hover:border-brand/50 transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#e8eefe] dark:hover:bg-[#5b84ff]/15"
               aria-label="Kaggle"
             >
-              <SketchIcon name="kaggle" size={30} />
+              <SketchIcon name="kaggle" size={26} />
             </a>
             <a
               href={`mailto:${resumeData.email}`}
-              className="icon-tile hover:-translate-y-0.5 hover:border-brand/50 transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#e8eefe] dark:hover:bg-[#5b84ff]/15"
               aria-label="Email"
             >
-              <SketchIcon name="mail" size={30} />
+              <SketchIcon name="mail" size={26} />
             </a>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400">

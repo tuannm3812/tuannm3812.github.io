@@ -39,6 +39,48 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-13 - Claude Code (clean redesign)
+
+**Branch:** `claude/project-thread-4ylgq5` (stacked on PR 14; merges draft PR 12)
+**Scope:** DeepMind-inspired clean restyle of every page, new logo, Material
+Symbols icons, newer Dinksight poster from Mike's Mac.
+
+**Changed**
+- `src/index.css`: type scale, pill buttons, `.media-mat`, white page.
+- `Layout`, `Home`, `Projects`, `Experience`, `Contact`, `Blog`,
+  `SectionHeading`, `ShowcaseCard`, `SelectedWorkGallery` restyled.
+- `artwork/SketchIcon.tsx` now draws Material Symbols (`materialPaths.ts`,
+  generated from `@material-symbols/svg-400`); `artwork/Wordmark.tsx` is the new
+  logo; `public/favicon.svg` and `public/apple-touch-icon.png` replaced.
+- `public/assets/posters/dinksight*.{jpg,webp}` from the Dinksight showcase poster (11 Dec).
+- Decision record in docs/15 (13 Dec).
+
+**Verified**
+- `npm run check` passes. Desktop, phone and dark screenshots checked.
+
+**Open**
+- `public/assets/artwork/` still holds the old Lucide-style standalone SVGs.
+- Merge order: PR 14 first, then this branch.
+
+## 2026-12-12 - Claude Code (December project refresh)
+
+**Branch:** `claude/project-thread-std1uc`
+**Scope:** Bring transit and Dinksight copy up to date with their December state (Mike's go, 12 Dec).
+
+**Changed**
+
+- Transit lakehouse: the Home gallery now says the ghost-trip tracker and bunching radar are live on a public dashboard, with a text-to-SQL analyst next (`selectedWork.ts`, `resume.ts`). A TODO marks where the dashboard URL goes as `demo`.
+- Dinksight: the Projects copy says built rather than building (`resume.ts`).
+
+**Verified**
+
+- `npm run check`.
+
+**Open / Handoff**
+
+- Waiting on Mike: transit dashboard URL, Dinksight case-study merge and the 3 Dec poster, whether Dinksight joins the Home gallery, the Lục Âm repo and visibility, the four new Kaggle repos (NFL Big Data Bowl 2027, Gemma 4 Agent, CASMI26, Name That LLM), and the Kiva Looker link.
+- The public resume PDF (`scripts/resume/resume.html`, generated from Mike's content file) still says transit is "Building".
+
 ## 2026-12-01 - Claude Code (site title and description)
 
 **Branch:** `claude/project-thread-0b66ka`
@@ -57,6 +99,16 @@ what should not be touched.
 
 - Other route descriptions (Contact, Blog) still mention MLOps. They were left as they are.
 - Cached link previews on LinkedIn and other sites refresh only when re-scraped (for example with LinkedIn Post Inspector).
+## 2026-11-28 - Claude Code (personal logo and cleaner layout mock)
+
+- Added the logo pair Mike chose: "Mike." wordmark in the header, "tn" tile as
+  `public/favicon.svg`. Drafts canvas lives outside the repo.
+- Mock of a cleaner layout: plain backdrop, plain-text nav, "Open to work"
+  status, neutral grey tags, unboxed project cards and index lists, grey habit
+  connector, closing band as a top rule. Decision record in docs/15.
+- Verified with `npm run check` and before/after screenshots of Home and Projects.
+- Open: Mike's review of the mock; the brand kit (logo files, colours, type,
+  icons, usage rules) follows once the layout is settled.
 
 ## 2026-11-24 - Claude Code (Home gallery and closing band)
 

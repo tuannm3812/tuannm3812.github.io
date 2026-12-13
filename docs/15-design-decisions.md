@@ -5,6 +5,59 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
+
+Mike asked for a very clean UI in the spirit of Google DeepMind's website, then
+said "ok do that" to the proposal's defaults. Inspiration only: no DeepMind or
+Google marks, colours or assets.
+
+- **Type:** headlines in Figtree Medium (500), large and tight (`.display-title`,
+  `.page-title`, `.section-title` in `src/index.css`), sentence case.
+- **Space and page:** plain white page, about 120 px between Home sections, thin
+  plain header, plain text nav (active page darker, not a pill).
+- **Buttons:** pills; dark filled for the main action, grey outline for the second.
+- **Cards:** borderless. Poster or cover on a soft grey mat (`.media-mat`, 20 px
+  corners) above label, title, one line, neutral grey tags and links.
+- **Handwriting:** one Caveat accent per page, in its h1 only. Handwritten
+  eyebrows and the amber key-term marker are gone (key terms are semibold).
+- **Home:** full-width hero, wide rounded photo, three poster cards, How I work
+  as three numbered columns, plain closing line.
+- **Projects:** the interactive poster gallery moved here from Home and leads
+  the unfiltered page; cards skip projects it already shows. Its own group filter
+  was dropped (the page filter remains).
+- **Logo:** option L3 / R2 — grey scattered points with one blue line fitted
+  through them, ending in the amber full stop, beside "Mike" in Figtree Medium.
+  Supersedes the 29 Nov wordmark and the tn favicon. Mark files are in the
+  project's shared folder (`portfolio-redesign/deepmind-clean-2026-12-12/logo-l3/`).
+- **Icons:** Google's Material Symbols (Rounded, Apache-2.0) in brand blue,
+  outline for running content and a filled soft-blue tile with the amber dot for
+  feature lists. Supersedes the Lucide-over-amber-dot set (18 Nov). GitHub and
+  LinkedIn stay Lucide; Kaggle stays the drawn "k".
+- **Motion:** only the hero fades in on load; reduced motion is respected.
+- Folds in draft PR 12 (plain backdrop, grey tags, unboxed lists).
+
+## 29 November 2026 — Wordmark: underline into the full stop
+
+Of five creative takes on "Mike.", Mike chose option 2: one blue underline under
+the name that lifts into the amber full stop (`src/components/artwork/Wordmark.tsx`).
+He considered an amber dot on the "i" and chose the full stop instead, which
+keeps the wordmark and the tn favicon one family and stays clear of
+liwang.design's dot-on-i logo. Do not move the dot onto the i.
+
+## 28 November 2026 — Personal logo and a cleaner layout (mock, awaiting review)
+
+Inspired by liwang.design (borrowing the approach, not the look). Mike chose a
+logo pair: the "Mike." wordmark (Figtree Black, brand blue, amber full stop) in
+the header, and a round-stroke "tn" monogram in a blue tile, also ending on the
+amber dot, as favicon (`public/favicon.svg`) and avatar. The amber dot is the
+one signature; amber is otherwise kept for small "live" signals (the
+"Open to work" header status). The mock in this branch also: drops the backdrop
+grid for plain paper, makes nav plain text with the active page in blue, shows
+tags in neutral grey instead of four group colours, unboxes project cards and
+index lists (thin dividers instead of cards), turns the "How I Work" connector
+grey and replaces the warm closing band with a top rule (both supersede 24 Nov
+if approved), and opens the intro with "I'm Mike." Measured results stay.
+
 ## 24 November 2026 — Home: gallery, numbered habits, closing band
 
 Mike reviewed a Home mock. Rejected: a proof strip under the hero (employer

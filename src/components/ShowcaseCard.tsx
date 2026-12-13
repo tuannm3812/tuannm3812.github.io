@@ -16,7 +16,7 @@ function DrawnCover({ project }: { project: Project }) {
   const cover = COVERS[getCoverKind(getProjectCard(project))];
   return (
     <div
-      className="drawn-cover relative aspect-[1.414/1] overflow-hidden"
+      className="drawn-cover relative aspect-[16/10] overflow-hidden"
       style={{ '--cover-bg': cover.bg, '--cover-dark': cover.darkBg } as CSSProperties}
     >
       <svg
@@ -40,7 +40,7 @@ function DrawnCover({ project }: { project: Project }) {
         </g>
       </svg>
       <p
-        className="font-hand absolute bottom-1.5 left-2.5 text-xl font-bold leading-none"
+        className="absolute bottom-3 left-3.5 text-sm font-semibold leading-none"
         style={{ color: cover.ink }}
       >
         {cover.label}
@@ -50,9 +50,8 @@ function DrawnCover({ project }: { project: Project }) {
 }
 
 /**
- * Compact project card (Mike, 18 Nov): a small poster or drawn thumbnail on the
- * left, copy on the right. The Home gallery already shows the big posters, so
- * the Projects page keeps every card the same modest size.
+ * Project card (clean redesign, 13 Dec): borderless, the poster or drawn cover
+ * on a soft grey mat above a grey label, title, one line, tags and links.
  */
 export default function ShowcaseCard({
   project,
@@ -73,9 +72,9 @@ export default function ShowcaseCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="surface-card group grid h-full grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-4 gap-y-2.5 p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1.5"
+      className="group flex h-full min-w-0 flex-col"
     >
-      <div className="relative self-start overflow-hidden rounded-lg ring-1 ring-slate-200/80 sm:row-span-2 dark:ring-slate-800">
+      <div className="media-mat relative">
         {poster ? (
           <img
             src={poster}
@@ -83,72 +82,68 @@ export default function ShowcaseCard({
             width={1200}
             height={848}
             loading="lazy"
-            className="aspect-[1.414/1] w-full bg-slate-100 object-cover object-top dark:bg-slate-900"
+            className="aspect-[16/10] w-full rounded-md bg-white object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] dark:bg-slate-950"
           />
         ) : (
-          <DrawnCover project={project} />
+          <div className="overflow-hidden rounded-md">
+            <DrawnCover project={project} />
+          </div>
         )}
         {logo && (
-          <span className="absolute right-1.5 top-1.5">
-            <OrgLogo id={logo} size={22} />
+          <span className="absolute right-5 top-5 sm:right-6 sm:top-6">
+            <OrgLogo id={logo} size={24} />
           </span>
         )}
       </div>
 
-      {/* On phones the label and title sit beside the thumbnail and the rest
-          runs full width below, so tags stay on one line (23 Nov). */}
-      <div className="flex min-w-0 flex-col justify-center gap-1.5 sm:justify-start">
-        <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{card.label}</p>
-        <h3 className="text-base font-bold leading-snug tracking-tight sm:text-lg">
-          {primary ? (
-            <a
-              href={primary}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
-            >
-              {card.title}
-            </a>
-          ) : (
-            card.title
-          )}
-        </h3>
-      </div>
-      <div className="col-span-2 flex min-w-0 flex-col gap-1.5 sm:col-span-1 sm:col-start-2">
-        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          {card.description}
-        </p>
-        <ul aria-label="Skills" className="flex flex-wrap gap-1.5 pt-1">
-          {card.tags.map((tag) => (
-            <li key={tag}>
-              <TagChip tag={tag} size="xs" onClick={onTagClick} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto flex flex-wrap gap-x-4 pt-1 text-sm font-semibold">
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1 text-brand hover:underline dark:text-sky-300"
-            >
-              {linkLabel(project.demo)}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1 text-slate-700 hover:text-brand dark:text-slate-300"
-            >
-              Code
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          )}
-        </div>
+      <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">{card.label}</p>
+      <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em] sm:text-2xl">
+        {primary ? (
+          <a
+            href={primary}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          >
+            {card.title}
+          </a>
+        ) : (
+          card.title
+        )}
+      </h3>
+      <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+        {card.description}
+      </p>
+      <ul aria-label="Skills" className="flex flex-wrap gap-1.5 pt-4">
+        {card.tags.map((tag) => (
+          <li key={tag}>
+            <TagChip tag={tag} size="xs" onClick={onTagClick} />
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto flex flex-wrap gap-x-5 pt-3 text-[15px] font-semibold">
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-10 items-center gap-1 text-brand hover:underline dark:text-[#8aa8ff]"
+          >
+            {linkLabel(project.demo)}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-10 items-center gap-1 text-slate-700 hover:text-brand dark:text-slate-300"
+          >
+            Code
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
       </div>
     </motion.article>
   );
