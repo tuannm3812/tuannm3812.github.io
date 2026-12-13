@@ -7,13 +7,16 @@ decided and when.
 
 ## 13 December 2026 — Landscape poster thumbnails (awaiting review)
 
-Mike asked for "beautiful landscape posters" as project thumbnails. Each card
-thumbnail is now a drawn landscape poster (1600 x 1132, A-series) instead of a
-crop of the dense academic poster: label, title and one line on the left in
-Figtree, one motif from the project's own work on the right, one solid colour
-per project. Flat, per the no-gradients rule; no third-party logos. Copy stays
-above the 16:10 card crop. Numbers come only from the site's own copy. The full
-poster still opens on click. Supersedes the poster crops used since 17 Nov.
+Mike asked for "beautiful landscape posters" as project thumbnails, then said
+some of his own covers are better. His designed covers stay for Dinksight, AI
+Meal Planner, Wildfire, FarmLens, CircleU, the Smart Intersection Concept and
+Half-time Briefing. Drawn landscape posters (1600 x 1132) replace only the
+thumbnails that were crops of dense text posters: Text-to-SQL, Agent Harness,
+Sydney Transit Lakehouse and Kiva. Pocket Dojo gets one in place of its drawn
+cover. Drawn posters: label, title and one line left in Figtree, one motif from
+the project's own work right, one solid colour, flat per the no-gradients rule,
+no third-party logos, copy above the 16:10 card crop, numbers only from the
+site's own copy. The full poster still opens on click.
 
 ## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
 

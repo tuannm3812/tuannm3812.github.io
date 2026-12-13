@@ -46,9 +46,10 @@ what should not be touched.
 portfolio thumbnails.
 
 **Changed**
-- `public/assets/posters/*-thumb.webp`: 11 thumbnails redrawn as flat 1600 x 1132
-  landscape posters (same paths), plus a new `pocketdojo-thumb.webp`. Full
-  posters (`*.jpg`, `*.pdf`) are unchanged and still open on click.
+- `public/assets/posters/{t2sql,harness,transit,kiva}-thumb.webp` redrawn as
+  flat 1600 x 1132 landscape posters (same paths), plus a new
+  `pocketdojo-thumb.webp`. Mike's own covers stay for the other seven (his
+  feedback, 13 Dec). Full posters (`*.jpg`, `*.pdf`) are unchanged.
 - `projectVisuals.ts`: Pocket Dojo now uses its poster instead of a drawn cover.
 - `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
   names the plain-English analyst being built next.
