@@ -8,13 +8,13 @@ decided and when.
 ## 13 December 2026 — Landscape poster thumbnails (awaiting review)
 
 Mike asked for "beautiful landscape posters" as project thumbnails, then said
-he prefers his own landscape posters, and the landscape cover slide from the
-project's deck where there is no landscape poster. Landscape posters: Text-to-SQL,
-Agent Harness, Sydney Transit Lakehouse, Kiva, FarmLens, CircleU. Deck covers
-(slide 1, padded to 1200 x 849 with its own background): Dinksight, AI Meal Planner, Wildfire, and the Smart
-Intersection Concept as before. Half-time Briefing keeps its screen capture.
-Pocket Dojo has neither, so it keeps the site's drawn cover. The full poster
-still opens on click.
+to use his own posters, landscape or portrait, rather than drawn posters or deck
+covers. Landscape posters: Text-to-SQL, Agent Harness, Sydney Transit Lakehouse,
+Kiva, FarmLens, CircleU. Portrait posters, shown as their top section in the
+card: Dinksight, AI Meal Planner, Wildfire. The Smart Intersection Concept keeps
+its deck cover and Half-time Briefing its screen capture, since neither has a
+poster. Pocket Dojo has none either, so it keeps the site's drawn cover. The
+full poster still opens on click.
 
 ## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
 

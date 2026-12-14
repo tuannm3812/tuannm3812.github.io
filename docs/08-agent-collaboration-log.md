@@ -46,15 +46,12 @@ what should not be touched.
 portfolio thumbnails.
 
 **Changed**
-- Thumbnails follow Mike's rule (13 Dec): his own landscape poster where one
-  exists, otherwise the landscape cover slide of the project's deck. No drawn
-  posters. Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens and CircleU keep
-  their landscape posters; Smart Intersection keeps its deck cover; Half-time
-  keeps its screen capture. `{dinksight,meal,fire}-thumb.webp` are now 1200 x 849
-  exports of slide 1 of each showcase deck, padded top and bottom with the
-  slide's own background so no text is lost in the 16:10 crop (they were crops
-  of portrait posters).
-  Full posters (`*.jpg`, `*.pdf`) are unchanged.
+- Thumbnails use Mike's own posters (his rule, 13-14 Dec). Landscape posters:
+  Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens, CircleU. Portrait
+  posters, shown as their top section: Dinksight (11 Dec poster), AI Meal
+  Planner, Wildfire. Smart Intersection keeps its deck cover and Half-time its
+  screen capture (no poster for either). No drawn posters; thumbnail files are
+  the same as PR 15. Full posters (`*.jpg`, `*.pdf`) are unchanged.
 - Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
 - `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
   names the plain-English analyst being built next.
