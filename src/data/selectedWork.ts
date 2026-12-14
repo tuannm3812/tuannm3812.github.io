@@ -96,9 +96,10 @@ export const selectedWork: SelectedWork[] = [
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; a text-to-SQL analyst comes next.',
+      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; building next: a [[plain-English analyst]] that writes the SQL.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
-    // TODO(Mike): add `demo:` with the public dashboard URL (live since 10 Dec).
+    // Public dashboard live since 10 Dec (repo README).
+    demo: 'https://sydney-transit-lakehouse.pages.dev',
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
   },
   {
@@ -176,6 +177,25 @@ export const selectedWork: SelectedWork[] = [
       'The flag at listing caught [[2.6 to 4.0 times as many]] of the slowest loans as a historical lookup, in every year tested.',
     stack: ['Machine Learning', 'NLP', 'Python'],
     code: 'https://github.com/tuannm3812/unsw-ma-hackathon-2026',
+  },
+  {
+    id: 'specpilot',
+    group: 'research',
+    short: 'SpecPilot',
+    label: 'Applied NLP · Telecom Standards',
+    title: 'SpecPilot',
+    subtitle: 'Every answer names its clause, and one click opens it.',
+    role: 'NLP Engineer',
+    thumb: '/assets/posters/specpilot-thumb.webp',
+    poster: '/assets/posters/specpilot.jpg',
+    alt: 'Poster: SpecPilot. Ask the standard. Check the clause.',
+    question:
+      'How can engineers trust answers from 3GPP standards when [[the conditions are spread across clauses]]?',
+    built:
+      'An agent that runs [[hybrid retrieval]] over Release 19, answers with clause references and [[checks every citation]] in code.',
+    answer:
+      'Search finds the right clause in the [[top 5 for 65%]] of questions, and clause filters lift the gold parent from 67% to 93%.',
+    stack: ['RAG', 'LLM Agents', 'NLP'],
   },
 ];
 

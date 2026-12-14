@@ -5,6 +5,17 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 13 December 2026 — Landscape poster thumbnails (awaiting review)
+
+Mike asked for "beautiful landscape posters" as project thumbnails, then said
+to use his own posters, landscape or portrait, rather than drawn posters or deck
+covers. Landscape posters: Text-to-SQL, Agent Harness, Sydney Transit Lakehouse,
+Kiva, FarmLens, CircleU. Portrait posters, shown as their top section in the
+card: Dinksight, AI Meal Planner, Wildfire. The Smart Intersection Concept keeps
+its deck cover and Half-time Briefing its screen capture, since neither has a
+poster. Pocket Dojo has none either, so it keeps the site's drawn cover. The
+full poster still opens on click.
+
 ## 13 December 2026 — Clean redesign (DeepMind-inspired), new logo, Material icons
 
 Mike asked for a very clean UI in the spirit of Google DeepMind's website, then

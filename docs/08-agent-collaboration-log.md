@@ -39,6 +39,41 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-13 - Claude Code (landscape poster thumbnails)
+
+**Branch:** `claude/portfolio-project-posters` (stacked on PR 15, which stacks on PR 14)
+**Scope:** Mike asked for project updates and "beautiful landscape posters" as
+portfolio thumbnails.
+
+**Changed**
+- Thumbnails use Mike's own posters (his rule, 13-14 Dec). Landscape posters:
+  Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens, CircleU. Portrait
+  posters, shown as their top section: Dinksight (11 Dec poster), AI Meal
+  Planner, Wildfire. Smart Intersection keeps its deck cover and Half-time its
+  screen capture (no poster for either). No drawn posters; thumbnail files are
+  the same as PR 15. Full posters (`*.jpg`, `*.pdf`) are unchanged.
+- Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
+- SpecPilot added at Mike's ask (14 Dec): `resume.ts` project, card, priority
+  (91, 3 stars, so it joins Selected Work), origin `coursework` (UTS Applied NLP
+  group assignment), and a gallery entry under Client & Research. Copy and
+  numbers come from its poster only; role "NLP Engineer" confirmed by
+  Mike (14 Dec). Poster `specpilot.jpg` (1768 x 2500, exported from his
+  Slides poster) and `specpilot-thumb.webp` (top section, 1200 x 849).
+- `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
+  names the plain-English analyst being built next.
+- `projectCards.ts`: Dinksight description now covers ball tracks and landing maps.
+- Decision record in docs/15 (13 Dec, awaiting review).
+
+**Verified**
+- `node scripts/ui-audit.mjs` (0 findings); every poster path in the data exists.
+- `npm run check` not run: `node_modules` was absent and installing the
+  lockfile waits on Mike's go.
+
+**Open**
+- Poster generator (cairosvg) is kept outside the repo, in the project's shared
+  folder (`portfolio-posters-2026-12-13/source/`).
+- Merge order: PR 14, then PR 15, then this branch.
+
 ## 2026-12-13 - Claude Code (clean redesign)
 
 **Branch:** `claude/project-thread-4ylgq5` (stacked on PR 14; merges draft PR 12)
