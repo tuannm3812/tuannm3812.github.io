@@ -53,6 +53,12 @@ portfolio thumbnails.
   screen capture (no poster for either). No drawn posters; thumbnail files are
   the same as PR 15. Full posters (`*.jpg`, `*.pdf`) are unchanged.
 - Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
+- SpecPilot added at Mike's ask (14 Dec): `resume.ts` project, card, priority
+  (91, 3 stars, so it joins Selected Work), origin `coursework` (UTS Applied NLP
+  group assignment), and a gallery entry under Client & Research. Copy and
+  numbers come from its poster only; role "NLP Engineer" is a placeholder for
+  Mike to confirm. Poster `specpilot.jpg` (1768 x 2500, exported from his
+  Slides poster) and `specpilot-thumb.webp` (top section, 1200 x 849).
 - `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
   names the plain-English analyst being built next.
 - `projectCards.ts`: Dinksight description now covers ball tracks and landing maps.

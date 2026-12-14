@@ -26,6 +26,11 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
     description: 'A private iOS journal that turns voice check-ins into reflections.',
     tags: ['Speech & Voice AI', 'Generative AI', 'SwiftUI'],
   },
+  SpecPilot: {
+    title: 'SpecPilot',
+    description: 'Answers questions on telecom standards and links every claim to its clause.',
+    tags: ['RAG', 'LLM Agents', 'NLP'],
+  },
   'Terminal-Bench Agent Harness': {
     title: 'Agent Harness Evaluation',
     description: "Tests how much an agent's harness, not its model, changes its results.",

@@ -331,6 +331,18 @@ export const resumeData: ResumeData = {
       ],
     },
     {
+      title: 'SpecPilot',
+      category: 'AI Agents & LLM Products',
+      // Private repo (available on request): no source link. The poster is hosted on the site instead.
+      demo: '/assets/posters/specpilot.jpg',
+      impact: 'Answers questions on 3GPP Release 19 and names the clause behind every citation',
+      stack: ['Python', 'RAG', 'LLM Agents', 'NLP'],
+      points: [
+        'Built in a team of six for UTS Applied NLP: an agent that answers questions over 3GPP Release 19 with hybrid retrieval and a status check on every citation.',
+        'Search finds the right clause in the top 5 for 65% of questions, and clause filters lifted the gold parent clause from 67% to 93% in the top 5.',
+      ],
+    },
+    {
       title: 'AI Meal Planner',
       category: 'AI Agents & LLM Products',
       github: 'https://github.com/tuannm3812/ai-meal-planner',

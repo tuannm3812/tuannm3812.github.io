@@ -53,6 +53,8 @@ export const projectOrigin: Record<string, ProjectOrigin> = {
   'FoodLens: Calibrated Food Recognition': 'coursework',
   'NYC Taxi Databricks': 'coursework',
   'FAOSTAT Food Price Shock Dashboard': 'coursework',
+  // UTS Applied NLP group assignment (Group 13, spring 2026).
+  SpecPilot: 'coursework',
   'Gender Equality Policy NLP': 'coursework',
   'Deep Learning Group 10': 'coursework',
   'UTS MDSI LLM Wiki': 'coursework',

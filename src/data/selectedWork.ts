@@ -178,6 +178,25 @@ export const selectedWork: SelectedWork[] = [
     stack: ['Machine Learning', 'NLP', 'Python'],
     code: 'https://github.com/tuannm3812/unsw-ma-hackathon-2026',
   },
+  {
+    id: 'specpilot',
+    group: 'research',
+    short: 'SpecPilot',
+    label: 'Applied NLP · Telecom Standards',
+    title: 'SpecPilot',
+    subtitle: 'Every answer names its clause, and one click opens it.',
+    role: 'NLP Engineer',
+    thumb: '/assets/posters/specpilot-thumb.webp',
+    poster: '/assets/posters/specpilot.jpg',
+    alt: 'Poster: SpecPilot. Ask the standard. Check the clause.',
+    question:
+      'How can engineers trust answers from 3GPP standards when [[the conditions are spread across clauses]]?',
+    built:
+      'An agent that runs [[hybrid retrieval]] over Release 19, answers with clause references and [[checks every citation]] in code.',
+    answer:
+      'Search finds the right clause in the [[top 5 for 65%]] of questions, and clause filters lift the gold parent from 67% to 93%.',
+    stack: ['RAG', 'LLM Agents', 'NLP'],
+  },
 ];
 
 /** Splits "a [[key]] b" into plain and highlighted segments. */
