@@ -172,7 +172,7 @@ export const selectedWork: SelectedWork[] = [
     built:
       'Analysed [[1.45 million loans]] and built [[a flag]] that marks likely slow loans when they are listed.',
     answer:
-      'The flag at listing caught [[2.6 to 4.0 times as many]] of the slowest loans as a historical lookup, in every year tested.',
+      'The flag at listing caught the slowest fifth of loans [[2.6 to 4.0 times better than chance]], against 2.0 to 2.7 for a historical lookup, in every year tested.',
     stack: ['Machine Learning', 'NLP', 'Python'],
     code: 'https://github.com/tuannm3812/unsw-ma-hackathon-2026',
   },
