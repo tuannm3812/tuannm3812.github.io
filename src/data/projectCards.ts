@@ -54,11 +54,12 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
       "Collects Sydney's live bus, train, metro, light rail and ferry feeds into a lakehouse.",
     tags: ['Lakehouse', 'Big Data', 'Python'],
   },
-  // Flagship (Mike, 21 Nov). Ball tracker passed its check and the match app is
-  // built (Dec), with a landing map of ball bounces. Private repo.
+  // Flagship (Mike, 21 Nov). Still being built (repo README, 27 Dec): ball tracking
+  // and the bounce check are open, ball speed not started. Private repo.
   Dinksight: {
     title: 'Dinksight',
-    description: 'Turns pickleball doubles footage into player movement, ball tracks and landing maps.',
+    description:
+      'Turns pickleball doubles footage into player movement, ball tracks and landing maps.',
     tags: ['Computer Vision', 'Dashboards', 'Python'],
   },
   // Built at OpenAI Builder Days; the more complete of Mike's two products

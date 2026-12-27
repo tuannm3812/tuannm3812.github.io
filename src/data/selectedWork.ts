@@ -96,9 +96,9 @@ export const selectedWork: SelectedWork[] = [
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'A [[ghost-trip tracker]] and a [[bunching radar]] are live on a public dashboard; building next: a [[plain-English analyst]] that writes the SQL.',
+      'Of [[490,857 trips]] checked, 400 never ran; a ghost-trip tracker and bunching radar are live on a public dashboard, with a [[plain-English analyst]] that writes the SQL.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
-    // Public dashboard live since 10 Dec (repo README).
+    // Public dashboard live since 10 Dec; trip counts from the 14 Dec final report (repo docs/reports).
     demo: 'https://sydney-transit-lakehouse.pages.dev',
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
   },
@@ -135,7 +135,8 @@ export const selectedWork: SelectedWork[] = [
     question: 'Can an AI plan one meal that actually fits [[your body and budget]]?',
     built:
       '[[Four agents]] that work like one kitchen: one sets the calories, one picks the meal, one checks the nutrition and one prices the shop.',
-    answer: 'Three fixes took plans on target from 10 to [[all 72 of 72]].',
+    answer:
+      'Three fixes took plans on target from 10 to [[all 72 of 72]], and 143 of 144 on a harder workout-day check.',
     stack: ['Multi-Agent Systems', 'RAG', 'FastAPI'],
     demo: 'https://tuannm3812-ai-meal-planner.streamlit.app/',
     code: 'https://github.com/tuannm3812/ai-meal-planner',

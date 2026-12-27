@@ -257,7 +257,7 @@ export const resumeData: ResumeData = {
       stack: ['Python', 'AWS EC2', 'Docker', 'Apache Iceberg', 'DuckDB', 'dbt'],
       points: [
         'Built a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
-        'Shows which scheduled services never ran and where buses bunch, through a ghost-trip tracker and bunching radar on a live public dashboard; a text-to-SQL analyst comes next.',
+        'Judged 490,857 trips to show which scheduled ones never ran (400) and where buses bunch (27,076 events), on a live public dashboard with a plain-English analyst that writes the SQL.',
       ],
     },
     {
@@ -265,11 +265,11 @@ export const resumeData: ResumeData = {
       category: 'Deep Learning & Vision',
       // Private repo: no source link. The poster is hosted on the site instead.
       demo: '/assets/posters/dinksight.jpg',
-      impact: 'Pickleball doubles footage turned into court positions, movement and speed',
+      impact: 'Pickleball doubles footage turned into court positions, movement and ball tracks',
       stack: ['Python', 'Computer Vision', 'Object Tracking', 'React'],
       points: [
-        'Built computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres and ball tracking with uncertainty evidence.',
-        'Built an interactive match-analysis dashboard with replay, court maps, shot and bounce analytics, backed by 600+ automated tests.',
+        'Building computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres, ball tracking and a bounce landing map in a React match dashboard.',
+        'Found 103 of 104 visible players and kept 802 of 887 ball frames within 10 px, with court calibration accurate to a median 0.06 m near the camera.',
       ],
     },
     {
