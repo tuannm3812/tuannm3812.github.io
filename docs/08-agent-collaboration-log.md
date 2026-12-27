@@ -39,6 +39,32 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-27 - Claude Code (project progress refresh)
+
+**Branch:** `claude/progress-refresh-1798345104` (stacked on PR 16, with PR 17 merged in)
+**Scope:** Mike asked to bring the resume and portfolio up to date with current
+project progress before tailoring for job posts. Read-only check of the repos on
+his Mac.
+
+**Changed**
+- Transit: copy now uses the 14 Dec final report (490,857 trips judged, 400
+  ghost trips, 27,076 bunching events) and the plain-English analyst is built.
+  Sync override in `scripts/sync-github-projects.mjs` says built too.
+- Dinksight: back to "Building". The repo README shows ball tracking and the
+  bounce check open and ball speed not started. Results used: 103 of 104
+  players, 802 of 887 ball frames within 10 px, median 0.06 m calibration.
+  The unverified "600+ tests" line is gone.
+- AI Meal Planner: adds 143 of 144 on the workout-day check (main). 144 of 144
+  exists only on an unmerged branch.
+- Public resume PDF regenerated from the updated content file (no phone).
+
+**Verified**
+- `npm run check` (234 tests, build). Public PDF is 2 pages.
+
+**Open / Handoff**
+- Merge order: PR 14, PR 15, PR 16, then this one. PR 17 is included here.
+- Bushfire journal phase and HarborMasters cost result stay off until Mike says so.
+
 ## 2026-12-13 - Claude Code (landscape poster thumbnails)
 
 **Branch:** `claude/portfolio-project-posters` (stacked on PR 15, which stacks on PR 14)
