@@ -39,6 +39,30 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-29 - Claude Code (transit lakehouse poster)
+
+**Branch:** `claude/transit-poster-1229`
+**Scope:** Mike asked about the transport lakehouse poster after the swap below.
+
+**Changed**
+- `transit.jpg` and `transit-thumb.webp`: architecture diagram replaced by the
+  28 Dec landscape poster. The file came from the lakehouse project's own files,
+  not the repo or the Mac.
+- `selectedWork.ts`, `resume.ts` and the sync override: "400 never ran" is now "400 went missing from
+  the live feed", because the final report says a ghost trip is not proof that a
+  bus did not run. The gallery question now uses the same wording.
+- Photo credit (CC BY 4.0) under the transit project in the gallery.
+- `dinksight.jpg` and thumbnail: landscape version of the 3 Dec portrait, same
+  text, results and credits.
+- `fire.pdf` and thumbnail: student email and supervisor name removed from the
+  file's text, not only covered. Do not re-export it from the source unchanged.
+
+**Verified**
+- Links, UI audit, lint, tests, build and page screenshots.
+
+**Open / Handoff**
+- Mike approved all three on 29 Dec. Wildfire still has no landscape poster.
+
 ## 2026-12-29 - Claude Code (landscape posters)
 
 **Branch:** `claude/landscape-posters-1229`
@@ -57,8 +81,7 @@ what should not be touched.
 - `npm run check` parts (links, UI audit, lint, tests, build) and page screenshots.
 
 **Open / Handoff**
-- No landscape poster exists yet for Dinksight or Wildfire (portrait only) or
-  Sydney Transit Lakehouse (diagram only).
+- No landscape poster exists yet for Dinksight or Wildfire (portrait only).
 
 ## 2026-12-27 - Claude Code (project progress refresh)
 

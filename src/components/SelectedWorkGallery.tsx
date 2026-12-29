@@ -207,6 +207,24 @@ export default function SelectedWorkGallery() {
                 )}
               </div>
             )}
+            {current.credit && (
+              <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                {current.credit.text}{' '}
+                {current.credit.links.map((link, i) => (
+                  <span key={link.href}>
+                    {i > 0 && ', '}
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2 hover:text-brand"
+                    >
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </div>
       </div>
