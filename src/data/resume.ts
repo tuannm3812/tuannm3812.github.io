@@ -92,7 +92,7 @@ export const resumeData: ResumeData = {
       company: 'Independent',
       location: 'Sydney, Australia',
       role: 'AI Builder · UTS projects, hackathons and builder events',
-      period: 'Feb 2025 – Present',
+      period: '2025 – Present',
       points: [
         'Build and evaluate [[AI systems end to end]]: LLM agents, RAG, evaluation harnesses and live data pipelines, shipped with tests and demos.',
         'Led a team of 6 in a UTS industry capstone that tested a custom [[AI agent harness]] against an established one, and wrote a [[research paper]] on wildfire prediction.',
@@ -103,7 +103,7 @@ export const resumeData: ResumeData = {
       company: 'Shopee Vietnam',
       location: 'HCMC, Vietnam',
       role: 'Data Optimization & Insights Manager',
-      period: 'Dec 2021 – Jan 2025',
+      period: '2021 – 2025',
       points: [
         'Led an [[insights team of 5]], turning analysis into recommendations for [[top management]] on seller fees, ad campaigns and voucher investment, which lifted investment ROI by 15%.',
         'Put ML into the business: built churn-prediction and K-means seller-segmentation models in Python and BigQuery for the BD team, raising the partner milestone [[graduation rate to 85%+]].',
@@ -115,7 +115,7 @@ export const resumeData: ResumeData = {
       company: 'FPT Software & FPT Digital',
       location: 'Hanoi, Vietnam',
       role: 'Global Affairs Manager & Digital Transformation Consultant',
-      period: 'Dec 2020 – Dec 2021',
+      period: '2020 – 2021',
       points: [
         'Researched [[AI and machine learning applications]] and how to bring them to business clients, turning them into digital transformation roadmaps and data-architecture recommendations.',
         'Delivered CRM implementation workstreams with [[predictive lead scoring]] and pipeline forecasting, working alongside global consulting firms.',
@@ -126,7 +126,7 @@ export const resumeData: ResumeData = {
       company: 'PwC Vietnam',
       location: 'Hanoi, Vietnam',
       role: 'Senior Assurance Associate · Financial Services & Capital Markets',
-      period: 'Aug 2017 – Dec 2020',
+      period: '2017 – 2020',
       points: [
         'Led audit fieldwork as a senior for [[40+ banks, securities firms and investment funds]], owning data validation and reconciliation testing.',
         'Joined the team that automated reconciliation reports with [[Excel VBA macros]] for clients and audit teams, cutting a 2-day reconciliation to [[under 1 hour]].',
