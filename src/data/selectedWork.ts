@@ -32,6 +32,8 @@ export interface SelectedWork {
   stack: Tag[];
   demo?: string;
   code?: string;
+  /** Photo credits the poster itself does not carry, for licences that require one. */
+  credit?: { text: string; links: { label: string; href: string }[] };
 }
 
 export const SELECTED_WORK_GROUPS: { id: SelectedWorkGroup; label: string }[] = [
@@ -92,7 +94,7 @@ export const selectedWork: SelectedWork[] = [
     poster: '/assets/posters/transit.jpg',
     alt: 'Poster: Sydney Transport Live Lakehouse, can one small server turn live transport feeds into answers riders can check?',
     question:
-      'Which scheduled buses [[never actually ran]], and where do buses arrive [[in clumps]]?',
+      'Which scheduled buses [[went missing from the live feed]], and where do buses arrive [[in clumps]]?',
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
@@ -101,6 +103,20 @@ export const selectedWork: SelectedWork[] = [
     // Public dashboard live since 10 Dec; trip counts from the 14 Dec final report (repo docs/reports).
     demo: 'https://sydney-transit-lakehouse.pages.dev',
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
+    credit: {
+      text: 'Poster bus photos by -wuppertaler, cropped:',
+      links: [
+        {
+          label: 'York Street 002',
+          href: 'https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_York_Street_002.jpg',
+        },
+        {
+          label: 'York Street 008',
+          href: 'https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_York_Street_008.jpg',
+        },
+        { label: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
+      ],
+    },
   },
   {
     id: 'fire-prediction',

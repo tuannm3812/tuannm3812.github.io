@@ -50,14 +50,18 @@ what should not be touched.
   not the repo or the Mac.
 - `selectedWork.ts`, `resume.ts` and the sync override: "400 never ran" is now "400 went missing from
   the live feed", because the final report says a ghost trip is not proof that a
-  bus did not run.
+  bus did not run. The gallery question now uses the same wording.
+- Photo credit (CC BY 4.0) under the transit project in the gallery.
+- `dinksight.jpg` and thumbnail: landscape version of the 3 Dec portrait, same
+  text, results and credits.
+- `fire.pdf` and thumbnail: student email and supervisor name removed from the
+  file's text, not only covered. Do not re-export it from the source unchanged.
 
 **Verified**
 - Links, UI audit, lint, tests, build and page screenshots.
 
 **Open / Handoff**
-- Merge only after Mike signs off the poster. Dinksight and Wildfire still have
-  no landscape poster.
+- Mike approved all three on 29 Dec. Wildfire still has no landscape poster.
 
 ## 2026-12-29 - Claude Code (landscape posters)
 
