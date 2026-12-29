@@ -52,7 +52,7 @@ export const selectedWork: SelectedWork[] = [
     role: 'AI Engineer',
     thumb: '/assets/posters/t2sql-thumb.webp',
     poster: '/assets/posters/t2sql.jpg',
-    alt: 'Poster: Ask in English. Inspect the SQL.',
+    alt: 'Poster: Ask your data. Inspect the answer.',
     question: 'How can business users ask a database questions without trusting [[a black box]]?',
     built:
       'An agent that picks the relevant tables, drafts SQL, and [[checks it before running it read-only]] on SQLite, DuckDB or PostgreSQL.',
@@ -189,7 +189,7 @@ export const selectedWork: SelectedWork[] = [
     role: 'NLP Engineer',
     thumb: '/assets/posters/specpilot-thumb.webp',
     poster: '/assets/posters/specpilot.jpg',
-    alt: 'Poster: SpecPilot. Ask the standard. Check the clause.',
+    alt: 'Poster: SpecPilot, ask the standard, check the clause',
     question:
       'How can engineers trust answers from 3GPP standards when [[the conditions are spread across clauses]]?',
     built:

@@ -5,6 +5,15 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 29 December 2026 — Newest landscape posters
+
+Mike asked why the site did not use his latest landscape posters. AI Meal
+Planner and SpecPilot move from the top of a portrait poster to their landscape
+builds; Agent Harness and Text-to-SQL move to their newest landscape builds.
+Dinksight and Wildfire still have portrait posters only, and Sydney Transit
+Lakehouse shows its architecture diagram because it has no poster. Supersedes
+the poster lists in the 13 December entry below.
+
 ## 13 December 2026 — Landscape poster thumbnails (awaiting review)
 
 Mike asked for "beautiful landscape posters" as project thumbnails, then said

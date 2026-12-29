@@ -39,6 +39,27 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-29 - Claude Code (landscape posters)
+
+**Branch:** `claude/landscape-posters-1229`
+**Scope:** Mike asked for his latest landscape posters on the project cards.
+
+**Changed**
+- `public/assets/posters/`: harness, meal, specpilot and t2sql (poster and
+  thumbnail) re-rendered from the newest `poster-landscape.pdf` on his Mac.
+  Source folders: `project-15-strategy/deliverables/portfolio-showcase/uts-deck/poster/output`,
+  `ai-meal-planner/docs/showcase/uts-deck/output`,
+  `specpilot-worktrees/kit-poster/docs/showcase/uts-kit-poster/output` (a
+  worktree, easy to miss) and `aipa-text-to-sql-agent/docs/showcase/uts-deck/poster/output`.
+- Kiva and Dinksight compared with the Mac copies: already the newest.
+
+**Verified**
+- `npm run check` parts (links, UI audit, lint, tests, build) and page screenshots.
+
+**Open / Handoff**
+- No landscape poster exists yet for Dinksight or Wildfire (portrait only) or
+  Sydney Transit Lakehouse (diagram only).
+
 ## 2026-12-27 - Claude Code (project progress refresh)
 
 **Branch:** `claude/progress-refresh-1798345104` (stacked on PR 16, with PR 17 merged in)
