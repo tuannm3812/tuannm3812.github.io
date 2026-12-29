@@ -1,22 +1,9 @@
 import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 import TagChip from './TagChip';
-import {
-  SELECTED_WORK_GROUPS,
-  selectedWork,
-  splitKeyTerms,
-  type SelectedWorkGroup,
-} from '../data/selectedWork';
-
-type Filter = 'all' | SelectedWorkGroup;
-
-const GROUP_TONE: Record<SelectedWorkGroup, { text: string; dot: string }> = {
-  research: { text: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-600 dark:bg-amber-400' },
-  product: { text: 'text-brand dark:text-sky-300', dot: 'bg-brand dark:bg-sky-300' },
-  event: { text: 'text-purple-700 dark:text-purple-300', dot: 'bg-purple-700 dark:bg-purple-300' },
-};
+import { selectedWork, splitKeyTerms } from '../data/selectedWork';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -25,9 +12,9 @@ function KeyTerms({ text }: { text: string }) {
     <>
       {splitKeyTerms(text).map((part, i) =>
         part.key ? (
-          <mark key={i} className="key-term">
+          <strong key={i} className="font-semibold text-[#1f1f1f] dark:text-white">
             {part.text}
-          </mark>
+          </strong>
         ) : (
           <span key={i}>{part.text}</span>
         ),
@@ -37,14 +24,13 @@ function KeyTerms({ text }: { text: string }) {
 }
 
 export default function SelectedWorkGallery() {
-  const [filter, setFilter] = useState<Filter>('all');
+  // The group filter was dropped on 13 Dec: the Projects page already has one.
   const [index, setIndex] = useState(0);
 
-  const list = selectedWork.filter((p) => filter === 'all' || p.group === filter);
+  const list = selectedWork;
   const current = list[Math.min(index, list.length - 1)];
   const at = list.indexOf(current);
   const go = (i: number) => setIndex((i + list.length) % list.length);
-  const tone = GROUP_TONE[current.group];
   // Swipe left or right on the cover to change project (phones).
   const touchX = useRef<number | null>(null);
   const onTouchEnd = (x: number) => {
@@ -53,49 +39,15 @@ export default function SelectedWorkGallery() {
     touchX.current = null;
     if (Math.abs(dx) > 48) go(dx < 0 ? at + 1 : at - 1);
   };
-  const filters: { id: Filter; label: string }[] = [
-    { id: 'all', label: 'All' },
-    ...SELECTED_WORK_GROUPS,
-  ];
 
   return (
     <section className="space-y-8" aria-labelledby="selected-work-heading">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-2">
-          <p className="font-hand text-3xl font-bold leading-none text-brand dark:text-sky-300">
-            Selected Work
-          </p>
-          <h2
-            id="selected-work-heading"
-            className="text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.08]"
-          >
-            From messy question to <span className="hand-underline">working answer.</span>
-          </h2>
-        </div>
-        <div
-          role="group"
-          aria-label="Filter selected work"
-          className="scrollbar-none flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full bg-slate-100 p-1 dark:bg-slate-900"
-        >
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              aria-pressed={filter === f.id}
-              onClick={() => {
-                setFilter(f.id);
-                setIndex(0);
-              }}
-              className={`min-h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-sm font-semibold transition-colors ${
-                filter === f.id
-                  ? 'bg-white text-slate-950 shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
+        <SectionHeading
+          id="selected-work-heading"
+          title="Selected work"
+          intro="The question, what I built and the answer. Open a poster to read it in full."
+        />
       </div>
 
       <div
@@ -112,7 +64,7 @@ export default function SelectedWorkGallery() {
             target="_blank"
             rel="noreferrer"
             aria-label={`Open the full poster for ${current.title}`}
-            className="surface-card block overflow-hidden rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_24px_48px_-24px_rgba(15,23,42,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="media-mat block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <motion.img
               key={current.id}
@@ -124,7 +76,7 @@ export default function SelectedWorkGallery() {
               width={1200}
               height={848}
               loading="lazy"
-              className="aspect-[1.414/1] w-full bg-white object-cover object-top"
+              className="aspect-[1.414/1] w-full rounded-md bg-white object-cover object-top"
             />
           </a>
           <figcaption className="flex items-center gap-3">
@@ -143,7 +95,7 @@ export default function SelectedWorkGallery() {
                     onClick={() => go(i)}
                     className={`w-[4.5rem] shrink-0 overflow-hidden rounded-md bg-white ring-2 transition-[opacity,box-shadow] lg:w-16 xl:w-[4.25rem] ${
                       i === at
-                        ? 'ring-brand dark:ring-sky-300'
+                        ? 'ring-brand dark:ring-[#8aa8ff]'
                         : 'opacity-60 ring-slate-200 hover:opacity-100 dark:ring-slate-700'
                     }`}
                   >
@@ -175,7 +127,7 @@ export default function SelectedWorkGallery() {
                 type="button"
                 onClick={() => go(at + 1)}
                 aria-label="Next project"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-950 text-white transition-colors hover:bg-brand dark:bg-white dark:text-slate-950 dark:hover:bg-sky-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-950 text-white transition-colors hover:bg-brand dark:bg-white dark:text-slate-950 dark:hover:bg-[#8aa8ff]"
               >
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
@@ -185,11 +137,8 @@ export default function SelectedWorkGallery() {
 
         <div className="flex min-w-0 flex-col gap-6 lg:pt-2">
           <div className="space-y-2.5">
-            <p className={`flex items-center gap-2 text-[13px] font-bold ${tone.text}`}>
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${tone.dot}`} />
-              {current.label}
-            </p>
-            <h3 className="text-3xl font-bold leading-[1.08] tracking-tight text-balance md:text-[2.1rem]">
+            <p className="text-sm text-slate-500 dark:text-slate-400">{current.label}</p>
+            <h3 className="text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-balance md:text-[2.25rem]">
               {current.title}
             </h3>
             <p className="text-lg font-medium leading-snug text-slate-700 text-pretty dark:text-slate-300 md:text-[1.2rem]">
@@ -209,7 +158,7 @@ export default function SelectedWorkGallery() {
               ] as const
             ).map(([term, text]) => (
               <div key={term} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
-                <dt className="font-hand text-[1.4rem] font-bold leading-tight text-brand dark:text-sky-300">
+                <dt className="pt-0.5 text-sm font-semibold capitalize text-brand dark:text-[#8aa8ff]">
                   {term}
                 </dt>
                 <dd
@@ -261,11 +210,6 @@ export default function SelectedWorkGallery() {
           </div>
         </div>
       </div>
-
-      <Link to="/projects" className="btn-secondary w-fit">
-        Browse All Projects
-        <ArrowRight size={18} aria-hidden="true" />
-      </Link>
     </section>
   );
 }

@@ -14,6 +14,8 @@ export const projectPriority: Record<string, PriorityDetails> = {
   Dinksight: { score: 94, stars: 3 },
   'UNSW MA Hackathon 2026': { score: 93, stars: 2 },
   'FarmLens: NSW Crop Suitability Explorer': { score: 92, stars: 3 },
+  // Added to Selected Work at Mike's ask (14 Dec).
+  SpecPilot: { score: 91, stars: 3 },
   'Pocket Dojo': { score: 88, stars: 2 },
   // Weak (Mike, 18 Nov): off Home and out of Selected Work (21 Nov).
   CircleU: { score: 76, stars: 2 },

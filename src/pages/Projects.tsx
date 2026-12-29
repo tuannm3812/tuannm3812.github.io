@@ -17,6 +17,8 @@ import type { Project } from '../data/resume';
 import { getProjectCard } from '../lib/projectCards';
 import { FILTER_GROUPS, TAG_GROUPS, type TagGroup } from '../data/tagVocabulary';
 import TagChip from '../components/TagChip';
+import SelectedWorkGallery from '../components/SelectedWorkGallery';
+import { selectedWork } from '../data/selectedWork';
 
 // The unfiltered grid runs to ~40 cards of equal visual weight, which buries the
 // strongest work. With no filter applied, every 3-star project in
@@ -24,7 +26,10 @@ import TagChip from '../components/TagChip';
 // origin (projectOrigin.ts) so self-initiated work reads before set coursework.
 // Each group shows a short preview; any active filter falls back to one grid.
 // Kaggle, other and coursework render as one-line index rows; Selected Work and
-// hackathons use compact cards with a small thumbnail (Mike, 18 Nov).
+// hackathons use poster cards. Since the clean redesign (13 Dec) the poster
+// gallery leads the unfiltered page, and cards skip projects it already shows.
+const GALLERY_TITLES = new Set(selectedWork.map((w) => w.title));
+const CARD_GRID = 'grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3';
 const INDEX_ORIGINS = new Set<ProjectOrigin>(['kaggle', 'other', 'coursework']);
 const SECTION_PREVIEW_COUNT: Record<ProjectOrigin, number> = {
   personal: 6,
@@ -36,8 +41,8 @@ const SECTION_PREVIEW_COUNT: Record<ProjectOrigin, number> = {
 
 function PlaygroundTable({ episodes }: { episodes: Project[] }) {
   return (
-    <div className="surface-card overflow-hidden">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200/80 px-5 py-4 dark:border-slate-800/80">
+    <div className="overflow-hidden border-y border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 px-1 py-4 dark:border-slate-800">
         <h3 className="text-base font-bold tracking-tight">Kaggle Playground Series, Season 6</h3>
         <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
           {episodes.length} monthly tabular competitions
@@ -50,7 +55,7 @@ function PlaygroundTable({ episodes }: { episodes: Project[] }) {
               href={project.github}
               target="_blank"
               rel="noreferrer"
-              className="group grid grid-cols-[4rem_1fr_auto] items-baseline gap-x-4 px-5 py-3 text-sm transition-colors hover:bg-brand/5"
+              className="group grid grid-cols-[4rem_1fr_auto] items-baseline gap-x-4 px-1 py-3 text-sm transition-colors hover:text-brand"
             >
               <span className="text-xs font-bold tabular-nums text-brand dark:text-sky-300">
                 {getPlaygroundEpisode(project.title)}
@@ -105,7 +110,8 @@ export default function Projects() {
 
   const isFiltered = activeCategory !== 'All' || Boolean(selectedTag);
   const { flagship, archive } = splitFlagshipProjects(filteredProjects);
-  const featuredProjects = isFiltered ? [] : flagship;
+  const inGallery = (project: Project) => GALLERY_TITLES.has(getProjectCard(project).title);
+  const featuredProjects = isFiltered ? [] : flagship.filter((p) => !inGallery(p));
   const { groups, playground } = groupProjectsByOrigin(archive);
   // One leftover self-initiated card (the rest are Selected Work) is not worth a
   // section of its own, so it joins Other Projects.
@@ -116,20 +122,19 @@ export default function Projects() {
   }
 
   return (
-    <div className="space-y-8 pb-24">
-      <div className="max-w-3xl space-y-3">
-        <p className="hand-eyebrow">Projects</p>
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+    <div className="space-y-12 pb-24">
+      <div className="max-w-3xl space-y-6 pt-16 md:pt-20">
+        <h1 className="page-title">
           Everything <span className="hand-underline">I've built.</span>
         </h1>
-        <p className="text-lg text-slate-500 dark:text-slate-400">
+        <p className="lede">
           AI agents, ML models, data pipelines and competition work. My own projects come first.
         </p>
       </div>
 
       <div className="flex flex-col gap-4">
         <div className="scroll-fade-x -mx-4 flex overflow-x-auto px-4 pb-2 pr-12 scrollbar-none md:mx-0 md:px-0">
-          <div className="flex gap-1.5 rounded-full border border-slate-200/50 bg-slate-100/60 p-1 backdrop-blur-md dark:border-slate-800/50 dark:bg-slate-900/60">
+          <div className="flex gap-1">
             {categories.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -142,7 +147,7 @@ export default function Projects() {
                   {isActive && (
                     <motion.span
                       layoutId="active-project-pill"
-                      className="absolute inset-0 rounded-full bg-slate-950 shadow-sm dark:bg-white"
+                      className="absolute inset-0 rounded-full bg-[#1f1f1f] dark:bg-white"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -182,14 +187,12 @@ export default function Projects() {
         )}
       </div>
 
+      {!isFiltered && <SelectedWorkGallery />}
+
       {featuredProjects.length > 0 && (
-        <section className="space-y-6">
-          <SectionHeading
-            hand="Start Here"
-            title="Selected Work"
-            aside={`${featuredProjects.length} of ${filteredProjects.length}`}
-          />
-          <div className="grid gap-4 lg:grid-cols-2">
+        <section className="space-y-8 pt-6" aria-labelledby="also-selected">
+          <SectionHeading id="also-selected" title="Also selected" />
+          <div className={CARD_GRID}>
             {featuredProjects.map((project) => (
               <ShowcaseCard key={project.title} project={project} onTagClick={setSelectedTag} />
             ))}
@@ -199,7 +202,7 @@ export default function Projects() {
 
       {isFiltered ? (
         <section className="space-y-4">
-          <motion.div layout className="grid gap-4 lg:grid-cols-2">
+          <motion.div layout className={CARD_GRID}>
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
                 <ShowcaseCard key={project.title} project={project} onTagClick={setSelectedTag} />
@@ -208,8 +211,8 @@ export default function Projects() {
           </motion.div>
         </section>
       ) : (
-        ORIGIN_SECTIONS.map(({ origin, title, note }) => {
-          const sectionProjects = groups.get(origin) ?? [];
+        ORIGIN_SECTIONS.map(({ origin, title }) => {
+          const sectionProjects = (groups.get(origin) ?? []).filter((p) => !inGallery(p));
           const extra = origin === 'kaggle' ? playground : [];
           if (sectionProjects.length + extra.length === 0) return null;
           const asIndex = INDEX_ORIGINS.has(origin);
@@ -220,10 +223,9 @@ export default function Projects() {
             ? sectionProjects.slice(0, SECTION_PREVIEW_COUNT[origin])
             : sectionProjects;
           return (
-            <section key={origin} className="space-y-6 pt-10" aria-labelledby={`origin-${origin}`}>
+            <section key={origin} className="space-y-10 pt-16" aria-labelledby={`origin-${origin}`}>
               <SectionHeading
                 id={`origin-${origin}`}
-                hand={note}
                 title={title}
                 aside={sectionProjects.length + extra.length}
               />
@@ -231,7 +233,7 @@ export default function Projects() {
                 (asIndex ? (
                   <ProjectIndex projects={shown} />
                 ) : (
-                  <div className="grid gap-4 lg:grid-cols-2">
+                  <div className={CARD_GRID}>
                     {shown.map((project) => (
                       <ShowcaseCard
                         key={project.title}

@@ -1,27 +1,31 @@
 import type { ReactNode } from 'react';
 
-/** Handwritten Title Case eyebrow over a bold h2; used on Experience and Projects. */
+/**
+ * Section heading (clean redesign, 13 Dec): one large medium-weight title, an
+ * optional plain intro line, and at most one quiet note on the right. The
+ * handwritten eyebrows are gone; Caveat stays only in each page's h1.
+ */
 export default function SectionHeading({
-  hand,
   title,
+  intro,
   id,
   aside,
 }: {
-  hand: string;
   title: string;
+  intro?: string;
   id?: string;
   aside?: ReactNode;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div className="space-y-1.5">
-        <p className="hand-eyebrow">{hand}</p>
-        <h2 id={id} className="text-3xl font-bold tracking-tight md:text-4xl">
+    <div className="flex items-end justify-between gap-6">
+      <div className="max-w-3xl space-y-3">
+        <h2 id={id} className="section-title">
           {title}
         </h2>
+        {intro && <p className="text-lg text-slate-600 dark:text-slate-400">{intro}</p>}
       </div>
       {aside && (
-        <span className="pb-1.5 text-sm font-semibold tabular-nums text-slate-400 dark:text-slate-500">
+        <span className="shrink-0 pb-2 text-[15px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
           {aside}
         </span>
       )}

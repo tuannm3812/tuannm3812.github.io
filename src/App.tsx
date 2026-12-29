@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Experience from './pages/Experience';
@@ -17,34 +18,36 @@ const LoadingFallback = () => (
 
 export default function App() {
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/projects" element={<Projects />} />
-          {['/blog', '/blog/:postId'].map((path) => (
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/projects" element={<Projects />} />
+            {['/blog', '/blog/:postId'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <Blog />
+                  </Suspense>
+                }
+              />
+            ))}
             <Route
-              key={path}
-              path={path}
+              path="/contact"
               element={
                 <Suspense fallback={<LoadingFallback />}>
-                  <Blog />
+                  <Contact />
                 </Suspense>
               }
             />
-          ))}
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<LoadingFallback />}>
-                <Contact />
-              </Suspense>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Layout>
-    </Router>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </MotionConfig>
   );
 }

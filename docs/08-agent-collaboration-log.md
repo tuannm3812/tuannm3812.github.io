@@ -39,6 +39,109 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2026-12-27 - Claude Code (project progress refresh)
+
+**Branch:** `claude/progress-refresh-1798345104` (stacked on PR 16, with PR 17 merged in)
+**Scope:** Mike asked to bring the resume and portfolio up to date with current
+project progress before tailoring for job posts. Read-only check of the repos on
+his Mac.
+
+**Changed**
+- Transit: copy now uses the 14 Dec final report (490,857 trips judged, 400
+  ghost trips, 27,076 bunching events) and the plain-English analyst is built.
+  Sync override in `scripts/sync-github-projects.mjs` says built too.
+- Dinksight: back to "Building". The repo README shows ball tracking and the
+  bounce check open and ball speed not started. Results used: 103 of 104
+  players, 802 of 887 ball frames within 10 px, median 0.06 m calibration.
+  The unverified "600+ tests" line is gone.
+- AI Meal Planner: adds 143 of 144 on the workout-day check (main). 144 of 144
+  exists only on an unmerged branch.
+- Public resume PDF regenerated from the updated content file (no phone).
+
+**Verified**
+- `npm run check` (234 tests, build). Public PDF is 2 pages.
+
+**Open / Handoff**
+- Merge order: PR 14, PR 15, PR 16, then this one. PR 17 is included here.
+- Bushfire journal phase and HarborMasters cost result stay off until Mike says so.
+
+## 2026-12-13 - Claude Code (landscape poster thumbnails)
+
+**Branch:** `claude/portfolio-project-posters` (stacked on PR 15, which stacks on PR 14)
+**Scope:** Mike asked for project updates and "beautiful landscape posters" as
+portfolio thumbnails.
+
+**Changed**
+- Thumbnails use Mike's own posters (his rule, 13-14 Dec). Landscape posters:
+  Text-to-SQL, Agent Harness, Transit, Kiva, FarmLens, CircleU. Portrait
+  posters, shown as their top section: Dinksight (11 Dec poster), AI Meal
+  Planner, Wildfire. Smart Intersection keeps its deck cover and Half-time its
+  screen capture (no poster for either). No drawn posters; thumbnail files are
+  the same as PR 15. Full posters (`*.jpg`, `*.pdf`) are unchanged.
+- Pocket Dojo has no poster or deck, so it keeps the site's drawn cover.
+- SpecPilot added at Mike's ask (14 Dec): `resume.ts` project, card, priority
+  (91, 3 stars, so it joins Selected Work), origin `coursework` (UTS Applied NLP
+  group assignment), and a gallery entry under Client & Research. Copy and
+  numbers come from its poster only; role "NLP Engineer" confirmed by
+  Mike (14 Dec). Poster `specpilot.jpg` (1768 x 2500, exported from his
+  Slides poster) and `specpilot-thumb.webp` (top section, 1200 x 849).
+- `selectedWork.ts`: transit gets its public dashboard as `demo`; the answer
+  names the plain-English analyst being built next.
+- `projectCards.ts`: Dinksight description now covers ball tracks and landing maps.
+- Decision record in docs/15 (13 Dec, awaiting review).
+
+**Verified**
+- `node scripts/ui-audit.mjs` (0 findings); every poster path in the data exists.
+- `npm run check` not run: `node_modules` was absent and installing the
+  lockfile waits on Mike's go.
+
+**Open**
+- Poster generator (cairosvg) is kept outside the repo, in the project's shared
+  folder (`portfolio-posters-2026-12-13/source/`).
+- Merge order: PR 14, then PR 15, then this branch.
+
+## 2026-12-13 - Claude Code (clean redesign)
+
+**Branch:** `claude/project-thread-4ylgq5` (stacked on PR 14; merges draft PR 12)
+**Scope:** DeepMind-inspired clean restyle of every page, new logo, Material
+Symbols icons, newer Dinksight poster from Mike's Mac.
+
+**Changed**
+- `src/index.css`: type scale, pill buttons, `.media-mat`, white page.
+- `Layout`, `Home`, `Projects`, `Experience`, `Contact`, `Blog`,
+  `SectionHeading`, `ShowcaseCard`, `SelectedWorkGallery` restyled.
+- `artwork/SketchIcon.tsx` now draws Material Symbols (`materialPaths.ts`,
+  generated from `@material-symbols/svg-400`); `artwork/Wordmark.tsx` is the new
+  logo; `public/favicon.svg` and `public/apple-touch-icon.png` replaced.
+- `public/assets/posters/dinksight*.{jpg,webp}` from the Dinksight showcase poster (11 Dec).
+- Decision record in docs/15 (13 Dec).
+
+**Verified**
+- `npm run check` passes. Desktop, phone and dark screenshots checked.
+
+**Open**
+- `public/assets/artwork/` still holds the old Lucide-style standalone SVGs.
+- Merge order: PR 14 first, then this branch.
+
+## 2026-12-12 - Claude Code (December project refresh)
+
+**Branch:** `claude/project-thread-std1uc`
+**Scope:** Bring transit and Dinksight copy up to date with their December state (Mike's go, 12 Dec).
+
+**Changed**
+
+- Transit lakehouse: the Home gallery now says the ghost-trip tracker and bunching radar are live on a public dashboard, with a text-to-SQL analyst next (`selectedWork.ts`, `resume.ts`). A TODO marks where the dashboard URL goes as `demo`.
+- Dinksight: the Projects copy says built rather than building (`resume.ts`).
+
+**Verified**
+
+- `npm run check`.
+
+**Open / Handoff**
+
+- Waiting on Mike: transit dashboard URL, Dinksight case-study merge and the 3 Dec poster, whether Dinksight joins the Home gallery, the Lục Âm repo and visibility, the four new Kaggle repos (NFL Big Data Bowl 2027, Gemma 4 Agent, CASMI26, Name That LLM), and the Kiva Looker link.
+- The public resume PDF (`scripts/resume/resume.html`, generated from Mike's content file) still says transit is "Building".
+
 ## 2026-12-01 - Claude Code (site title and description)
 
 **Branch:** `claude/project-thread-0b66ka`
@@ -57,6 +160,16 @@ what should not be touched.
 
 - Other route descriptions (Contact, Blog) still mention MLOps. They were left as they are.
 - Cached link previews on LinkedIn and other sites refresh only when re-scraped (for example with LinkedIn Post Inspector).
+## 2026-11-28 - Claude Code (personal logo and cleaner layout mock)
+
+- Added the logo pair Mike chose: "Mike." wordmark in the header, "tn" tile as
+  `public/favicon.svg`. Drafts canvas lives outside the repo.
+- Mock of a cleaner layout: plain backdrop, plain-text nav, "Open to work"
+  status, neutral grey tags, unboxed project cards and index lists, grey habit
+  connector, closing band as a top rule. Decision record in docs/15.
+- Verified with `npm run check` and before/after screenshots of Home and Projects.
+- Open: Mike's review of the mock; the brand kit (logo files, colours, type,
+  icons, usage rules) follows once the layout is settled.
 
 ## 2026-11-24 - Claude Code (Home gallery and closing band)
 

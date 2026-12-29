@@ -84,7 +84,7 @@ export const selectedWork: SelectedWork[] = [
     id: 'transit-lakehouse',
     group: 'product',
     short: 'Transit Lakehouse',
-    label: 'Data Engineering · Live Public Transport',
+    label: 'Data Engineering · Live Dashboard',
     title: 'Sydney Transit Lakehouse',
     subtitle: 'Live feeds show where the timetable and the street disagree.',
     role: 'Data Engineer',
@@ -96,8 +96,10 @@ export const selectedWork: SelectedWork[] = [
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'Building toward a [[ghost-trip tracker]], a [[bunching radar]] and a public dashboard.',
+      'Of [[490,857 trips]] checked, 400 never ran; a ghost-trip tracker and bunching radar are live on a public dashboard, with a [[plain-English analyst]] that writes the SQL.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
+    // Public dashboard live since 10 Dec; trip counts from the 14 Dec final report (repo docs/reports).
+    demo: 'https://sydney-transit-lakehouse.pages.dev',
     code: 'https://github.com/tuannm3812/sydney-transit-lakehouse',
   },
   {
@@ -133,7 +135,8 @@ export const selectedWork: SelectedWork[] = [
     question: 'Can an AI plan one meal that actually fits [[your body and budget]]?',
     built:
       '[[Four agents]] that work like one kitchen: one sets the calories, one picks the meal, one checks the nutrition and one prices the shop.',
-    answer: 'Three fixes took plans on target from 10 to [[all 72 of 72]].',
+    answer:
+      'Three fixes took plans on target from 10 to [[all 72 of 72]], and 143 of 144 on a harder workout-day check.',
     stack: ['Multi-Agent Systems', 'RAG', 'FastAPI'],
     demo: 'https://tuannm3812-ai-meal-planner.streamlit.app/',
     code: 'https://github.com/tuannm3812/ai-meal-planner',
@@ -175,6 +178,25 @@ export const selectedWork: SelectedWork[] = [
       'The flag at listing caught the slowest fifth of loans [[2.6 to 4.0 times better than chance]], against 2.0 to 2.7 for a historical lookup, in every year tested.',
     stack: ['Machine Learning', 'NLP', 'Python'],
     code: 'https://github.com/tuannm3812/unsw-ma-hackathon-2026',
+  },
+  {
+    id: 'specpilot',
+    group: 'research',
+    short: 'SpecPilot',
+    label: 'Applied NLP · Telecom Standards',
+    title: 'SpecPilot',
+    subtitle: 'Every answer names its clause, and one click opens it.',
+    role: 'NLP Engineer',
+    thumb: '/assets/posters/specpilot-thumb.webp',
+    poster: '/assets/posters/specpilot.jpg',
+    alt: 'Poster: SpecPilot. Ask the standard. Check the clause.',
+    question:
+      'How can engineers trust answers from 3GPP standards when [[the conditions are spread across clauses]]?',
+    built:
+      'An agent that runs [[hybrid retrieval]] over Release 19, answers with clause references and [[checks every citation]] in code.',
+    answer:
+      'Search finds the right clause in the [[top 5 for 65%]] of questions, and clause filters lift the gold parent from 67% to 93%.',
+    stack: ['RAG', 'LLM Agents', 'NLP'],
   },
 ];
 

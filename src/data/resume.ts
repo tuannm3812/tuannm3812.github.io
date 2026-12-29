@@ -256,8 +256,8 @@ export const resumeData: ResumeData = {
       impact: 'Live lakehouse on Transport for NSW real-time feeds',
       stack: ['Python', 'AWS EC2', 'Docker', 'Apache Iceberg', 'DuckDB', 'dbt'],
       points: [
-        'Building a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
-        'Designed to show which scheduled services never ran and where buses bunch, through dbt marts, a public dashboard and a text-to-SQL analyst.',
+        'Built a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
+        'Judged 490,857 trips to show which scheduled ones never ran (400) and where buses bunch (27,076 events), on a live public dashboard with a plain-English analyst that writes the SQL.',
       ],
     },
     {
@@ -265,11 +265,11 @@ export const resumeData: ResumeData = {
       category: 'Deep Learning & Vision',
       // Private repo: no source link. The poster is hosted on the site instead.
       demo: '/assets/posters/dinksight.jpg',
-      impact: 'Pickleball doubles footage turned into court positions, movement and speed',
+      impact: 'Pickleball doubles footage turned into court positions, movement and ball tracks',
       stack: ['Python', 'Computer Vision', 'Object Tracking', 'React'],
       points: [
-        'Building computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres and ball tracking with uncertainty evidence.',
-        'Built an interactive match-analysis dashboard with replay, court maps, shot and bounce analytics, backed by 600+ automated tests.',
+        'Building computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres, ball tracking and a bounce landing map in a React match dashboard.',
+        'Found 103 of 104 visible players and kept 802 of 887 ball frames within 10 px, with court calibration accurate to a median 0.06 m near the camera.',
       ],
     },
     {
@@ -328,6 +328,18 @@ export const resumeData: ResumeData = {
       points: [
         'Built an interactive diagnostic app for mapping developer workflow decisions into profile outcomes across delivery and recovery scenarios.',
         'Applied Streamlit UX, scoring logic, decision-flow design, deployment packaging, and product-style prompts covering iteration, legacy systems, deployment pressure, and recovery patterns.',
+      ],
+    },
+    {
+      title: 'SpecPilot',
+      category: 'AI Agents & LLM Products',
+      // Private repo (available on request): no source link. The poster is hosted on the site instead.
+      demo: '/assets/posters/specpilot.jpg',
+      impact: 'Answers questions on 3GPP Release 19 and names the clause behind every citation',
+      stack: ['Python', 'RAG', 'LLM Agents', 'NLP'],
+      points: [
+        'Built in a team of six for UTS Applied NLP: an agent that answers questions over 3GPP Release 19 with hybrid retrieval and a status check on every citation.',
+        'Search finds the right clause in the top 5 for 65% of questions, and clause filters lifted the gold parent clause from 67% to 93% in the top 5.',
       ],
     },
     {
