@@ -90,13 +90,13 @@ export const selectedWork: SelectedWork[] = [
     role: 'Data Engineer',
     thumb: '/assets/posters/transit-thumb.webp',
     poster: '/assets/posters/transit.jpg',
-    alt: 'Architecture: live transport feeds to a collector, Iceberg lakehouse tables, dbt gold tables and products',
+    alt: 'Poster: Sydney Transport Live Lakehouse, can one small server turn live transport feeds into answers riders can check?',
     question:
       'Which scheduled buses [[never actually ran]], and where do buses arrive [[in clumps]]?',
     built:
       'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
     answer:
-      'Of [[490,857 trips]] checked, 400 never ran; a ghost-trip tracker and bunching radar are live on a public dashboard, with a [[plain-English analyst]] that writes the SQL.',
+      'Of [[490,857 trips]] checked, 400 went missing from the live feed; a ghost-trip tracker and bunching radar are live on a public dashboard, with a [[plain-English analyst]] that writes the SQL.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
     // Public dashboard live since 10 Dec; trip counts from the 14 Dec final report (repo docs/reports).
     demo: 'https://sydney-transit-lakehouse.pages.dev',

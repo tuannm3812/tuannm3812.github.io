@@ -257,7 +257,7 @@ export const resumeData: ResumeData = {
       stack: ['Python', 'AWS EC2', 'Docker', 'Apache Iceberg', 'DuckDB', 'dbt'],
       points: [
         'Built a live lakehouse on Transport for NSW real-time feeds for buses, trains, metro, light rail and ferries: an always-on collector on AWS, replayable raw snapshots and Apache Iceberg tables.',
-        'Judged 490,857 trips to show which scheduled ones never ran (400) and where buses bunch (27,076 events), on a live public dashboard with a plain-English analyst that writes the SQL.',
+        'Judged 490,857 trips to show which scheduled ones went missing from the live feed (400) and where buses bunch (27,076 events), on a live public dashboard with a plain-English analyst that writes the SQL.',
       ],
     },
     {

@@ -10,8 +10,8 @@ decided and when.
 Mike asked why the site did not use his latest landscape posters. AI Meal
 Planner and SpecPilot move from the top of a portrait poster to their landscape
 builds; Agent Harness and Text-to-SQL move to their newest landscape builds.
-Dinksight and Wildfire still have portrait posters only, and Sydney Transit
-Lakehouse shows its architecture diagram because it has no poster. Supersedes
+Dinksight and Wildfire still have portrait posters only. Sydney Transit
+Lakehouse replaces its architecture diagram with the 28 December poster. Supersedes
 the poster lists in the 13 December entry below.
 
 ## 13 December 2026 — Landscape poster thumbnails (awaiting review)
