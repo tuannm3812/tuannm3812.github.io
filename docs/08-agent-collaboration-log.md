@@ -39,6 +39,27 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2027-01-01 - Claude Code (Projects page: result charts)
+
+**Branch:** `claude/project-thread-6r21ip`
+**Scope:** Content and visuals of Selected work on the Projects page.
+
+**Changed**
+
+- `src/components/artwork/findings.tsx`: one HTML chart per selected project,
+  with every number read from that project's poster.
+- `src/data/selectedWork.ts`: finding as subtitle, shorter copy, new `limit`.
+- `Projects.tsx`: the one-at-a-time picker is gone. Four full rows, then four
+  cards, with jump links. The first four come from the array's order.
+
+**Verified**
+
+- `npm run check`; page at 1440, 820, 390 and 340 px; jump links in a browser.
+
+**Open / Handoff**
+
+- A new selected project needs a chart in `findings.tsx`; a test fails without it.
+
 ## 2027-01-01 - Claude Code (new look for all pages)
 
 **Branch:** `claude/project-thread-6r21ip`

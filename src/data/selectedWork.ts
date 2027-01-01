@@ -12,22 +12,24 @@ export type SelectedWorkGroup = 'research' | 'product' | 'event';
 export interface SelectedWork {
   id: string;
   group: SelectedWorkGroup;
-  /** Short name for the project index row. */
+  /** Short name for the jump links. */
   short: string;
   /** Title Case: "Type of Work · Problem Area". */
   label: string;
   /** The same title as the project's card in projectCards.ts. */
   title: string;
-  /** One insight line, 15 words or fewer, that does not repeat the question. */
+  /** The finding, 15 words or fewer. It is the heading, and its chart is in findings.tsx. */
   subtitle: string;
   role: string;
   thumb: string;
-  /** Full poster, opened when the thumbnail is clicked. */
+  /** Full poster, opened in a new tab. */
   poster: string;
   alt: string;
   question: string;
   built: string;
   answer: string;
+  /** One plain caution: what this does not show yet. */
+  limit: string;
   /** Exactly 3 tags from tagVocabulary.ts, the same as the project's card. */
   stack: Tag[];
   demo?: string;
@@ -50,15 +52,17 @@ export const selectedWork: SelectedWork[] = [
     short: 'Text-to-SQL',
     label: 'AI Product · Live Demo',
     title: 'Text-to-SQL Agent',
-    subtitle: 'Ask in English. Inspect the SQL before you trust the answer.',
+    subtitle: 'The same question can have two right answers, so show the SQL',
     role: 'AI Engineer',
     thumb: '/assets/posters/t2sql-thumb.webp',
     poster: '/assets/posters/t2sql.jpg',
     alt: 'Poster: Ask your data. Inspect the answer.',
     question: 'How can business users ask a database questions without trusting [[a black box]]?',
     built:
-      'An agent that picks the relevant tables, drafts SQL, and [[checks it before running it read-only]] on SQLite, DuckDB or PostgreSQL.',
-    answer: 'People [[see the SQL before the answer]], and [[raw records never reach the model]].',
+      'An agent that picks the tables, writes the SQL and [[checks that it only reads]] before it runs.',
+    answer:
+      'People [[read the SQL with every answer]]. All 45 read-only tests passed, and [[result rows never reach the model]].',
+    limit: 'About one answer in three still did not match on a public benchmark.',
     stack: ['Text-to-SQL', 'RAG', 'Python'],
     demo: 'https://aipa-text-to-sql-agent.streamlit.app/',
     code: 'https://github.com/tuannm3812/text-to-sql-agent',
@@ -69,17 +73,18 @@ export const selectedWork: SelectedWork[] = [
     short: 'Agent Harness',
     label: 'Industry Project · AI Agent Evaluation',
     title: 'Agent Harness Evaluation',
-    subtitle: 'Same model, different harness: a fair test before any claim of improvement.',
+    subtitle: 'A fair test, and no clear win for our harness',
     role: 'Lead AI Engineer',
     thumb: '/assets/posters/harness-thumb.webp',
     poster: '/assets/posters/harness.jpg',
     alt: 'Poster: AI agent harness evaluation, does a custom harness beat Terminus 2 when the model is held constant?',
     question:
-      'Can a custom agent harness beat Terminus 2 on Terminal-Bench when [[the model stays the same]]?',
+      'Can a custom agent harness beat the benchmark’s own when [[the model stays the same]]?',
     built:
-      'A [[LangGraph harness]] inside Harbor, tested against Terminus 2 in [[paired three-attempt trials]] on a frozen protocol.',
+      'A harness in LangGraph, tested against Terminus 2 on Terminal-Bench with [[three paired attempts per task]] and rules fixed in advance.',
     answer:
-      '[[No accuracy advantage]] was established, and the frozen protocol now gives [[a fair way]] to test any future harness change.',
+      '[[No accuracy advantage]]. The reference moved more between two of its own runs than the gap between us, so [[both sides need repeats]].',
+    limit: 'About 15 tasks and one reference harness: findings to test again, not a ranking.',
     stack: ['LLM Agents', 'Agent Evaluation', 'Python'],
   },
   {
@@ -88,17 +93,17 @@ export const selectedWork: SelectedWork[] = [
     short: 'Transit Lakehouse',
     label: 'Data Engineering · Live Dashboard',
     title: 'Sydney Transit Lakehouse',
-    subtitle: 'Live feeds show where the timetable and the street disagree.',
+    subtitle: 'Almost every trip ran, and the missing few can now be found',
     role: 'Data Engineer',
     thumb: '/assets/posters/transit-thumb.webp',
     poster: '/assets/posters/transit.jpg',
     alt: 'Poster: Sydney Transport Live Lakehouse, can one small server turn live transport feeds into answers riders can check?',
-    question:
-      'Which scheduled buses [[went missing from the live feed]], and where do buses arrive [[in clumps]]?',
+    question: 'Did my bus run, and why do [[two arrive at once]]?',
     built:
-      'A [[live lakehouse]] on the transport real-time feeds: an always-on collector, replayable raw snapshots and [[Iceberg tables]].',
+      'One small server that collects the live feeds, [[keeps every raw file]] and rebuilds a public dashboard each day.',
     answer:
-      'Of [[490,857 trips]] checked, 400 went missing from the live feed; a ghost-trip tracker and bunching radar are live on a public dashboard, with a [[plain-English analyst]] that writes the SQL.',
+      'Of [[490,857 trips]] checked over 11 days, 98.9% ran. Buses bunched most [[between 4 and 6 pm]] on weekdays.',
+    limit: 'Eleven days is not a trend, and a ghost trip is not proof that a bus did not run.',
     stack: ['Lakehouse', 'Big Data', 'Python'],
     // Public dashboard live since 10 Dec; trip counts from the 14 Dec final report (repo docs/reports).
     demo: 'https://sydney-transit-lakehouse.pages.dev',
@@ -124,7 +129,7 @@ export const selectedWork: SelectedWork[] = [
     short: 'Wildfire Prediction',
     label: 'Applied Research · Wildfire Risk',
     title: 'Wildfire Prediction',
-    subtitle: 'Where you test a fire model matters more than which model you pick.',
+    subtitle: 'Where you test a fire model matters more than which model you pick',
     role: 'ML Researcher',
     thumb: '/assets/posters/fire-thumb.webp',
     poster: '/assets/posters/fire.pdf',
@@ -132,9 +137,10 @@ export const selectedWork: SelectedWork[] = [
     question:
       'Which gains in daily fire prediction still hold in [[a region the model has never seen]]?',
     built:
-      'Satellite hotspots, weather, fuel moisture and land cover for the Greater Blue Mountains, compared from logistic regression to [[TabPFN and a mixture of experts]] on [[spatially blocked folds]].',
+      'Satellite hotspots, weather, fuel moisture and land cover for the Greater Blue Mountains, [[tested on regions held out]] of training.',
     answer:
-      'Newer learners helped, but [[holding a region out moved scores more]] than the choice of model did.',
+      'Newer models helped, but [[the region held out moved the score more]] than the choice of model did.',
+    limit: 'One season in one region. The scores rank risk; they are not probabilities.',
     stack: ['Machine Learning', 'Geospatial Analysis', 'Python'],
   },
   {
@@ -143,16 +149,17 @@ export const selectedWork: SelectedWork[] = [
     short: 'Meal Planner',
     label: 'AI Product · Live Demo',
     title: 'AI Meal Planner',
-    subtitle: 'Four agents plan one meal that fits your body and your budget.',
+    subtitle: 'Three fixes took plans on target from 10 to all 72',
     role: 'AI Engineer',
     thumb: '/assets/posters/meal-thumb.webp',
     poster: '/assets/posters/meal.jpg',
     alt: 'Poster: AI Meal Planner',
     question: 'Can an AI plan one meal that actually fits [[your body and budget]]?',
     built:
-      '[[Four agents]] that work like one kitchen: one sets the calories, one picks the meal, one checks the nutrition and one prices the shop.',
+      '[[Four small agents]] that work like one kitchen: set the calories, pick the meal, check the nutrition, price the shop.',
     answer:
-      'Three fixes took plans on target from 10 to [[all 72 of 72]], and 143 of 144 on a harder workout-day check.',
+      'All [[72 of 72]] test plans now meet their targets, and 143 of 144 on a harder workout-day check.',
+    limit: 'Tested against nutrition targets, not yet with people.',
     stack: ['Multi-Agent Systems', 'RAG', 'FastAPI'],
     demo: 'https://tuannm3812-ai-meal-planner.streamlit.app/',
     code: 'https://github.com/tuannm3812/ai-meal-planner',
@@ -163,16 +170,17 @@ export const selectedWork: SelectedWork[] = [
     short: 'FarmLens',
     label: 'Hackathon Build · Crop Suitability',
     title: 'FarmLens',
-    subtitle: 'Every crop score comes with the reasons behind it.',
+    subtitle: 'Every crop score comes with its weakest point',
     role: 'AI Builder',
     thumb: '/assets/posters/farmlens-thumb.webp',
     poster: '/assets/posters/farmlens.jpg',
     alt: 'Showcase: FarmLens, a clearer starting point for your land',
     question: 'What could grow on this land, and [[why]]?',
     built:
-      'A map-first explorer that pulls climate, soil and imagery for any point in NSW and screens it against [[15 crop profiles]].',
+      'A map that pulls climate, soil and imagery for any point in NSW and screens it against [[15 crop profiles]].',
     answer:
-      'Up to three crop candidates, each with [[a visible reason for every score]], and unknown data left labelled.',
+      'Up to three crops, each with [[a visible reason for its score]]. Unknown data stays labelled as unknown.',
+    limit: 'The weights still need a local agronomist’s review.',
     stack: ['Geospatial Analysis', 'Data Pipelines', 'Python'],
     code: 'https://github.com/tuannm3812/FarmLens',
   },
@@ -182,16 +190,17 @@ export const selectedWork: SelectedWork[] = [
     short: 'Kiva Loans',
     label: 'Hackathon Finalist · UNSW Marketing Analytics 2026',
     title: 'Kiva Loan Funding Speed',
-    subtitle: 'Spot the loans that will wait for funding on the day they are listed.',
+    subtitle: 'A flag on day one finds slow loans better than history does',
     role: 'Data Scientist',
     thumb: '/assets/posters/kiva-thumb.webp',
     poster: '/assets/posters/kiva.jpg',
     alt: 'Poster: Getting slow loans funded faster',
     question: 'Why do some Kiva loans wait weeks for funding, and can we [[spot them on day one]]?',
     built:
-      'Analysed [[1.45 million loans]] and built [[a flag]] that marks likely slow loans when they are listed.',
+      'A study of [[1.45 million loans]] and a flag that marks likely slow ones when they are listed.',
     answer:
-      'The flag at listing caught the slowest fifth of loans [[2.6 to 4.0 times better than chance]], against 2.0 to 2.7 for a historical lookup, in every year tested.',
+      'The flag caught [[2.6 to 4.0 times]] as many slow loans as a random pick, and beat a historical lookup every year.',
+    limit: 'Checked on past, funded loans only. It needs a pilot with one lending partner.',
     stack: ['Machine Learning', 'NLP', 'Python'],
     code: 'https://github.com/tuannm3812/unsw-ma-hackathon-2026',
   },
@@ -201,17 +210,18 @@ export const selectedWork: SelectedWork[] = [
     short: 'SpecPilot',
     label: 'Applied NLP · Telecom Standards',
     title: 'SpecPilot',
-    subtitle: 'Every answer names its clause, and one click opens it.',
+    subtitle: 'The right clause is in the top five for 65% of questions',
     role: 'NLP Engineer',
     thumb: '/assets/posters/specpilot-thumb.webp',
     poster: '/assets/posters/specpilot.jpg',
     alt: 'Poster: SpecPilot, ask the standard, check the clause',
     question:
-      'How can engineers trust answers from 3GPP standards when [[the conditions are spread across clauses]]?',
+      'How can engineers trust answers from telecom standards when [[the conditions are spread across clauses]]?',
     built:
-      'An agent that runs [[hybrid retrieval]] over Release 19, answers with clause references and [[checks every citation]] in code.',
+      'An agent that searches 435 specifications, [[names a clause for every claim]] and checks each citation in code.',
     answer:
-      'Search finds the right clause in the [[top 5 for 65%]] of questions, and clause filters lift the gold parent from 67% to 93%.',
+      'Search puts the right clause [[first for about half]] of the questions, and one click opens it beside the answer.',
+    limit: 'Finding the clause is not yet proof that the answer is right.',
     stack: ['RAG', 'LLM Agents', 'NLP'],
   },
 ];

@@ -22,6 +22,10 @@ and new versions of Home and Projects and said "go". Decided by him:
   replaces the December mark (a line fitted through scattered points). The
   opening drawing ends on the same shape.
 - **Poster links:** project cards show a Poster link again.
+- **Projects page:** Mike asked for better content and visuals there ("they are
+  really important"). All eight selected projects now show at once, each with a
+  chart of its main result and a "Not yet" line. Small poster pictures were
+  unreadable and looked alike, so the posters are links. Awaiting his review.
 
 Experience, Blog and Contact were built in the same format without a preview
 first, so they are his to review in the pull request. Supersedes the 13 December

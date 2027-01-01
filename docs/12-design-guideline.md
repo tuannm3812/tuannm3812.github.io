@@ -86,13 +86,17 @@ and to any project copy.
 - **The headline block** has four lines, always in this order:
   1. Label: Title Case, `Type of Work · Problem Area`.
   2. Title: the project's name.
-  3. Subtitle: one insight sentence, 15 words or fewer, that does not repeat
-     the question.
+  3. Subtitle: the finding, 15 words or fewer. It is the heading on Projects.
   4. Role: a role title only, such as "Lead AI Engineer". Use "Lead" when Mike
      led the team, and leave out team size.
-- **Story**: one sentence each for question, built and answer. Mark one or
-  two `[[key terms]]` per sentence; they show with a blue highlighter stroke.
-- **No metrics block and no format caption.** The links are Poster, Live demo
+- **Result chart** (Projects): each project has one chart of its main result in
+  `src/components/artwork/findings.tsx`. Numbers come only from the project's own
+  poster. Show every comparison the poster shows, including the ones that went
+  against us, and write the chart's numbers into its screen-reader label.
+- **Story**: one or two short sentences each for question, built, result and
+  "not yet" (the main limit, from the poster). Mark one or two `[[key terms]]` per sentence; they show with a blue highlighter stroke.
+- **No metrics block and no format caption.** The links are Full poster (Poster on
+  Home), Live demo
   and Code, and each is left out when it does not exist.
 - **Stack**: 3 public tools as plain text after the role. Leave out hosting and
   compute.

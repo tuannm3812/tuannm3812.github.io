@@ -3,7 +3,8 @@ import BandHead from '../components/BandHead';
 import KeyTerms from '../components/KeyTerms';
 import Segmented from '../components/Segmented';
 import { RetryLoopDrawing } from '../components/artwork/drawings';
-import { selectedWork } from '../data/selectedWork';
+import FindingChart from '../components/artwork/findings';
+import { selectedWork, type SelectedWork } from '../data/selectedWork';
 import { FILTER_GROUPS, TAG_GROUPS, type TagGroup } from '../data/tagVocabulary';
 import type { Project } from '../data/resume';
 import { getProjectCard } from '../lib/projectCards';
@@ -67,93 +68,93 @@ function CountTile({
   );
 }
 
-function SelectedWork() {
-  const [id, setId] = useState(selectedWork[0].id);
-  const work = selectedWork.find((w) => w.id === id) ?? selectedWork[0];
+/** The first projects get a full row each; the rest sit two to a row. */
+const LEADS = 4;
+
+function WorkLinks({ work }: { work: SelectedWork }) {
+  const links = [
+    [work.poster, 'Full poster'],
+    [work.demo, 'Live demo'],
+    [work.code, 'Code'],
+  ] as const;
   return (
-    <>
-      <div className="mb-7">
-        <Segmented
-          label="Project"
-          options={selectedWork.map((w) => ({ id: w.id, label: w.short }))}
-          value={id}
-          onChange={setId}
-        />
-      </div>
-      <div className="feature" aria-live="polite">
-        <a
-          href={work.poster}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open the full poster for ${work.title}`}
-          className="block rounded-[20px] bg-pale p-4"
-        >
-          <img
-            key={work.id}
-            src={work.thumb}
-            alt={work.alt}
-            width={1200}
-            height={848}
-            className="w-full rounded-[10px]"
-          />
-        </a>
-        <div>
-          <p className="small">{work.label}</p>
-          <h3 className="mt-1 mb-2.5 text-[26px] leading-[1.1] tracking-[-0.02em] sm:text-[34px]">
-            {work.title}
-          </h3>
-          <p className="small">
-            My role: {work.role}. {work.stack.join(', ')}
-          </p>
-          <dl className="facts mt-5">
-            <div>
-              <dt>Question</dt>
-              <dd className="font-semibold">{work.question.replace(/\[\[|\]\]/g, '')}</dd>
-            </div>
-            <div>
-              <dt>Built</dt>
-              <dd>
-                <KeyTerms text={work.built} />
-              </dd>
-            </div>
-            <div>
-              <dt>Answer</dt>
-              <dd>
-                <KeyTerms text={work.answer} />
-              </dd>
-            </div>
-          </dl>
-          <div className="mt-2.5 flex flex-wrap gap-3">
-            <a href={work.poster} target="_blank" rel="noreferrer" className="btn">
-              Poster
+    <div className="card-links">
+      {links.map(
+        ([href, label]) =>
+          href && (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="link"
+              aria-label={`${label}: ${work.title}`}
+            >
+              {label}
             </a>
-            {work.demo && (
-              <a href={work.demo} target="_blank" rel="noreferrer" className="btn btn-quiet">
-                Live demo
-              </a>
-            )}
-            {work.code && (
-              <a href={work.code} target="_blank" rel="noreferrer" className="btn btn-quiet">
-                Code
-              </a>
-            )}
-          </div>
-          {work.credit && (
-            <p className="small mt-4">
-              {work.credit.text}{' '}
-              {work.credit.links.map((link, i) => (
-                <span key={link.href}>
-                  {i > 0 && ', '}
-                  <a href={link.href} target="_blank" rel="noreferrer" className="link">
-                    {link.label}
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
+          ),
+      )}
+    </div>
+  );
+}
+
+function WorkCredit({ credit }: Pick<SelectedWork, 'credit'>) {
+  if (!credit) return null;
+  return (
+    <p className="small mt-3">
+      {credit.text}{' '}
+      {credit.links.map((link, i) => (
+        <span key={link.href}>
+          {i > 0 && ', '}
+          <a href={link.href} target="_blank" rel="noreferrer" className="link">
+            {link.label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function WorkFacts({ work }: { work: SelectedWork }) {
+  const facts = [
+    ['Question', work.question],
+    ['Built', work.built],
+    ['Result', work.answer],
+    ['Not yet', work.limit],
+  ];
+  return (
+    <dl className="facts">
+      {facts.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>
+            <KeyTerms text={text} />
+          </dd>
         </div>
+      ))}
+    </dl>
+  );
+}
+
+/** One project: its main result as a chart, and the finding as its heading. */
+function Work({ work, lead }: { work: SelectedWork; lead: boolean }) {
+  return (
+    <article id={work.id} className={lead ? 'work work-lead' : 'work'}>
+      <FindingChart id={work.id} />
+      <div className="flex flex-col">
+        <p className="work-name">
+          <b>{work.title}</b>
+          <span>{work.label}</span>
+        </p>
+        <h3>{work.subtitle}</h3>
+        <WorkFacts work={work} />
+        <p className="small mt-4">
+          My role: {work.role}. {work.stack.join(', ')}
+        </p>
+        <WorkLinks work={work} />
+        <WorkCredit credit={work.credit} />
       </div>
-    </>
+    </article>
   );
 }
 
@@ -278,12 +279,28 @@ export default function Projects() {
         <BandHead
           id="work-heading"
           kicker="Selected work"
-          title="The question, what I built and the answer"
+          title={`${inWords(selectedWork.length)} questions, and what each one found`}
         >
-          {inWords(selectedWork.length)} projects with a poster each. Key points are{' '}
-          <mark>marked in blue</mark>, so you can skim one in a few seconds.
+          Each chart shows the project's <mark>main result</mark>, and “Not yet” says what it does
+          not prove. The posters have the full story.
         </BandHead>
-        <SelectedWork />
+        <nav aria-label="Selected work" className="jump">
+          {selectedWork.map((work) => (
+            <a key={work.id} href={`#${work.id}`}>
+              {work.short}
+            </a>
+          ))}
+        </nav>
+        <div>
+          {selectedWork.slice(0, LEADS).map((work) => (
+            <Work key={work.id} work={work} lead />
+          ))}
+        </div>
+        <div className="work-grid">
+          {selectedWork.slice(LEADS).map((work) => (
+            <Work key={work.id} work={work} lead={false} />
+          ))}
+        </div>
       </section>
 
       {building && (
