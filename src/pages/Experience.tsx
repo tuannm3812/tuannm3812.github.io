@@ -1,284 +1,159 @@
-import { motion } from 'motion/react';
-import { resumeData } from '../data/resume';
+import BandHead from '../components/BandHead';
+import KeyTerms from '../components/KeyTerms';
 import OrgLogo from '../components/OrgLogo';
-import SectionHeading from '../components/SectionHeading';
-import SketchIcon, { type SketchIconName } from '../components/artwork/SketchIcon';
 import { EMPLOYER_LOGO } from '../data/orgLogos';
+import { resumeData } from '../data/resume';
+import { careerMonths } from '../lib/careerMonths';
 
-// Skill groups each get a Material icon. Since the clean redesign (13 Dec)
-// colour no longer codes the group: chips are neutral grey, blue is the accent.
-const SKILL_STYLE: Record<string, { icon: SketchIconName }> = {
-  'Languages & Engineering': {
-    icon: 'code',
-  },
-  'Data Platforms': {
-    icon: 'database',
-  },
-  'Pipelines & Analytics': {
-    icon: 'flow',
-  },
-  'Machine Learning': {
-    icon: 'scatter',
-  },
-  'Production & MLOps': {
-    icon: 'rocket',
-  },
-  'AI, LLMs & Agents': {
-    icon: 'nodes',
-  },
-};
+const CAREER = careerMonths(resumeData.experience);
+const SQUARE_COLOURS = ['#4a66c9', 'var(--color-sky)', 'var(--color-sky-light)', '#fff'];
 
-// The career in four stops. Years come from the roles and education in resume.ts.
-const CAREER_PATH: {
-  year: string;
-  hand: string;
+const anchor = (company: string) => company.toLowerCase().replace(/[^a-z]+/g, '-');
+
+function Entry({
+  id,
+  logo,
+  period,
+  title,
+  place,
+  points,
+}: {
+  id?: string;
+  logo?: string;
+  period: string;
   title: string;
-  org: string;
-  icon: SketchIconName;
-}[] = [
-  { year: '2017', hand: 'Audit', title: 'Audit Automation', org: 'PwC', icon: 'ledger' },
-  {
-    year: '2020',
-    hand: 'Strategy',
-    title: 'AI for Business Clients',
-    org: 'FPT',
-    icon: 'compass',
-  },
-  { year: '2021', hand: 'Growth', title: 'ML & Insights Lead', org: 'Shopee', icon: 'growth' },
-  { year: '2025', hand: 'AI', title: 'AI Builder', org: 'Sydney', icon: 'spark' },
-];
-
-function CareerPath() {
+  place: string;
+  points: string[];
+}) {
   return (
-    <div className="relative">
-      <svg
-        viewBox="0 0 1000 40"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute left-[12%] top-[16px] hidden h-10 w-[76%] text-slate-300 md:block dark:text-slate-700"
-      >
-        <path d="M4 20 H 996" fill="none" stroke="currentColor" strokeWidth={1.5} />
-      </svg>
-      <ol className="relative grid gap-6 md:grid-cols-4 md:gap-4">
-        {CAREER_PATH.map((stop, i) => (
-          <motion.li
-            key={stop.year}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.12 }}
-            className="flex items-center gap-4 md:flex-col md:text-center"
-          >
-            <span className="relative flex-shrink-0 rounded-[22px] bg-white p-1 dark:bg-[#0b0f19]">
-              <SketchIcon name={stop.icon} size={64} variant="tile" />
-            </span>
-            <span className="space-y-1">
-              <span className="block text-sm font-semibold text-brand dark:text-[#8aa8ff]">
-                {stop.year} · {stop.hand}
-              </span>
-              <span className="block text-lg font-semibold tracking-[-0.01em]">{stop.title}</span>
-              <span className="block text-sm text-slate-500 dark:text-slate-400">{stop.org}</span>
-            </span>
-          </motion.li>
-        ))}
-      </ol>
-    </div>
+    <li id={id} className="role">
+      <div className="flex flex-row-reverse items-center justify-end gap-4 md:flex-col md:items-start md:justify-start">
+        <p className="font-semibold">{period}</p>
+        <OrgLogo id={logo} size={48} />
+      </div>
+      <div>
+        <h3 className="max-w-[36ch] text-[26px] leading-[1.15] tracking-[-0.015em]">{title}</h3>
+        <p className="mt-1.5 text-soft">{place}</p>
+        <ul>
+          {points.map((point) => (
+            <li key={point}>
+              <KeyTerms text={point} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   );
-}
-
-/** Highlights [[key terms]] and measured results (percentages, counts like 40+). */
-function Highlighted({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\[\[.*?\]\]|\d+(?:\.\d+)?%|\d+\+)/).map((part, i) =>
-        i % 2 === 1 ? (
-          <strong key={i} className="font-semibold text-[#1f1f1f] dark:text-white">
-            {part.replace(/^\[\[|\]\]$/g, '')}
-          </strong>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
-      )}
-    </>
-  );
-}
-
-function splitRole(role: string) {
-  const [title, team] = role.split(' · ');
-  return { title, team };
 }
 
 export default function Experience() {
   return (
-    <div className="max-w-5xl mx-auto space-y-28">
-      {/* Page Header */}
-      <div className="pt-16 md:pt-20">
-        <div className="space-y-6">
-          <h1 className="page-title">
-            Where I've done <span className="hand-underline">the work.</span>
+    <>
+      <header className="hero">
+        <div className="hero-text">
+          <h1>
+            Where I've done <span className="hand">the work.</span>
           </h1>
-          <p className="lede max-w-2xl">
-            Seven years across audit, AI consulting and ML insights, now building AI systems in
-            Sydney.
-          </p>
+          <div>
+            <p className="lead">
+              Seven years across audit, AI consulting and ML insights, now building AI systems in
+              Sydney.
+            </p>
+            <p className="mt-3.5 opacity-85">
+              One square is one month. Choose a role to jump to it.
+            </p>
+          </div>
         </div>
-      </div>
-
-      {/* Work Experience */}
-      <section className="space-y-14">
-        <SectionHeading title="From audit to AI" />
-        <CareerPath />
-
-        <ol className="space-y-12">
-          {resumeData.experience.map((exp, index) => {
-            const { title, team } = splitRole(exp.role);
-            return (
-              <motion.li
-                key={exp.company}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10"
+        <div className="counts [--cols:4]">
+          {CAREER.map(({ role, months }, i) => (
+            <a key={role.company} href={`#${anchor(role.company)}`}>
+              <span
+                className="squares"
+                aria-hidden="true"
+                style={{ '--c': SQUARE_COLOURS[i] } as React.CSSProperties}
               >
-                <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-7">
-                  <OrgLogo id={EMPLOYER_LOGO[exp.company]} size={44} framed={false} />
-                  <p className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400">
-                    {exp.period}
-                  </p>
-                </div>
-                <div className="space-y-4 border-t border-slate-200 pt-6 dark:border-slate-800">
-                  <div className="min-w-0 space-y-1">
-                    <h3 className="text-2xl font-semibold leading-snug tracking-[-0.015em]">
-                      {title}
-                    </h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-slate-900 dark:text-white">
-                        {exp.company}
-                      </span>
-                      {team && <> · {team}</>} · {exp.location}
-                    </p>
-                  </div>
-                  <ul className="grid gap-x-8 gap-y-2.5 md:grid-cols-2">
-                    {exp.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex gap-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-slate-400"
-                        />
-                        <span>
-                          <Highlighted text={point} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.li>
+                {Array.from({ length: months }, (_, n) => (
+                  <i key={n} />
+                ))}
+              </span>
+              <b>{role.period.split(' ')[1]}</b>
+              <span>
+                {role.company === 'Independent' ? 'AI Builder, Sydney' : role.company}, {months}{' '}
+                months
+              </span>
+            </a>
+          ))}
+        </div>
+      </header>
+
+      <section className="band" aria-labelledby="work-heading">
+        <BandHead
+          id="work-heading"
+          kicker="Work"
+          title="From checking the data to building with it"
+        >
+          I started in audit, moved into AI consulting, led an insights team, and now build the
+          systems myself. Results and key skills are <mark>marked in blue</mark>.
+        </BandHead>
+        <ol className="roles">
+          {resumeData.experience.map((exp) => {
+            const [title, team] = exp.role.split(' · ');
+            return (
+              <Entry
+                key={exp.company}
+                id={anchor(exp.company)}
+                logo={EMPLOYER_LOGO[exp.company]}
+                period={exp.period}
+                title={title}
+                place={[exp.company, team, exp.location].filter(Boolean).join(' · ')}
+                points={exp.points}
+              />
             );
           })}
         </ol>
       </section>
 
-      {/* Education */}
-      <section className="space-y-10">
-        <SectionHeading title="Education" />
-
-        <ol className="space-y-12">
-          {resumeData.education.map((edu, index) => (
-            <motion.li
+      <section className="band band-light" aria-labelledby="education-heading">
+        <BandHead
+          id="education-heading"
+          kicker="Education"
+          title="Economics first, then data science"
+        >
+          Two degrees, both with High Distinction: one in how businesses work, one in how to build
+          with data.
+        </BandHead>
+        <ol className="roles">
+          {resumeData.education.map((edu) => (
+            <Entry
               key={edu.institution}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10"
-            >
-              <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pt-7">
-                <OrgLogo id={EMPLOYER_LOGO[edu.institution]} size={44} framed={false} />
-                <p className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400">
-                  {edu.period}
-                </p>
-              </div>
-              <div className="space-y-4 border-t border-slate-200 pt-6 dark:border-slate-800">
-                <div className="min-w-0 space-y-1">
-                  <h3 className="text-2xl font-semibold leading-snug tracking-[-0.015em]">
-                    {edu.degree}
-                  </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-slate-900 dark:text-white">
-                      {edu.institution}
-                    </span>{' '}
-                    · {edu.location}
-                  </p>
-                </div>
-                <ul className="grid gap-x-8 gap-y-2.5 md:grid-cols-2">
-                  {edu.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex gap-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 h-1 w-1 flex-shrink-0 rounded-full bg-slate-400"
-                      />
-                      <span>
-                        <Highlighted text={point} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.li>
+              logo={EMPLOYER_LOGO[edu.institution]}
+              period={edu.period}
+              title={edu.degree}
+              place={`${edu.institution} · ${edu.location}`}
+              points={edu.points}
+            />
           ))}
         </ol>
       </section>
 
-      {/* Technical Skill Matrix */}
-      <section className="space-y-10 pb-24">
-        <SectionHeading title="Skills" />
-
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {resumeData.technologyStack.map((stack, index) => {
-            const style = SKILL_STYLE[stack.title] ?? SKILL_STYLE['Languages & Engineering'];
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="flex flex-col justify-between border-t border-slate-200 pt-6 dark:border-slate-800"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-4">
-                    <SketchIcon name={style.icon} size={48} variant="tile" />
-                    <h3 className="text-lg font-semibold leading-tight tracking-[-0.01em]">
-                      {stack.title}
-                    </h3>
-                  </div>
-                  <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {stack.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {stack.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+      <section className="band band-pale" aria-labelledby="skills-heading">
+        <BandHead
+          id="skills-heading"
+          kicker="Skills"
+          title="The tools I use, from raw data to a live product"
+        >
+          Six groups, each with what I use it for and the tools I reach for first.
+        </BandHead>
+        <ul className="cards">
+          {resumeData.technologyStack.map((stack) => (
+            <li key={stack.title} className="card">
+              <h3>{stack.title}</h3>
+              <p className="mt-1.5">{stack.description}</p>
+              <p className="small mt-auto pt-4 font-medium">{stack.tools.join(', ')}</p>
+            </li>
+          ))}
+        </ul>
       </section>
-    </div>
+    </>
   );
 }

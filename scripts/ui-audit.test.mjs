@@ -14,6 +14,11 @@ describe('ui-audit', () => {
     expect(rules(`const m = await import('firebase/auth');`, 'src/lib/firebaseHealth.ts')).toEqual([]);
   });
 
+  it('flags dark mode classes', () => {
+    expect(rules(`<p className="text-soft dark:text-white">`)).toEqual(['dark-mode']);
+    expect(rules(`<p className="band band-deep">`)).toEqual([]);
+  });
+
   it('honours an explicit ignore marker', () => {
     const line = `import { getAuth } from 'firebase/auth'; // ui-audit-ignore: static-firebase`;
     expect(rules(line, 'src/components/Layout.tsx')).toEqual([]);

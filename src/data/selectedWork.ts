@@ -1,8 +1,8 @@
-// Home-page "Selected work" gallery. Copy rules live in docs/12-design-guideline.md
+// "Selected work" on Home and Projects. Copy rules live in docs/12-design-guideline.md
 // (public content): no client names, no internal infrastructure, numbers only
 // from the project's own poster, one insight subtitle, role title only.
 //
-// Key terms are wrapped in [[double brackets]] and rendered with the amber
+// Key terms are wrapped in [[double brackets]] and rendered with the blue
 // marker highlight. Keep it to one or two per sentence.
 
 import type { Tag } from './tagVocabulary';
@@ -37,8 +37,8 @@ export interface SelectedWork {
 }
 
 export const SELECTED_WORK_GROUPS: { id: SelectedWorkGroup; label: string }[] = [
-  { id: 'research', label: 'Client & Research' },
   { id: 'product', label: 'Products' },
+  { id: 'research', label: 'Client and research' },
   { id: 'event', label: 'Hackathons' },
 ];
 

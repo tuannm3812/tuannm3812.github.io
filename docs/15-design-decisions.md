@@ -5,6 +5,26 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 1 January 2027 — New look from the results website format, no dark mode
+
+Mike asked to restyle the portfolio in the format of his own website guideline
+(the "Results website starter" behind his ADAS and quant sites). He compared old
+and new versions of Home and Projects and said "go". Decided by him:
+
+- **Format:** dark opening band with one wide drawing, full-width colour bands,
+  headings that state a finding, Google Sans. Rules in
+  [12](12-design-guideline.md).
+- **Opening drawing:** loops all the time, with no caption and no buttons.
+- **Heading:** "Seven years in business, then I started building AI".
+- **Dark mode:** removed.
+- **Logo:** the name is "Mike Nguyen", and the scattered points in the mark are
+  small squares. He asked for more logo ideas, so the mark may change again.
+- **Poster links:** project cards show a Poster link again.
+
+Experience, Blog and Contact were built in the same format without a preview
+first, so they are his to review in the pull request. Supersedes the 13 December
+clean redesign, its logo and its icons.
+
 ## 29 December 2026 — Newest landscape posters
 
 Mike asked why the site did not use his latest landscape posters. AI Meal

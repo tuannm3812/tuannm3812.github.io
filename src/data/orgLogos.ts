@@ -1,7 +1,7 @@
-// Logos shown on Experience and on project cards, all in one ink colour so they
+// Logos shown on Experience, all in one ink colour so they
 // read as a set (Mike, 17 Nov). Each file in public/assets/logos/mono/ is an
 // alpha mask made from the official logo: dark parts become ink, white parts
-// become clear. OrgLogo paints the mask in brand blue (Mike, 17 Nov), so it follows dark mode.
+// become clear. OrgLogo paints the mask in brand blue (Mike, 17 Nov).
 
 export interface OrgLogo {
   name: string;
@@ -30,19 +30,4 @@ export const EMPLOYER_LOGO: Record<string, string> = {
   'PwC Vietnam': 'pwc',
   'University of Technology Sydney': 'uts',
   'Foreign Trade University': 'ftu',
-};
-
-/**
- * Project card logos, keyed by source title. Kaggle cards get the Kaggle mark
- * automatically. Self-initiated work carries no logo (Mike, 18 Nov): its
- * "Self-Initiated" label already says whose it is, and a badge would imply an
- * organisation. CircleU was built in the UTS Apple Foundation program.
- */
-export const PROJECT_LOGO: Record<string, string> = {
-  'Terminal-Bench Agent Harness': 'uts',
-  'Wildfire Occurrence Prediction': 'uts',
-  'UTS Tech Festival 2026 GenAI Hackathon': 'uts',
-  'Spatial Brain: UNSW AiSoc Hackathon 2026': 'unsw',
-  'UNSW MA Hackathon 2026': 'unsw',
-  CircleU: 'uts',
 };

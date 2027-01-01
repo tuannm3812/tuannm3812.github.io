@@ -39,6 +39,37 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2027-01-01 - Claude Code (new look for all pages)
+
+**Branch:** `claude/project-thread-6r21ip`
+**Scope:** All five pages in Mike's results website format. See docs/12 and 15.
+
+**Changed**
+
+- `src/index.css` is rewritten: tokens and shared blocks (`band`, `card`,
+  `steps`, `seg`, `feature`, `rows`, `role`).
+- New: `heroScenes.ts` (opening animation), `drawings.tsx`, `BandHead`,
+  `KeyTerms`, `Segmented`, `projectPage.ts` (one place per project) and
+  `careerMonths.ts` (months per role), the last two with tests.
+- Removed: dark mode, the icon set, drawn project covers, and the `motion` and
+  `lucide-react` packages.
+- Links now open the next page at its top; before, the scroll position stayed.
+- `ui-audit` fails on `dark:` classes, because without a dark variant they would
+  follow the visitor's system setting.
+
+**Verified**
+
+- `npm run check`; each page at 1440, 820, 390 and 340 px for overflow, missing
+  images and script errors; the menu, filters, pickers, animation pause and form
+  validation in a browser.
+
+**Open / Handoff**
+
+- No real message or comment was sent, so Firestore writes are not tested here.
+- `public/assets/og-image.jpg` still shows the old style and "Tuan Nguyen".
+- Logo may change: Mike asked for more ideas. It lives in `Wordmark.tsx`,
+  `public/favicon.svg` and `public/apple-touch-icon.png`.
+
 ## 2026-12-29 - Claude Code (transit lakehouse poster)
 
 **Branch:** `claude/transit-poster-1229`

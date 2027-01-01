@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, LogIn, MessageSquare } from 'lucide-react';
 import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { blogPosts, BlogPost } from '../data/blog';
 import {
@@ -16,8 +14,7 @@ import { useBlogComments } from '../hooks/useBlogComments';
 import { safeCreateDocument } from '../lib/reliability/firebaseOps';
 import FeatureErrorPanel from '../components/FeatureErrorPanel';
 import NotFound from './NotFound';
-import SectionHeading from '../components/SectionHeading';
-import TagChip from '../components/TagChip';
+import BandHead from '../components/BandHead';
 import { toDisplayMessage, toSignInMessage } from '../lib/reliability/messages';
 import { ReliabilityError } from '../lib/reliability/types';
 import { SettledWrite } from '../lib/reliability/pendingWrite';
@@ -44,22 +41,69 @@ function formatPostDate(date: string): string {
 /** Kind, date and read time on one quiet line. */
 function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-      <span className="font-semibold text-brand dark:text-sky-300">{post.kind}</span>
-      <span aria-hidden="true"> · </span>
-      <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-      <span aria-hidden="true"> · </span>
+    <>
+      {post.kind}, <time dateTime={post.date}>{formatPostDate(post.date)}</time>,{' '}
       {calculateReadTime(post.content)}
-    </p>
+    </>
   );
 }
 
-function PostTags({ post }: { post: BlogPost }) {
+// The opening drawing shows the public scores from this post (its first chart).
+const CHART_POST = 'debugging-my-way-to-a-better-kaggle-score';
+const CHART_SCORES = [
+  { score: 0.81, note: 'No repair yet' },
+  { score: 0.817, note: 'Graph repair fixed' },
+  { score: 0.795, note: 'Threshold change, undone' },
+  { score: 0.827, note: 'Paths smoothed' },
+];
+const chartTop = (score: number) => 24 + ((0.827 - score) / (0.827 - 0.795)) * 44;
+
+function ScoreDrawing() {
+  const points = CHART_SCORES.map(({ score }, i) => `${12.5 + i * 25},${chartTop(score)}`);
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {post.tags.map((tag) => (
-        <TagChip key={tag} tag={tag} size="xs" />
-      ))}
+    <div className="bg-field pb-5">
+      <div
+        className="relative mx-auto h-[300px] sm:h-[260px] max-w-[1240px]"
+        role="img"
+        aria-label={`Line of four public scores: ${CHART_SCORES.map((s) => `${s.score.toFixed(3)}, ${s.note.toLowerCase()}`).join('; ')}`}
+      >
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full"
+        >
+          <polyline
+            points={points.join(' ')}
+            fill="none"
+            stroke="#3d6bff"
+            strokeWidth={6}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        {CHART_SCORES.map(({ score, note }, i) => (
+          <div
+            key={score}
+            aria-hidden="true"
+            className="absolute w-1/4 px-1.5 text-center"
+            style={{ left: `${i * 25}%`, top: `${chartTop(score)}%` }}
+          >
+            <i className="absolute left-1/2 top-0 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-md bg-white" />
+            <b className="mt-4 block text-[20px] leading-tight sm:text-[26px]">
+              {score.toFixed(3)}
+            </b>
+            <span className="block text-[15px] leading-tight text-[#cfd7f5]">{note}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mx-auto px-4 text-center text-[15px] text-[#cfd7f5]">
+        One Kaggle entry, four submissions, public score.{' '}
+        <Link to={`/blog/${CHART_POST}`} className="text-white underline underline-offset-4">
+          Read how it got there
+        </Link>
+      </p>
     </div>
   );
 }
@@ -195,219 +239,177 @@ export default function Blog() {
     );
   }
 
+  if (!selectedPost) {
+    return (
+      <>
+        <header className="hero">
+          <div className="hero-text">
+            <h1>
+              Notes from <span className="hand">the work.</span>
+            </h1>
+            <p className="lead">
+              What I learned building, competing and debugging, written up while it was fresh.
+            </p>
+          </div>
+          {blogPosts.some((post) => post.id === CHART_POST) && <ScoreDrawing />}
+        </header>
+
+        <section className="band" aria-labelledby="notes-heading">
+          <BandHead
+            id="notes-heading"
+            kicker="Latest notes"
+            title="What the work taught me, mistakes included"
+          >
+            Short write-ups with the numbers and the dead ends left in. You can comment under each
+            one.
+          </BandHead>
+          <ul className="grid gap-6 min-[901px]:grid-cols-2">
+            {blogPosts.map((post) => (
+              <li key={post.id} className="card">
+                <p className="small mb-1">
+                  <PostMeta post={post} />
+                </p>
+                <h3 className="text-[26px] leading-[1.15]">{post.title}</h3>
+                <p className="mt-1.5">{post.excerpt}</p>
+                <p className="small mt-3">{post.tags.join(', ')}</p>
+                <div className="card-links">
+                  <Link to={`/blog/${post.id}`} className="btn" aria-label={`Read: ${post.title}`}>
+                    Read the note
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </>
+    );
+  }
+
   return (
-    <div className="space-y-12 pb-24">
-      {/* The page header only frames the list; an open post leads with its own title. */}
-      {!selectedPost && (
-        <div className="max-w-3xl space-y-6 pt-16 md:pt-20">
-          <h1 className="page-title">
-            Notes from <span className="hand-underline">the work.</span>
-          </h1>
-          <p className="lede">
-            What I learned building, competing and debugging, written up while it was fresh.
+    <>
+      {/* Reading progress */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-1" aria-hidden="true">
+        <div className="h-full bg-sky" style={{ width: `${scrollPercent}%` }} />
+      </div>
+
+      <header className="band band-deep">
+        <div className="!max-w-[760px]">
+          <Link to="/blog" className="link">
+            All notes
+          </Link>
+          <h1 className="mt-6">{selectedPost.title}</h1>
+          <p className="mt-5 opacity-85">
+            <PostMeta post={selectedPost} />
           </p>
         </div>
-      )}
+      </header>
 
-      <AnimatePresence mode="wait">
-        {!selectedPost ? (
-          <motion.div
-            key="list"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="space-y-6"
-          >
-            <SectionHeading
-              title="Latest notes"
-              aside={`${blogPosts.length} ${blogPosts.length === 1 ? 'post' : 'posts'}`}
+      {/* Post content is authored HTML from src/data/blog.ts, never user input, so
+          dangerouslySetInnerHTML carries no injection risk here. */}
+      <article className="band">
+        <div
+          className="blog-article !max-w-[760px]"
+          dangerouslySetInnerHTML={{ __html: selectedPost.content }}
+        />
+      </article>
+
+      <section className="band band-pale" aria-labelledby="comments-heading">
+        <div className="!max-w-[760px] space-y-6">
+          <div>
+            <p className="kicker">Comments</p>
+            <h2 id="comments-heading">
+              {comments.length > 0 ? `Comments (${comments.length})` : 'What do you think?'}
+            </h2>
+          </div>
+          {!user ? (
+            <div className="rounded-[20px] bg-white p-6">
+              <p>Sign in with Google to leave a comment.</p>
+              {signInError ? (
+                <p role="alert" className="mt-2 font-semibold text-red-700">
+                  {signInError}
+                </p>
+              ) : null}
+              <button type="button" onClick={handleLogin} className="btn mt-4">
+                {signInError ? 'Try again' : 'Sign in with Google'}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4 rounded-[20px] bg-white p-6">
+              <div className="flex items-center gap-3">
+                {user.photoURL && (
+                  <img src={user.photoURL} alt="" className="h-9 w-9 rounded-full" />
+                )}
+                <p className="font-semibold">{user.displayName}</p>
+              </div>
+              <textarea
+                value={newComment}
+                onChange={(e) => handleCommentChange(e.target.value)}
+                disabled={isSubmitting}
+                aria-label="Your comment"
+                className="field-input"
+                placeholder="Share your thoughts..."
+                rows={3}
+                maxLength={2000}
+              />
+              {isQueued ? (
+                <p role="status" className="rounded-xl bg-sky-light px-4 py-3">
+                  You're offline. Your comment is saved and will post automatically when you
+                  reconnect. Keep this tab open.
+                </p>
+              ) : null}
+              {commentSubmitError ? (
+                <p role="alert" className="font-semibold text-red-700">
+                  Failed to post comment: {toDisplayMessage(commentSubmitError).detail}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                onClick={handlePostComment}
+                disabled={isSubmitting || !newComment.trim()}
+                className="btn"
+              >
+                {isQueued
+                  ? 'Waiting for connection...'
+                  : isSubmitting
+                    ? 'Posting...'
+                    : 'Post comment'}
+              </button>
+            </div>
+          )}
+
+          {commentsLoading ? <p className="text-soft">Loading comments…</p> : null}
+
+          {commentsError ? (
+            <FeatureErrorPanel
+              title="Comments unavailable"
+              detail={commentsError}
+              cta="Retry"
+              onRetry={retryComments}
             />
-            <div className="grid gap-4 md:grid-cols-2">
-              {blogPosts.map((post, index) => (
-                <motion.article
-                  key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="surface-card surface-card-hover group relative flex flex-col gap-4 p-6 focus-within:ring-2 focus-within:ring-brand"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <PostMeta post={post} />
-                    <div className="icon-tile shrink-0 rounded-full transition-all group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-                      <ArrowRight size={18} />
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-brand">
-                    {/* The ::after overlay stretches the link over the whole card, so the
-                      card stays clickable while keyboard users get one real link. */}
-                    <Link
-                      to={`/blog/${post.id}`}
-                      className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {post.excerpt}
+          ) : null}
+
+          {!commentsLoading && !commentsError && comments.length === 0 ? (
+            <p className="text-soft">No comments yet. Yours can be the first.</p>
+          ) : null}
+
+          {!commentsLoading && !commentsError
+            ? comments.map((comment) => (
+                <div key={comment.id} className="rounded-[20px] bg-white p-6">
+                  <p className="small">
+                    <span className="text-[17px] font-semibold text-deep">
+                      {comment.authorName}
+                    </span>
+                    ,{' '}
+                    {comment.createdAt && typeof comment.createdAt.toDate === 'function'
+                      ? comment.createdAt.toDate().toLocaleDateString()
+                      : new Date().toLocaleDateString()}
                   </p>
-                  <PostTags post={post} />
-                </motion.article>
-              ))}
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="detail"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="max-w-4xl mx-auto space-y-8"
-          >
-            {/* Reading progress indicator */}
-            <div className="fixed top-16 left-0 right-0 h-1 bg-slate-200/50 dark:bg-slate-800/50 z-50 pointer-events-none">
-              <div
-                className="h-full bg-brand transition-all duration-75 ease-out rounded-r-full"
-                style={{ width: `${scrollPercent}%` }}
-              />
-            </div>
-
-            <Link
-              to="/blog"
-              className="px-4 py-2 text-sm font-bold text-slate-500 hover:text-brand transition-colors flex w-fit items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
-            >
-              <ArrowLeft size={16} />
-              Back to all posts
-            </Link>
-
-            <article className="space-y-6">
-              <div className="space-y-4">
-                <PostMeta post={selectedPost} />
-                <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                  {selectedPost.title}
-                </h1>
-                <div className="pt-1">
-                  <PostTags post={selectedPost} />
+                  <p className="mt-1.5">{comment.text}</p>
                 </div>
-              </div>
-
-              {/* Post content is authored HTML from src/data/blog.ts, never user input, so
-                  dangerouslySetInnerHTML carries no injection risk here. */}
-              <div
-                className="blog-article"
-                dangerouslySetInnerHTML={{ __html: selectedPost.content }}
-              />
-            </article>
-
-            <div className="border-t border-slate-200 dark:border-slate-800 pt-8 space-y-6">
-              <h3 className="text-2xl font-bold flex items-center gap-3">
-                <MessageSquare className="text-brand" />
-                Comments ({comments.length})
-              </h3>
-
-              {!user ? (
-                <div className="soft-panel space-y-4 border-brand/20 bg-brand/5 p-6 text-center">
-                  <p className="font-medium text-slate-600 dark:text-slate-400">
-                    Join the discussion by signing in with Google.
-                  </p>
-                  {signInError ? (
-                    <p role="alert" className="text-sm font-medium text-red-500">
-                      {signInError}
-                    </p>
-                  ) : null}
-                  <button onClick={handleLogin} className="btn-secondary mx-auto">
-                    <LogIn size={20} className="text-brand" />
-                    {signInError ? 'Try again' : 'Sign in with Google'}
-                  </button>
-                </div>
-              ) : (
-                <div className="surface-card space-y-4 p-5">
-                  <div className="flex items-center gap-3">
-                    {user.photoURL && (
-                      <img src={user.photoURL} alt="" className="w-8 h-8 rounded-full" />
-                    )}
-                    <p className="font-bold">{user.displayName}</p>
-                  </div>
-                  <textarea
-                    value={newComment}
-                    onChange={(e) => handleCommentChange(e.target.value)}
-                    disabled={isSubmitting}
-                    className="w-full resize-none rounded-lg border border-slate-100 bg-slate-50 p-4 focus:outline-none focus:ring-2 focus:ring-brand dark:border-slate-800 dark:bg-slate-950"
-                    placeholder="Share your thoughts..."
-                    rows={3}
-                    maxLength={2000}
-                  />
-                  {isQueued ? (
-                    <p role="status" className="text-xs font-medium text-amber-600 py-1">
-                      You're offline. Your comment is saved and will post automatically when you
-                      reconnect. Keep this tab open.
-                    </p>
-                  ) : null}
-                  {commentSubmitError ? (
-                    <p className="text-xs text-red-500 font-medium py-1">
-                      Failed to post comment: {toDisplayMessage(commentSubmitError).detail}
-                    </p>
-                  ) : null}
-                  <div className="flex justify-end">
-                    <button
-                      onClick={handlePostComment}
-                      disabled={isSubmitting || !newComment.trim()}
-                      className="btn-primary bg-brand px-6 py-2 text-white hover:bg-brand-light disabled:opacity-50"
-                    >
-                      {isQueued
-                        ? 'Waiting for connection...'
-                        : isSubmitting
-                          ? 'Posting...'
-                          : 'Post Comment'}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-4">
-                {commentsLoading ? (
-                  <p className="text-sm text-slate-500 italic py-2">Loading comments…</p>
-                ) : null}
-
-                {commentsError ? (
-                  <FeatureErrorPanel
-                    title="Comments unavailable"
-                    detail={commentsError}
-                    cta="Retry"
-                    onRetry={retryComments}
-                  />
-                ) : null}
-
-                {!commentsLoading && !commentsError && comments.length === 0 ? (
-                  <p className="text-center text-slate-500 italic py-4">
-                    No comments yet. Be the first to start the conversation.
-                  </p>
-                ) : null}
-
-                {!commentsLoading && !commentsError && comments.length > 0
-                  ? comments.map((comment) => (
-                      <motion.div
-                        key={comment.id}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="surface-card space-y-2 p-4"
-                      >
-                        <div className="flex justify-between items-center">
-                          <span className="font-bold text-brand">{comment.authorName}</span>
-                          <span className="text-xs text-slate-500">
-                            {comment.createdAt && typeof comment.createdAt.toDate === 'function'
-                              ? comment.createdAt.toDate().toLocaleDateString()
-                              : new Date().toLocaleDateString()}
-                          </span>
-                        </div>
-                        <p className="text-slate-600 dark:text-slate-400">{comment.text}</p>
-                      </motion.div>
-                    ))
-                  : null}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+              ))
+            : null}
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { CheckCircle2, Send, WifiOff } from 'lucide-react';
-import SketchIcon from '../components/artwork/SketchIcon';
+import { ReplyDrawing } from '../components/artwork/drawings';
 import { resumeData } from '../data/resume';
-import { cn } from '../lib/utils';
 import { db, collection, serverTimestamp } from '../lib/firebase';
 import FeatureErrorPanel from '../components/FeatureErrorPanel';
 import { toDisplayMessage } from '../lib/reliability/messages';
@@ -12,36 +9,12 @@ import { ReliabilityError } from '../lib/reliability/types';
 import { SettledWrite } from '../lib/reliability/pendingWrite';
 
 /** The ways to reach Mike. The phone number stays off the public site, like the resume PDF. */
-const CHANNELS: { label: string; value: string; href?: string; icon: React.ReactNode }[] = [
-  {
-    label: 'Email',
-    value: resumeData.email,
-    href: `mailto:${resumeData.email}`,
-    icon: <SketchIcon name="mail" size={48} variant="tile" />,
-  },
-  {
-    label: 'LinkedIn',
-    value: 'in/tuan-m-nguyen',
-    href: resumeData.linkedin,
-    icon: <SketchIcon name="linkedin" size={48} variant="tile" />,
-  },
-  {
-    label: 'GitHub',
-    value: 'tuannm3812',
-    href: resumeData.github,
-    icon: <SketchIcon name="github" size={48} variant="tile" />,
-  },
-  {
-    label: 'Kaggle',
-    value: 'tuannm3812',
-    href: resumeData.kaggle,
-    icon: <SketchIcon name="kaggle" size={48} variant="tile" />,
-  },
-  {
-    label: 'Based In',
-    value: resumeData.location,
-    icon: <SketchIcon name="pin" size={48} variant="tile" />,
-  },
+const CHANNELS: { label: string; value: string; href?: string }[] = [
+  { label: 'Email', value: resumeData.email, href: `mailto:${resumeData.email}` },
+  { label: 'LinkedIn', value: 'in/tuan-m-nguyen', href: resumeData.linkedin },
+  { label: 'GitHub', value: 'tuannm3812', href: resumeData.github },
+  { label: 'Kaggle', value: 'tuannm3812', href: resumeData.kaggle },
+  { label: 'Based in', value: resumeData.location },
 ];
 
 export default function Contact() {
@@ -111,187 +84,156 @@ export default function Contact() {
 
   const busy = status === 'submitting' || status === 'queued';
 
+  const inputProps = (field: keyof typeof formData) => ({
+    id: field,
+    value: formData[field],
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setFormData({ ...formData, [field]: e.target.value }),
+    'aria-invalid': Boolean(errors[field]),
+    'aria-describedby': errors[field] ? `${field}-error` : undefined,
+    className: `field-input ${errors[field] ? 'border-red-700' : ''}`,
+  });
+
   const displayError = status === 'error' && submitError ? toDisplayMessage(submitError) : null;
 
   return (
-    <div className="grid min-w-0 gap-14 pt-16 pb-16 md:grid-cols-2 md:pt-20">
-      <div className="min-w-0 space-y-8">
-        <div className="space-y-6">
-          <h1 className="page-title">
-            Let's <span className="hand-underline">talk.</span>
+    <>
+      <header className="hero">
+        <div className="hero-text">
+          <h1>
+            Let's <span className="hand">talk.</span>
           </h1>
-          <p className="lede">
+          <p className="lead">
             Have a project, a role or a messy data question? Send a note and I'll get back to you.
           </p>
         </div>
+        <ReplyDrawing />
+      </header>
 
-        <ul className="grid gap-x-8 sm:grid-cols-2">
-          {CHANNELS.map(({ label, value, href, icon }) => {
-            const body = (
-              <>
-                <div className="shrink-0">{icon}</div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
-                  <p className="break-all font-semibold transition-colors group-hover:text-brand">
-                    {value}
-                  </p>
-                </div>
-              </>
-            );
-            const box =
-              'group flex items-center gap-4 border-t border-slate-200 py-4 dark:border-slate-800';
-            return (
-              <li key={label} className={label === 'Email' ? 'sm:col-span-2' : undefined}>
-                {href ? (
-                  <a
-                    href={href}
-                    target={href.startsWith('mailto:') ? undefined : '_blank'}
-                    rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                    className={`${box} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40`}
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div className={box}>{body}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <section className="band band-pale" aria-label="Send a note, or use another way to reach me">
+        <div className="grid gap-x-[clamp(28px,5vw,80px)] gap-y-12 min-[901px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div className="rounded-[20px] bg-white p-6 sm:p-8">
+            {status === 'success' ? (
+              <div role="status" className="py-10">
+                <h2>Message received</h2>
+                <p className="lead mt-4">Thanks for reaching out. I'll get back to you soon.</p>
+                <button type="button" onClick={() => setStatus('idle')} className="btn mt-6">
+                  Send another
+                </button>
+              </div>
+            ) : status === 'error' && displayError ? (
+              <FeatureErrorPanel
+                title={displayError.title}
+                detail={displayError.detail}
+                cta={displayError.cta}
+                onRetry={() => {
+                  setStatus('idle');
+                  setSubmitError(null);
+                }}
+              />
+            ) : (
+              <form onSubmit={handleSubmit} noValidate>
+                <p className="kicker">Send a note</p>
+                {/* Locked while a message is in flight, so edits can't be lost when it lands. */}
+                <fieldset disabled={busy} className="min-w-0 space-y-5">
+                  <Field id="name" label="Full name" error={errors.name}>
+                    <input
+                      {...inputProps('name')}
+                      type="text"
+                      autoComplete="name"
+                      maxLength={120}
+                      placeholder="Your name"
+                    />
+                  </Field>
+                  <Field id="email" label="Email address" error={errors.email}>
+                    <input
+                      {...inputProps('email')}
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                    />
+                  </Field>
+                  <Field id="message" label="Your message" error={errors.message}>
+                    <textarea
+                      {...inputProps('message')}
+                      rows={5}
+                      maxLength={5000}
+                      placeholder="Tell me about the project, role or question"
+                    />
+                  </Field>
 
-      <div className="relative min-w-0 overflow-hidden rounded-[28px] bg-[#f1f3f4] p-6 sm:p-8 dark:bg-slate-900">
-        {status === 'success' ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center justify-center h-full text-center space-y-4 py-20"
-          >
-            <div className="w-20 h-20 bg-brand/10 text-brand rounded-full flex items-center justify-center">
-              <CheckCircle2 size={48} />
-            </div>
-            <h3 className="text-2xl font-bold">Message Received</h3>
-            <p className="text-slate-500 dark:text-slate-400">
-              Thanks for reaching out. I'll get back to you soon.
-            </p>
-            <button onClick={() => setStatus('idle')} className="btn-secondary mt-4 px-6 py-2">
-              Send Another
-            </button>
-          </motion.div>
-        ) : status === 'error' && displayError ? (
-          <div className="py-12">
-            <FeatureErrorPanel
-              title={displayError.title}
-              detail={displayError.detail}
-              cta={displayError.cta}
-              onRetry={() => {
-                setStatus('idle');
-                setSubmitError(null);
-              }}
-            />
+                  {status === 'queued' ? (
+                    <p role="status" className="rounded-xl bg-sky-light px-4 py-3">
+                      You're offline. Your message is saved and will send automatically when you
+                      reconnect. Keep this tab open.
+                    </p>
+                  ) : null}
+
+                  <button className="btn w-full">
+                    {status === 'submitting'
+                      ? 'Sending...'
+                      : status === 'queued'
+                        ? 'Waiting for connection...'
+                        : 'Send message'}
+                  </button>
+                </fieldset>
+              </form>
+            )}
           </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            {/* Locked while a message is in flight, so edits can't be lost when it lands. */}
-            <fieldset disabled={busy} className="min-w-0 space-y-4">
-              <div className="space-y-2">
-                <label
-                  htmlFor="name"
-                  className="text-sm font-semibold text-slate-600 dark:text-slate-300"
-                >
-                  Full Name
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  autoComplete="name"
-                  maxLength={120}
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className={cn(
-                    'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
-                    errors.name && 'border-red-500',
-                  )}
-                  placeholder="Your name"
-                />
-                {errors.name && <p className="text-xs text-red-500 font-medium">{errors.name}</p>}
-              </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="email"
-                  className="text-sm font-semibold text-slate-600 dark:text-slate-300"
-                >
-                  Email Address
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className={cn(
-                    'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
-                    errors.email && 'border-red-500',
-                  )}
-                  placeholder="you@company.com"
-                />
-                {errors.email && <p className="text-xs text-red-500 font-medium">{errors.email}</p>}
-              </div>
+          <div>
+            <p className="kicker">Or reach me directly</p>
+            <dl className="facts">
+              {CHANNELS.map(({ label, value, href }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="text-[20px] font-semibold break-words">
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(href.startsWith('mailto:')
+                          ? {}
+                          : { target: '_blank', rel: 'noreferrer' })}
+                        className="underline decoration-grey underline-offset-4 hover:text-brand"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="text-sm font-semibold text-slate-600 dark:text-slate-300"
-                >
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  rows={4}
-                  maxLength={5000}
-                  className={cn(
-                    'w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-base transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 dark:border-slate-700 dark:bg-slate-950',
-                    errors.message && 'border-red-500',
-                  )}
-                  placeholder="Tell me about the project, role or question"
-                />
-                {errors.message && (
-                  <p className="text-xs text-red-500 font-medium">{errors.message}</p>
-                )}
-              </div>
-
-              {status === 'queued' ? (
-                <p
-                  role="status"
-                  className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300"
-                >
-                  <WifiOff size={16} className="mt-0.5 shrink-0" />
-                  You're offline. Your message is saved and will send automatically when you
-                  reconnect. Keep this tab open.
-                </p>
-              ) : null}
-
-              <button
-                disabled={busy}
-                className="btn-primary w-full bg-brand py-3 text-white hover:bg-brand-light disabled:opacity-50 group"
-              >
-                {status === 'submitting'
-                  ? 'Sending...'
-                  : status === 'queued'
-                    ? 'Waiting for connection...'
-                    : 'Send message'}
-                <Send
-                  size={18}
-                  className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                />
-              </button>
-            </fieldset>
-          </form>
-        )}
-      </div>
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block font-semibold">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-[15px] font-semibold text-red-700">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
