@@ -59,6 +59,32 @@ const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const bezier = (p: number[], t: number) =>
   (1 - t) ** 3 * p[0] + 3 * (1 - t) ** 2 * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3];
+/** Corners of the line in the logo, then its dot, as shares of the mark. */
+const LOGO_CORNERS: Point[] = [
+  [0, 1],
+  [0.26, 0.16],
+  [0.53, 0.73],
+  [0.79, 0.27],
+  [1, 0.05],
+];
+/** The line stops here, before the dot. */
+const LINE_END = 0.84;
+/** Steps to draw the line in; a multiple of 3, so each corner stays sharp. */
+const LINE_STEPS = 90;
+/** The point at share t of the way: the line up to LINE_END, then the gap to the dot. */
+function walk(corners: Point[], t: number): Point {
+  const last = corners.length - 2;
+  const between = (a: Point, b: Point, k: number): Point => [
+    mix(a[0], b[0], k),
+    mix(a[1], b[1], k),
+  ];
+  if (t >= LINE_END) {
+    return between(corners[last], corners[last + 1], (t - LINE_END) / (1 - LINE_END));
+  }
+  const at = (t / LINE_END) * last;
+  const leg = Math.min(last - 1, Math.floor(at));
+  return between(corners[leg], corners[leg + 1], at - leg);
+}
 const isFlagged = (i: number) => i % 23 === 7;
 
 function buildScenes(width: number, height: number): Scenes {
@@ -166,13 +192,21 @@ function buildScenes(width: number, height: number): Scenes {
     );
   });
 
-  // The logo: points around one line that ends in an answer.
-  const xs = [pad + 10, pad + W * 0.38, pad + W * 0.58, pad + W * (small ? 0.9 : 0.93)];
-  const ys = [height - top, height - top - H * 0.12, height - top - H * 0.5, top + H * 0.12];
-  const curveAt = (t: number): Point => [bezier(xs, t), bezier(ys, t)];
+  // The logo: points around one line that rises like a chart and ends in an
+  // answer. The corners are those of LogoMark, stretched over the strip.
+  // The dot stays close to the end of the line on a wide screen.
+  const dotRadius = small ? 15 : 24;
+  const right = W - 10 - dotRadius;
+  const lineEnd = LOGO_CORNERS[3][0];
+  const lineWidth = right - 10 - Math.min((1 - lineEnd) * right, 90);
+  const corners = LOGO_CORNERS.map(([x, y], i): Point => [
+    pad + (i < 4 ? 10 + (lineWidth * x) / lineEnd : right),
+    top + H * y,
+  ]);
+  const curveAt = (t: number) => walk(corners, t);
   const logo = ids.map((i) => {
     if (isFlagged(i)) return square(...curveAt(1), 8, 8, 0, AMBER);
-    const [x, y] = curveAt(rnd(i + 31) * 0.93);
+    const [x, y] = curveAt(rnd(i + 31) * LINE_END);
     const size = (small ? 5 : 6) + rnd(i + 8) * (small ? 5 : 8);
     const offset = (rnd(i + 41) + rnd(i + 42) + rnd(i + 43) - 1.5) * H * 0.5;
     const room = offset > 0 ? height - 12 - y : y - 12;
@@ -192,7 +226,7 @@ function buildScenes(width: number, height: number): Scenes {
     links,
     lastLayer: layers.length - 1,
     curveAt,
-    dotRadius: small ? 15 : 24,
+    dotRadius,
   };
 }
 
@@ -319,7 +353,7 @@ export function startHeroAnimation(canvas: HTMLCanvasElement): HeroAnimation | n
     const lineAlpha = scene === LOGO ? 1 - clamp(change * 2) : 0;
     if (lineAlpha) {
       const grown = change ? 1 : ease(clamp(since / 1300));
-      const steps = Math.ceil(70 * grown);
+      const steps = Math.ceil(LINE_STEPS * grown);
       const radius = scenes.dotRadius;
       ctx.globalAlpha = lineAlpha;
       ctx.lineCap = 'round';
@@ -328,7 +362,7 @@ export function startHeroAnimation(canvas: HTMLCanvasElement): HeroAnimation | n
       ctx.strokeStyle = '#3d6bff';
       ctx.beginPath();
       for (let j = 0; j <= steps; j++) {
-        const [x, y] = scenes.curveAt(Math.min(grown, j / 70) * 0.95);
+        const [x, y] = scenes.curveAt(Math.min(grown, j / LINE_STEPS) * LINE_END);
         if (j) ctx.lineTo(x, y);
         else ctx.moveTo(x, y);
       }

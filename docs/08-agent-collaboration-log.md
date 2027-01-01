@@ -66,9 +66,9 @@ what should not be touched.
 **Open / Handoff**
 
 - No real message or comment was sent, so Firestore writes are not tested here.
-- `public/assets/og-image.jpg` still shows the old style and "Tuan Nguyen".
-- Logo may change: Mike asked for more ideas. It lives in `Wordmark.tsx`,
-  `public/favicon.svg` and `public/apple-touch-icon.png`.
+- The logo lives in `Wordmark.tsx`, `public/favicon.svg`,
+  `public/apple-touch-icon.png`, the last scene of `heroScenes.ts` and
+  `public/assets/og-image.jpg` (rebuilt in the new look).
 
 ## 2026-12-29 - Claude Code (transit lakehouse poster)
 

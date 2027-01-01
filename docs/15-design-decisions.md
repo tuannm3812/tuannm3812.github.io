@@ -17,8 +17,10 @@ and new versions of Home and Projects and said "go". Decided by him:
 - **Opening drawing:** loops all the time, with no caption and no buttons.
 - **Heading:** "Seven years in business, then I started building AI".
 - **Dark mode:** removed.
-- **Logo:** the name is "Mike Nguyen", and the scattered points in the mark are
-  small squares. He asked for more logo ideas, so the mark may change again.
+- **Logo:** the name is "Mike Nguyen". From six new ideas he picked number 1: a
+  rising line chart that reads as the N of Nguyen and ends at the amber dot. It
+  replaces the December mark (a line fitted through scattered points). The
+  opening drawing ends on the same shape.
 - **Poster links:** project cards show a Poster link again.
 
 Experience, Blog and Contact were built in the same format without a preview
