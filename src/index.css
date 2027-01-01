@@ -443,34 +443,61 @@
     background: #fff;
   }
 
-  /* Jump links to each selected project */
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  /* Posters moving across the opening band. They stop under the pointer. */
+  .strip {
+    overflow: hidden;
+    padding: clamp(24px, 3vw, 40px) 0;
+    background: var(--color-field);
   }
-  .jump a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    padding: 6px 16px;
+  .strip-track {
+    display: flex;
+    width: max-content;
+    animation: strip 90s linear infinite;
+  }
+  .strip:is(:hover, :focus-within) .strip-track {
+    animation-play-state: paused;
+  }
+  @keyframes strip {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .strip-set {
+    display: flex;
+    gap: 24px;
+    padding-right: 24px;
+  }
+  .strip a {
+    flex: none;
+    width: clamp(270px, 32vw, 440px);
+  }
+  .strip img {
+    width: 100%;
+    height: auto;
     border-radius: 12px;
-    background: var(--color-pale);
+  }
+  .strip span {
+    display: block;
+    margin-top: 12px;
     font-weight: 500;
   }
-  .jump a:hover {
-    background: var(--color-line);
+  .strip a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  /* Selected work: the result as a chart, then the finding and the facts */
+  /* Selected work: the poster, then the finding and the facts */
   .work {
     display: grid;
-    align-content: start;
-    gap: 28px;
-    scroll-margin-top: 16px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+  .work + .work {
+    padding-top: clamp(48px, 6vw, 88px);
   }
   .work h3 {
-    margin: 8px 0 18px;
+    margin: 8px 0 16px;
     font-size: 26px;
     font-weight: 700;
     line-height: 1.15;
@@ -478,250 +505,65 @@
     text-wrap: balance;
   }
   .work-name span {
+    display: block;
     color: var(--color-soft);
+    font-size: 15px;
   }
-  .work-name span::before {
-    content: '\00b7';
-    margin: 0 8px;
+  .poster {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    cursor: zoom-in;
   }
-  .work-lead {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: 32px clamp(28px, 5vw, 72px);
-    align-items: center;
-    padding-top: clamp(48px, 6vw, 88px);
+  .poster:hover {
+    border-color: var(--color-brand);
   }
-  .work-lead:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  }
-  .work-lead:nth-child(even) > .chart {
-    order: 2;
-  }
-  .work-lead h3 {
-    font-size: 34px;
-    line-height: 1.1;
-  }
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(48px, 6vw, 80px) clamp(28px, 4vw, 56px);
-    padding-top: clamp(56px, 7vw, 104px);
-  }
-  /* Shared rows, so the text of both projects starts on one line. */
-  .work-grid .work {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
+  .poster img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  /* Result charts (components/artwork/findings.tsx) */
-  .chart {
+  /* Full-size poster over the page */
+  .viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: var(--color-deep);
+    color: #fff;
+  }
+  .viewer[open] {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    min-width: 0;
-    padding: clamp(20px, 2.6vw, 36px);
-    border-radius: 20px;
-    background: var(--color-pale);
-    line-height: 1.3;
   }
-  .chart > div {
-    margin-block: auto;
-  }
-  .chart figcaption {
-    color: var(--color-soft);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  .chart b {
-    font-weight: 700;
-  }
-  .chart i {
-    display: block;
-  }
-  .chart-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    font-size: 15px;
-  }
-  .chart-key span,
-  .chart-totals span span {
+  .viewer-bar {
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 8px 16px;
   }
-  .chart-key i,
-  .chart-totals i {
-    width: 13px;
-    height: 13px;
-    flex: none;
-    border-radius: 4px;
-  }
-  .chart-bar + .chart-bar {
-    margin-top: 16px;
-  }
-  .chart-bar > div {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 6px;
-  }
-  .chart-bar i {
-    height: 32px;
-    border-radius: 0 6px 6px 0;
-  }
-  .chart-bar b {
-    font-size: 20px;
-    white-space: nowrap;
-  }
-  .chart-bubble {
-    width: fit-content;
-    margin-bottom: 24px;
-    padding: 12px 18px;
-    border-radius: 16px 16px 16px 4px;
-    background: #fff;
-    font-weight: 600;
-  }
-  .chart-sql {
-    display: grid;
-    max-width: none;
-    margin-top: 24px;
-    padding: 14px 18px;
-    border-radius: 12px;
-    background: var(--color-deep);
-    color: #cfd7f5;
-    font:
-      15px/1.6 ui-monospace,
-      'SF Mono',
-      Menlo,
-      Consolas,
-      monospace;
-    overflow-wrap: anywhere;
-  }
-  .chart-sql b {
-    color: #fff;
-  }
-  .chart-totals {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 20px;
-  }
-  .chart-totals b {
-    display: block;
-    font-size: 34px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .chart-gap {
-    display: grid;
-    grid-template-columns: 8em minmax(0, 1fr) 3em;
-    gap: 12px;
-    align-items: center;
-    height: 44px;
-  }
-  .chart-gap > div {
-    position: relative;
-    height: 100%;
-  }
-  .chart-gap > b {
-    text-align: right;
-  }
-  .chart-gap em {
-    position: absolute;
-    inset-block: 0;
-    width: 2px;
-    margin-left: -1px;
-    background: var(--color-grey);
-  }
-  .chart-range {
-    position: absolute;
-    top: 50%;
-    height: 4px;
-    margin-top: -2px;
-    border-radius: 2px;
-    background: #8fa9f5;
-  }
-  .chart-dot {
-    position: absolute;
-    top: 50%;
-    width: 16px;
-    height: 16px;
-    margin: -8px;
-    border: 2px solid var(--color-pale);
-    border-radius: 50%;
-    background: var(--color-brand);
-  }
-  .chart-gap-head {
-    height: 28px;
-    color: var(--color-soft);
-    font-size: 15px;
-  }
-  .chart-gap-head div span {
-    position: absolute;
-    white-space: nowrap;
-  }
-  .chart-waffle {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 3px;
-  }
-  .chart-waffle i {
-    aspect-ratio: 1;
-    border-radius: 22%;
-  }
-  .chart-columns {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(8px, 2vw, 20px);
-    height: 250px;
-    margin-top: 16px;
-    border-bottom: 2px solid var(--color-deep);
-  }
-  .chart-columns > div {
-    display: flex;
-    align-items: end;
-    gap: 2px;
-  }
-  .chart-columns i {
-    position: relative;
+  .viewer-bar b {
     flex: 1;
-    border-radius: 4px 4px 0 0;
+    line-height: 1.2;
   }
-  .chart-columns b {
-    position: absolute;
-    top: -22px;
-    right: 0;
-    left: 0;
-    font-size: 15px;
-    font-style: normal;
-    text-align: center;
+  .viewer-page {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
   }
-  .chart-columns em {
-    position: absolute;
-    z-index: 1;
-    right: 0;
-    left: 0;
-    border-top: 2px dashed var(--color-deep);
+  .viewer-page img {
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    cursor: zoom-in;
   }
-  .chart-columns em span {
-    position: absolute;
-    top: 6px;
-    left: 0;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: #fff;
-    font-size: 15px;
-    font-style: normal;
-  }
-  .chart-years {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(8px, 2vw, 20px);
-    margin-top: 6px;
-    font-size: 15px;
-    text-align: center;
+  .viewer-page.is-zoomed img {
+    width: max(1700px, 100%);
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
   }
 
   .facts > div {
@@ -820,13 +662,8 @@
     .band-head,
     .hero-text,
     .split,
-    .work-lead,
-    .work-lead:nth-child(even),
-    .work-grid {
+    .work {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .work-lead:nth-child(even) > .chart {
-      order: 0;
     }
     .band-head > p {
       padding-top: 0;
@@ -893,14 +730,6 @@
     .hero-field {
       height: 270px;
     }
-    .work-lead h3 {
-      font-size: 26px;
-    }
-    .chart-gap {
-      grid-template-columns: 7.2em minmax(0, 1fr) 2.8em;
-      gap: 8px;
-      font-size: 15px;
-    }
     .work .facts > div {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
@@ -915,6 +744,20 @@
     .seg button {
       padding: 8px 13px;
       font-size: 15px;
+    }
+  }
+
+  /* Touch screens swipe the strip. It doesn't move by itself there. */
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .strip {
+      overflow-x: auto;
+      padding-left: max(5vw, 16px);
+    }
+    .strip-track {
+      animation: none;
+    }
+    .strip-set[aria-hidden] {
+      display: none;
     }
   }
 

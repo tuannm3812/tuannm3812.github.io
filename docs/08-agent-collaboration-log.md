@@ -39,26 +39,28 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
-## 2027-01-01 - Claude Code (Projects page: result charts)
+## 2027-01-01 - Claude Code (Projects page: posters first)
 
 **Branch:** `claude/project-thread-6r21ip`
-**Scope:** Content and visuals of Selected work on the Projects page.
+**Scope:** Content and visuals of the Projects page.
 
 **Changed**
 
-- `src/components/artwork/findings.tsx`: one HTML chart per selected project,
-  with every number read from that project's poster.
+- `Projects.tsx`: the one-at-a-time picker is gone. Each selected project is a
+  row with its landscape poster, and the opening band is a moving poster strip.
+- `PosterViewer.tsx`: full-size poster over the page, with zoom.
 - `src/data/selectedWork.ts`: finding as subtitle, shorter copy, new `limit`.
-- `Projects.tsx`: the one-at-a-time picker is gone. Four full rows, then four
-  cards, with jump links. The first four come from the array's order.
+- `public/assets/posters/`: 1600 px `-large.webp` files, and `fire.jpg` for the
+  viewer because that poster is a PDF.
 
 **Verified**
 
-- `npm run check`; page at 1440, 820, 390 and 340 px; jump links in a browser.
+- `npm run check`; 1440, 820, 390 and 340 px; viewer, zoom, Escape and jump
+  links in a browser.
 
 **Open / Handoff**
 
-- A new selected project needs a chart in `findings.tsx`; a test fails without it.
+- Wildfire has a portrait poster only, so its row shows the top section.
 
 ## 2027-01-01 - Claude Code (new look for all pages)
 

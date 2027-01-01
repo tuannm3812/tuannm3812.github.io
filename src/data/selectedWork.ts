@@ -12,17 +12,16 @@ export type SelectedWorkGroup = 'research' | 'product' | 'event';
 export interface SelectedWork {
   id: string;
   group: SelectedWorkGroup;
-  /** Short name for the jump links. */
-  short: string;
   /** Title Case: "Type of Work · Problem Area". */
   label: string;
   /** The same title as the project's card in projectCards.ts. */
   title: string;
-  /** The finding, 15 words or fewer. It is the heading, and its chart is in findings.tsx. */
+  /** The finding, 15 words or fewer. It is the heading on Projects. */
   subtitle: string;
   role: string;
+  /** Landscape, 1200 px wide. A 1600 px copy sits beside it as `-large.webp`. */
   thumb: string;
-  /** Full poster, opened in a new tab. */
+  /** Full poster. A PDF also needs a `.jpg` of the same name for the page's viewer. */
   poster: string;
   alt: string;
   question: string;
@@ -49,7 +48,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'text-to-sql',
     group: 'product',
-    short: 'Text-to-SQL',
     label: 'AI Product · Live Demo',
     title: 'Text-to-SQL Agent',
     subtitle: 'The same question can have two right answers, so show the SQL',
@@ -70,7 +68,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'agent-harness',
     group: 'research',
-    short: 'Agent Harness',
     label: 'Industry Project · AI Agent Evaluation',
     title: 'Agent Harness Evaluation',
     subtitle: 'A fair test, and no clear win for our harness',
@@ -90,7 +87,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'transit-lakehouse',
     group: 'product',
-    short: 'Transit Lakehouse',
     label: 'Data Engineering · Live Dashboard',
     title: 'Sydney Transit Lakehouse',
     subtitle: 'Almost every trip ran, and the missing few can now be found',
@@ -126,7 +122,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'fire-prediction',
     group: 'research',
-    short: 'Wildfire Prediction',
     label: 'Applied Research · Wildfire Risk',
     title: 'Wildfire Prediction',
     subtitle: 'Where you test a fire model matters more than which model you pick',
@@ -146,7 +141,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'meal-planner',
     group: 'product',
-    short: 'Meal Planner',
     label: 'AI Product · Live Demo',
     title: 'AI Meal Planner',
     subtitle: 'Three fixes took plans on target from 10 to all 72',
@@ -167,7 +161,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'farmlens',
     group: 'event',
-    short: 'FarmLens',
     label: 'Hackathon Build · Crop Suitability',
     title: 'FarmLens',
     subtitle: 'Every crop score comes with its weakest point',
@@ -187,7 +180,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'kiva',
     group: 'event',
-    short: 'Kiva Loans',
     label: 'Hackathon Finalist · UNSW Marketing Analytics 2026',
     title: 'Kiva Loan Funding Speed',
     subtitle: 'A flag on day one finds slow loans better than history does',
@@ -207,7 +199,6 @@ export const selectedWork: SelectedWork[] = [
   {
     id: 'specpilot',
     group: 'research',
-    short: 'SpecPilot',
     label: 'Applied NLP · Telecom Standards',
     title: 'SpecPilot',
     subtitle: 'The right clause is in the top five for 65% of questions',

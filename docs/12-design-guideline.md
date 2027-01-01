@@ -89,10 +89,10 @@ and to any project copy.
   3. Subtitle: the finding, 15 words or fewer. It is the heading on Projects.
   4. Role: a role title only, such as "Lead AI Engineer". Use "Lead" when Mike
      led the team, and leave out team size.
-- **Result chart** (Projects): each project has one chart of its main result in
-  `src/components/artwork/findings.tsx`. Numbers come only from the project's own
-  poster. Show every comparison the poster shows, including the ones that went
-  against us, and write the chart's numbers into its screen-reader label.
+- **Poster first** (Projects): Mike's landscape poster is the picture, about 60%
+  of the row, and a click opens it at full size. Each poster needs a 1200 px
+  `-thumb.webp`, a 1600 px `-large.webp` and a full JPG; a test checks the files.
+  Charts redrawn from the posters were tried and dropped on 1 January 2027.
 - **Story**: one or two short sentences each for question, built, result and
   "not yet" (the main limit, from the poster). Mark one or two `[[key terms]]` per sentence; they show with a blue highlighter stroke.
 - **No metrics block and no format caption.** The links are Full poster (Poster on

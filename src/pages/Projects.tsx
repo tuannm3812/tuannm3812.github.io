@@ -3,7 +3,7 @@ import BandHead from '../components/BandHead';
 import KeyTerms from '../components/KeyTerms';
 import Segmented from '../components/Segmented';
 import { RetryLoopDrawing } from '../components/artwork/drawings';
-import FindingChart from '../components/artwork/findings';
+import PosterViewer from '../components/PosterViewer';
 import { selectedWork, type SelectedWork } from '../data/selectedWork';
 import { FILTER_GROUPS, TAG_GROUPS, type TagGroup } from '../data/tagVocabulary';
 import type { Project } from '../data/resume';
@@ -41,35 +41,6 @@ function demoLabel(href: string) {
   if (href.endsWith('-deck.pdf')) return 'Deck';
   return href.startsWith('/assets/posters/') ? 'Poster' : 'Live demo';
 }
-
-function CountTile({
-  href,
-  count,
-  label,
-  colour,
-  onClick,
-}: {
-  href: string;
-  count: number;
-  label: string;
-  colour: string;
-  onClick?: () => void;
-}) {
-  return (
-    <a href={href} onClick={onClick}>
-      <span className="squares" aria-hidden="true" style={{ '--c': colour } as React.CSSProperties}>
-        {Array.from({ length: count }, (_, i) => (
-          <i key={i} />
-        ))}
-      </span>
-      <b>{count}</b>
-      <span>{label}</span>
-    </a>
-  );
-}
-
-/** The first projects get a full row each; the rest sit two to a row. */
-const LEADS = 4;
 
 function WorkLinks({ work }: { work: SelectedWork }) {
   const links = [
@@ -136,25 +107,63 @@ function WorkFacts({ work }: { work: SelectedWork }) {
   );
 }
 
-/** One project: its main result as a chart, and the finding as its heading. */
-function Work({ work, lead }: { work: SelectedWork; lead: boolean }) {
+/** One project: its poster, and the finding as the heading. */
+function Work({ work, onOpen }: { work: SelectedWork; onOpen: () => void }) {
   return (
-    <article id={work.id} className={lead ? 'work work-lead' : 'work'}>
-      <FindingChart id={work.id} />
-      <div className="flex flex-col">
+    <article id={work.id} className="work">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="poster"
+        aria-label={`Open the ${work.title} poster at full size`}
+      >
+        <img
+          src={work.thumb}
+          srcSet={`${work.thumb} 1200w, ${work.thumb.replace('-thumb', '-large')} 1600w`}
+          sizes="(max-width: 900px) 92vw, 760px"
+          alt={work.alt}
+          width={1200}
+          height={848}
+          loading="lazy"
+        />
+      </button>
+      <div>
         <p className="work-name">
           <b>{work.title}</b>
           <span>{work.label}</span>
         </p>
         <h3>{work.subtitle}</h3>
         <WorkFacts work={work} />
-        <p className="small mt-4">
+        <p className="small mt-3">
           My role: {work.role}. {work.stack.join(', ')}
         </p>
         <WorkLinks work={work} />
         <WorkCredit credit={work.credit} />
       </div>
     </article>
+  );
+}
+
+/** Posters moving slowly across the opening band. Each one jumps to its project.
+ *  The second copy only closes the loop, so it is hidden from screen readers. */
+function PosterStrip() {
+  const posters = (copy: boolean) => (
+    <div className="strip-set" aria-hidden={copy || undefined}>
+      {selectedWork.map((work) => (
+        <a key={work.id} href={`#${work.id}`} tabIndex={copy ? -1 : undefined}>
+          <img src={work.thumb} alt="" width={1200} height={848} />
+          <span>{work.title}</span>
+        </a>
+      ))}
+    </div>
+  );
+  return (
+    <nav className="strip" aria-label="Selected work">
+      <div className="strip-track">
+        {posters(false)}
+        {posters(true)}
+      </div>
+    </nav>
   );
 }
 
@@ -219,6 +228,7 @@ export default function Projects() {
   const [origin, setOrigin] = useState<'all' | ListOrigin>('all');
   const [skill, setSkill] = useState<'all' | TagGroup>('all');
   const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState<SelectedWork | null>(null);
 
   const matches = list.filter(
     (item) =>
@@ -238,70 +248,46 @@ export default function Projects() {
       <header className="hero">
         <div className="hero-text">
           <h1>
-            Everything <span className="hand">I've built.</span>
+            Work you can <span className="hand">check.</span>
           </h1>
           <div>
             <p className="lead">
-              AI agents, ML models, data pipelines and competition work. My own projects come first.
+              {inWords(selectedWork.length)} projects in AI agents, machine learning and data
+              engineering. Each one starts with a question and shows what the evidence says, even
+              when the answer is no.
             </p>
-            <p className="mt-3.5 opacity-85">
-              One square is one project. Choose a group to jump to it.
+            <p className="band-deep mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <a href="#hackathons" className="link">
+                {hackathons.length} more hackathon builds
+              </a>
+              {LIST_ORIGINS.map(({ id }) => (
+                <a key={id} href="#more" className="link" onClick={() => openOrigin(id)}>
+                  {count(id)} {{ kaggle: 'Kaggle', other: 'other', coursework: 'coursework' }[id]}{' '}
+                  projects
+                </a>
+              ))}
             </p>
           </div>
         </div>
-        <div className="counts [--cols:5]">
-          <CountTile
-            href="#work"
-            count={selectedWork.length + (building ? 1 : 0)}
-            label="Selected work"
-            colour="#fff"
-          />
-          <CountTile
-            href="#hackathons"
-            count={hackathons.length}
-            label="More hackathons"
-            colour="var(--color-sky-light)"
-          />
-          {LIST_ORIGINS.map(({ id, label }, i) => (
-            <CountTile
-              key={id}
-              href="#more"
-              count={count(id)}
-              label={label}
-              colour={['var(--color-sky)', '#4a66c9', '#3a4f9f'][i]}
-              onClick={() => openOrigin(id)}
-            />
-          ))}
-        </div>
+        <PosterStrip />
       </header>
 
       <section id="work" className="band" aria-labelledby="work-heading">
         <BandHead
           id="work-heading"
           kicker="Selected work"
-          title={`${inWords(selectedWork.length)} questions, and what each one found`}
+          title="One question each, answered on one poster"
         >
-          Each chart shows the project's <mark>main result</mark>, and “Not yet” says what it does
-          not prove. The posters have the full story.
+          Each poster comes with a short version. <mark>Click a poster</mark> to open it at full
+          size and zoom in.
         </BandHead>
-        <nav aria-label="Selected work" className="jump">
-          {selectedWork.map((work) => (
-            <a key={work.id} href={`#${work.id}`}>
-              {work.short}
-            </a>
-          ))}
-        </nav>
         <div>
-          {selectedWork.slice(0, LEADS).map((work) => (
-            <Work key={work.id} work={work} lead />
-          ))}
-        </div>
-        <div className="work-grid">
-          {selectedWork.slice(LEADS).map((work) => (
-            <Work key={work.id} work={work} lead={false} />
+          {selectedWork.map((work) => (
+            <Work key={work.id} work={work} onOpen={() => setOpen(work)} />
           ))}
         </div>
       </section>
+      {open && <PosterViewer work={open} onClose={() => setOpen(null)} />}
 
       {building && (
         <section className="band band-light" aria-labelledby="building-heading">
