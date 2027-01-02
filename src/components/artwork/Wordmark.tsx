@@ -1,52 +1,28 @@
-// The logo (Mike, 13 Dec 2026, option L3 / R2): grey scattered points, one
-// blue line fitted through them, ending in the amber full stop, then "Mike"
-// in Figtree Medium. Messy data in, one clear answer out. The mark alone is
-// the favicon (public/favicon.svg). Decision record: docs/15, 13 Dec 2026.
+// The logo (Mike, 1 Jan 2027): a line chart that rises, reads as the N of
+// Nguyen and ends at the amber answer, then "Mike Nguyen". The mark alone is the
+// favicon (public/favicon.svg). Decision record: docs/15.
 
-export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
+export function LogoMark({ size = 30, onDark = false }: { size?: number; onDark?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      width={size}
-      height={size}
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      <g className="fill-slate-400/70 dark:fill-slate-600">
-        <circle cx="10" cy="38" r="3.5" />
-        <circle cx="24" cy="54" r="3.5" />
-        <circle cx="26" cy="31" r="3" />
-        <circle cx="40" cy="44" r="3" />
-      </g>
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
       <path
-        d="M8 54 C 22 46 32 38 44 22"
+        d="M7 55L19 17L32 43L44 22"
         fill="none"
-        strokeWidth={7}
+        stroke={onDark ? '#8aa8ff' : '#0540f2'}
+        strokeWidth={8}
         strokeLinecap="round"
-        className="stroke-brand dark:stroke-[#5b84ff]"
+        strokeLinejoin="round"
       />
-      <circle cx="53" cy="11" r="6" className="fill-amber-500 dark:fill-amber-400" />
+      <circle cx="54" cy="10" r="7" fill={onDark ? '#ffb938' : '#f59e0b'} />
     </svg>
   );
 }
 
-export default function Wordmark({
-  height = 32,
-  className,
-}: {
-  height?: number;
-  className?: string;
-}) {
+export default function Wordmark({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className ?? ''}`}>
-      <LogoMark size={height} />
-      <span
-        className="font-medium tracking-[-0.04em] text-[#1f1f1f] dark:text-white"
-        style={{ fontSize: height * 0.72, lineHeight: 1 }}
-      >
-        Mike
-      </span>
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-[20px] font-bold">
+      <LogoMark onDark={onDark} />
+      Mike Nguyen
     </span>
   );
 }

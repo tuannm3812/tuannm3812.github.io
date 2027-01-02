@@ -33,17 +33,14 @@ flowchart TD
 `npm run check` runs link validation, `ui-audit`, ESLint, `tsc`, the tests and a
 production build. `scripts/ui-audit.mjs` fails on:
 
-- hex or `rgb()` colours in `src/` outside `src/index.css`;
-- `shadow-*`, `bg-gradient-*`, `from-*`/`to-*` gradient stops, `backdrop-blur`
-  and `blur-*` classes;
-- `rounded-*` classes other than `rounded-none` and `rounded-full` (avatars);
+- `dark:` classes, since the site is light only;
 - a static `firebase` import outside the dynamically loaded modules.
 
 ## Screenshot matrix
 
-| Pages | Themes | Widths |
-| --- | --- | --- |
-| Home, Projects, Experience, Blog, Contact, 404 | Light, dark | 1440, 390 |
+| Pages | Widths |
+| --- | --- |
+| Home, Projects, Experience, Blog, Contact, 404 | 1440, 390 |
 
 Check hierarchy, overlap, clipping, wrapping, one accent per screen, and that
 nothing reads as decoration.

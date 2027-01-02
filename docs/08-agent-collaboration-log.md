@@ -39,6 +39,60 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2027-01-01 - Claude Code (Projects page: posters first)
+
+**Branch:** `claude/project-thread-6r21ip`
+**Scope:** Content and visuals of the Projects page.
+
+**Changed**
+
+- `Projects.tsx`: the one-at-a-time picker is gone. Each selected project is a
+  row with its landscape poster, and the opening band is a moving poster strip.
+- `PosterViewer.tsx`: full-size poster over the page, with zoom.
+- `src/data/selectedWork.ts`: finding as subtitle, shorter copy, new `limit`.
+- `public/assets/posters/`: 1600 px `-large.webp` files, and `fire.jpg` for the
+  viewer because that poster is a PDF.
+
+**Verified**
+
+- `npm run check`; 1440, 820, 390 and 340 px; viewer, zoom, Escape and jump
+  links in a browser.
+
+**Open / Handoff**
+
+- Wildfire has a portrait poster only, so its row shows the top section.
+
+## 2027-01-01 - Claude Code (new look for all pages)
+
+**Branch:** `claude/project-thread-6r21ip`
+**Scope:** All five pages in Mike's results website format. See docs/12 and 15.
+
+**Changed**
+
+- `src/index.css` is rewritten: tokens and shared blocks (`band`, `card`,
+  `steps`, `seg`, `feature`, `rows`, `role`).
+- New: `heroScenes.ts` (opening animation), `drawings.tsx`, `BandHead`,
+  `KeyTerms`, `Segmented`, `projectPage.ts` (one place per project) and
+  `careerMonths.ts` (months per role), the last two with tests.
+- Removed: dark mode, the icon set, drawn project covers, and the `motion` and
+  `lucide-react` packages.
+- Links now open the next page at its top; before, the scroll position stayed.
+- `ui-audit` fails on `dark:` classes, because without a dark variant they would
+  follow the visitor's system setting.
+
+**Verified**
+
+- `npm run check`; each page at 1440, 820, 390 and 340 px for overflow, missing
+  images and script errors; the menu, filters, pickers, animation pause and form
+  validation in a browser.
+
+**Open / Handoff**
+
+- No real message or comment was sent, so Firestore writes are not tested here.
+- The logo lives in `Wordmark.tsx`, `public/favicon.svg`,
+  `public/apple-touch-icon.png`, the last scene of `heroScenes.ts` and
+  `public/assets/og-image.jpg` (rebuilt in the new look).
+
 ## 2026-12-29 - Claude Code (transit lakehouse poster)
 
 **Branch:** `claude/transit-poster-1229`

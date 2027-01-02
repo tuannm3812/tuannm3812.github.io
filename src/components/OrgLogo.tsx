@@ -1,32 +1,16 @@
 import { ORG_LOGOS, logoMask } from '../data/orgLogos';
 
-export default function OrgLogo({
-  id,
-  size = 40,
-  framed = true,
-}: {
-  id?: string;
-  size?: number;
-  /** Unframed logos sit straight on the page (Experience rail); framed ones sit on images. */
-  framed?: boolean;
-}) {
+/** An employer or university logo, painted in brand blue so they read as one set. */
+export default function OrgLogo({ id, size = 44 }: { id?: string; size?: number }) {
   const logo = id ? ORG_LOGOS[id] : undefined;
   if (!id || !logo) return null;
-  const pad = framed ? Math.round(size * (logo.inset ?? 0.18)) : 0;
-  const mask = `url(${logoMask(id)}) center / contain no-repeat`;
+  const mask = `url(${logoMask(id)}) left center / contain no-repeat`;
   return (
     <span
       role="img"
       aria-label={`${logo.name} logo`}
-      title={logo.name}
-      className={`inline-flex shrink-0 ${framed ? 'rounded-[22%] bg-blue-50 ring-1 ring-brand/15 dark:bg-slate-900 dark:ring-sky-300/20' : ''}`}
-      style={{ width: size, height: size, padding: pad }}
-    >
-      <span
-        aria-hidden="true"
-        className="h-full w-full bg-brand dark:bg-sky-300"
-        style={{ mask, WebkitMask: mask }}
-      />
-    </span>
+      className="block flex-none bg-brand"
+      style={{ width: size, height: size, mask, WebkitMask: mask }}
+    />
   );
 }

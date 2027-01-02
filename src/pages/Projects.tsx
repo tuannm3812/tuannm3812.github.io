@@ -1,260 +1,395 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, X } from 'lucide-react';
-import { cn } from '../lib/utils';
-import ShowcaseCard from '../components/ShowcaseCard';
-import ProjectIndex from '../components/ProjectIndex';
-import SectionHeading from '../components/SectionHeading';
-import {
-  ORIGIN_SECTIONS,
-  getPlaygroundEpisode,
-  getPortfolioProjects,
-  groupProjectsByOrigin,
-  splitFlagshipProjects,
-} from '../lib/projects';
-import type { ProjectOrigin } from '../data/projectOrigin';
+import BandHead from '../components/BandHead';
+import KeyTerms from '../components/KeyTerms';
+import Segmented from '../components/Segmented';
+import { RetryLoopDrawing } from '../components/artwork/drawings';
+import PosterViewer from '../components/PosterViewer';
+import { selectedWork, type SelectedWork } from '../data/selectedWork';
+import { FILTER_GROUPS, TAG_GROUPS, type TagGroup } from '../data/tagVocabulary';
 import type { Project } from '../data/resume';
 import { getProjectCard } from '../lib/projectCards';
-import { FILTER_GROUPS, TAG_GROUPS, type TagGroup } from '../data/tagVocabulary';
-import TagChip from '../components/TagChip';
-import SelectedWorkGallery from '../components/SelectedWorkGallery';
-import { selectedWork } from '../data/selectedWork';
+import { LIST_ORIGINS, getProjectPageGroups, type ListOrigin } from '../lib/projectPage';
 
-// The unfiltered grid runs to ~40 cards of equal visual weight, which buries the
-// strongest work. With no filter applied, every 3-star project in
-// projectPriority.ts leads as "Selected work", then the rest are grouped by
-// origin (projectOrigin.ts) so self-initiated work reads before set coursework.
-// Each group shows a short preview; any active filter falls back to one grid.
-// Kaggle, other and coursework render as one-line index rows; Selected Work and
-// hackathons use poster cards. Since the clean redesign (13 Dec) the poster
-// gallery leads the unfiltered page, and cards skip projects it already shows.
-const GALLERY_TITLES = new Set(selectedWork.map((w) => w.title));
-const CARD_GRID = 'grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3';
-const INDEX_ORIGINS = new Set<ProjectOrigin>(['kaggle', 'other', 'coursework']);
-const SECTION_PREVIEW_COUNT: Record<ProjectOrigin, number> = {
-  personal: 6,
-  hackathon: 6,
-  kaggle: 6,
-  other: 8,
-  coursework: 8,
+const { building, hackathons, list } = getProjectPageGroups();
+
+const ORIGIN_OPTIONS: { id: 'all' | ListOrigin; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...LIST_ORIGINS,
+];
+const SKILL_OPTIONS: { id: 'all' | TagGroup; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...FILTER_GROUPS.map((id) => ({ id, label: TAG_GROUPS[id].label })),
+];
+const PREVIEW_ROWS = 8;
+
+const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const inWords = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
+/** Hackathon builds that are not in Selected work. Pocket Dojo has no poster, so it is drawn. */
+const HACKATHON_IMAGES: Record<string, { src: string; alt: string }> = {
+  'Half-time Briefing': {
+    src: '/assets/posters/halftime-thumb.webp',
+    alt: 'Half-time Briefing summary page',
+  },
+  'Smart Intersection Concept': {
+    src: '/assets/posters/techfest-thumb.webp',
+    alt: 'Title slide of the Smart Intersection deck',
+  },
 };
 
-function PlaygroundTable({ episodes }: { episodes: Project[] }) {
+function demoLabel(href: string) {
+  if (href.endsWith('-deck.pdf')) return 'Deck';
+  return href.startsWith('/assets/posters/') ? 'Poster' : 'Live demo';
+}
+
+function WorkLinks({ work }: { work: SelectedWork }) {
+  const links = [
+    [work.poster, 'Full poster'],
+    [work.demo, 'Live demo'],
+    [work.code, 'Code'],
+  ] as const;
   return (
-    <div className="overflow-hidden border-y border-slate-200 dark:border-slate-800">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 px-1 py-4 dark:border-slate-800">
-        <h3 className="text-base font-bold tracking-tight">Kaggle Playground Series, Season 6</h3>
-        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-          {episodes.length} monthly tabular competitions
-        </span>
-      </div>
-      <ol className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
-        {episodes.map((project) => (
-          <li key={project.title}>
+    <div className="card-links">
+      {links.map(
+        ([href, label]) =>
+          href && (
             <a
-              href={project.github}
+              key={label}
+              href={href}
               target="_blank"
               rel="noreferrer"
-              className="group grid grid-cols-[4rem_1fr_auto] items-baseline gap-x-4 px-1 py-3 text-sm transition-colors hover:text-brand"
+              className="link"
+              aria-label={`${label}: ${work.title}`}
             >
-              <span className="text-xs font-bold tabular-nums text-brand dark:text-sky-300">
-                {getPlaygroundEpisode(project.title)}
-              </span>
-              <span className="min-w-0">
-                <span className="font-semibold group-hover:text-brand">
-                  {getProjectCard(project).title}
-                </span>
-                <span className="ml-3 hidden gap-1 align-middle md:inline-flex">
-                  {getProjectCard(project)
-                    .tags.slice(0, 2)
-                    .map((tag) => (
-                      <TagChip key={tag} tag={tag} size="xs" />
-                    ))}
-                </span>
-              </span>
-              <ArrowUpRight
-                size={14}
-                className="text-slate-400 group-hover:text-brand"
-                aria-hidden="true"
-              />
+              {label}
             </a>
-          </li>
-        ))}
-      </ol>
+          ),
+      )}
     </div>
   );
 }
 
-export default function Projects() {
-  const projects = getPortfolioProjects();
-
-  // The filter offers the card groups from tagVocabulary.ts, so it matches the
-  // card labels and tag colours.
-  const categories: ('All' | TagGroup)[] = ['All', ...FILTER_GROUPS];
-  const [activeCategory, setActiveCategory] = useState<'All' | TagGroup>('All');
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState<Set<ProjectOrigin>>(new Set());
-  const expand = (origin: ProjectOrigin) => setExpanded((current) => new Set(current).add(origin));
-
-  const handleCategoryChange = (category: 'All' | TagGroup) => {
-    setActiveCategory(category);
-    setSelectedTag(null);
-  };
-
-  const filteredProjects = projects.filter((project) => {
-    const card = getProjectCard(project);
-    const matchesCategory = activeCategory === 'All' || card.group === activeCategory;
-    const matchesTag = !selectedTag || card.tags.includes(selectedTag);
-    return matchesCategory && matchesTag;
-  });
-
-  const isFiltered = activeCategory !== 'All' || Boolean(selectedTag);
-  const { flagship, archive } = splitFlagshipProjects(filteredProjects);
-  const inGallery = (project: Project) => GALLERY_TITLES.has(getProjectCard(project).title);
-  const featuredProjects = isFiltered ? [] : flagship.filter((p) => !inGallery(p));
-  const { groups, playground } = groupProjectsByOrigin(archive);
-  // One leftover self-initiated card (the rest are Selected Work) is not worth a
-  // section of its own, so it joins Other Projects.
-  const personal = groups.get('personal') ?? [];
-  if (personal.length === 1) {
-    groups.set('other', [...personal, ...(groups.get('other') ?? [])]);
-    groups.delete('personal');
-  }
-
+function WorkCredit({ credit }: Pick<SelectedWork, 'credit'>) {
+  if (!credit) return null;
   return (
-    <div className="space-y-12 pb-24">
-      <div className="max-w-3xl space-y-6 pt-16 md:pt-20">
-        <h1 className="page-title">
-          Everything <span className="hand-underline">I've built.</span>
-        </h1>
-        <p className="lede">
-          AI agents, ML models, data pipelines and competition work. My own projects come first.
-        </p>
-      </div>
+    <p className="small mt-3">
+      {credit.text}{' '}
+      {credit.links.map((link, i) => (
+        <span key={link.href}>
+          {i > 0 && ', '}
+          <a href={link.href} target="_blank" rel="noreferrer" className="link">
+            {link.label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
 
-      <div className="flex flex-col gap-4">
-        <div className="scroll-fade-x -mx-4 flex overflow-x-auto px-4 pb-2 pr-12 scrollbar-none md:mx-0 md:px-0">
-          <div className="flex gap-1">
-            {categories.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  onClick={() => handleCategoryChange(category)}
-                  className="relative cursor-pointer select-none whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                  style={{ WebkitTapHighlightColor: 'transparent' }}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-project-pill"
-                      className="absolute inset-0 rounded-full bg-[#1f1f1f] dark:bg-white"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span
-                    className={cn(
-                      'relative z-10 transition-colors duration-200',
-                      isActive
-                        ? 'text-white dark:text-slate-950'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white',
-                    )}
-                  >
-                    {category === 'All' ? 'All' : TAG_GROUPS[category].label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+function WorkFacts({ work }: { work: SelectedWork }) {
+  const facts = [
+    ['Question', work.question],
+    ['Built', work.built],
+    ['Result', work.answer],
+    ['Not yet', work.limit],
+  ];
+  return (
+    <dl className="facts">
+      {facts.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>
+            <KeyTerms text={text} />
+          </dd>
         </div>
+      ))}
+    </dl>
+  );
+}
 
-        {selectedTag && (
-          <motion.div
-            initial={{ opacity: 0, y: -5 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2 text-xs font-medium"
-          >
-            <span className="text-slate-500">Showing projects tagged</span>
-            <TagChip tag={selectedTag} />
-            <button
-              onClick={() => setSelectedTag(null)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
-              aria-label="Clear tag filter"
-            >
-              <X size={12} />
-              Clear
-            </button>
-          </motion.div>
+/** One project: its poster, and the finding as the heading. */
+function Work({ work, onOpen }: { work: SelectedWork; onOpen: () => void }) {
+  return (
+    <article id={work.id} className="work">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="poster"
+        aria-label={`Open the ${work.title} poster at full size`}
+      >
+        <img
+          src={work.thumb}
+          srcSet={`${work.thumb} 1200w, ${work.thumb.replace('-thumb', '-large')} 1600w`}
+          sizes="(max-width: 900px) 92vw, 760px"
+          alt={work.alt}
+          width={1200}
+          height={848}
+          loading="lazy"
+        />
+      </button>
+      <div>
+        <p className="work-name">
+          <b>{work.title}</b>
+          <span>{work.label}</span>
+        </p>
+        <h3>{work.subtitle}</h3>
+        <WorkFacts work={work} />
+        <p className="small mt-3">
+          My role: {work.role}. {work.stack.join(', ')}
+        </p>
+        <WorkLinks work={work} />
+        <WorkCredit credit={work.credit} />
+      </div>
+    </article>
+  );
+}
+
+/** Posters moving slowly across the opening band. Each one jumps to its project.
+ *  The second copy only closes the loop, so it is hidden from screen readers. */
+function PosterStrip() {
+  const posters = (copy: boolean) => (
+    <div className="strip-set" aria-hidden={copy || undefined}>
+      {selectedWork.map((work) => (
+        <a key={work.id} href={`#${work.id}`} tabIndex={copy ? -1 : undefined}>
+          <img src={work.thumb} alt="" width={1200} height={848} />
+          <span>{work.title}</span>
+        </a>
+      ))}
+    </div>
+  );
+  return (
+    <nav className="strip" aria-label="Selected work">
+      <div className="strip-track">
+        {posters(false)}
+        {posters(true)}
+      </div>
+    </nav>
+  );
+}
+
+function HackathonCard({ project }: { project: Project }) {
+  const card = getProjectCard(project);
+  const image = HACKATHON_IMAGES[card.title];
+  return (
+    <li className="card">
+      {card.title === 'Pocket Dojo' && <RetryLoopDrawing />}
+      {image && (
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={1200}
+          height={848}
+          loading="lazy"
+          className="card-media"
+        />
+      )}
+      <h3>{card.title}</h3>
+      <p className="mt-1.5">{card.description}</p>
+      <div className="card-links">
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noreferrer" className="link">
+            {demoLabel(project.demo)}
+          </a>
+        )}
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noreferrer" className="link">
+            Code
+          </a>
         )}
       </div>
+    </li>
+  );
+}
 
-      {!isFiltered && <SelectedWorkGallery />}
+function ListRow({ project }: { project: Project }) {
+  const card = getProjectCard(project);
+  const href = project.github ?? project.demo;
+  const body = (
+    <>
+      <h3>{card.title}</h3>
+      <span className="text-soft">{card.description}</span>
+      <span className="small">{card.tags.join(', ')}</span>
+    </>
+  );
+  return (
+    <li>
+      {href ? (
+        <a href={href} target="_blank" rel="noreferrer" className="row">
+          {body}
+        </a>
+      ) : (
+        <div className="row">{body}</div>
+      )}
+    </li>
+  );
+}
 
-      {featuredProjects.length > 0 && (
-        <section className="space-y-8 pt-6" aria-labelledby="also-selected">
-          <SectionHeading id="also-selected" title="Also selected" />
-          <div className={CARD_GRID}>
-            {featuredProjects.map((project) => (
-              <ShowcaseCard key={project.title} project={project} onTagClick={setSelectedTag} />
-            ))}
+export default function Projects() {
+  const [origin, setOrigin] = useState<'all' | ListOrigin>('all');
+  const [skill, setSkill] = useState<'all' | TagGroup>('all');
+  const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState<SelectedWork | null>(null);
+
+  const matches = list.filter(
+    (item) =>
+      (origin === 'all' || item.origin === origin) &&
+      (skill === 'all' || getProjectCard(item.project).group === skill),
+  );
+  const rows = showAll ? matches : matches.slice(0, PREVIEW_ROWS);
+  const openOrigin = (id: ListOrigin) => {
+    setOrigin(id);
+    setSkill('all');
+    setShowAll(false);
+  };
+  const count = (id: ListOrigin) => list.filter((item) => item.origin === id).length;
+
+  return (
+    <>
+      <header className="hero">
+        <div className="hero-text">
+          <h1>
+            Work you can <span className="hand">check.</span>
+          </h1>
+          <div>
+            <p className="lead">
+              {inWords(selectedWork.length)} projects in AI agents, machine learning and data
+              engineering. Each one starts with a question and shows what the evidence says, even
+              when the answer is no.
+            </p>
+            <p className="band-deep mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <a href="#hackathons" className="link">
+                {hackathons.length} more hackathon builds
+              </a>
+              {LIST_ORIGINS.map(({ id }) => (
+                <a key={id} href="#more" className="link" onClick={() => openOrigin(id)}>
+                  {count(id)} {{ kaggle: 'Kaggle', other: 'other', coursework: 'coursework' }[id]}{' '}
+                  projects
+                </a>
+              ))}
+            </p>
+          </div>
+        </div>
+        <PosterStrip />
+      </header>
+
+      <section id="work" className="band" aria-labelledby="work-heading">
+        <BandHead
+          id="work-heading"
+          kicker="Selected work"
+          title="One question each, answered on one poster"
+        >
+          Each poster comes with a short version. <mark>Click a poster</mark> to open it at full
+          size and zoom in.
+        </BandHead>
+        <div>
+          {selectedWork.map((work) => (
+            <Work key={work.id} work={work} onOpen={() => setOpen(work)} />
+          ))}
+        </div>
+      </section>
+      {open && <PosterViewer work={open} onClose={() => setOpen(null)} />}
+
+      {building && (
+        <section className="band band-light" aria-labelledby="building-heading">
+          <div className="split">
+            <div>
+              <p className="kicker">Building now</p>
+              <h2 id="building-heading">Dinksight reads a pickleball match from video</h2>
+              <p className="lead mt-5">
+                {getProjectCard(building).description} Ball tracking and the bounce check are still
+                being built.
+              </p>
+              <a
+                href="/assets/posters/dinksight.jpg"
+                target="_blank"
+                rel="noreferrer"
+                className="btn mt-6"
+              >
+                Open the poster
+              </a>
+            </div>
+            <img
+              src="/assets/posters/dinksight-thumb.webp"
+              alt="Dinksight poster: your doubles match, turned into insights"
+              width={1200}
+              height={848}
+              loading="lazy"
+              className="w-full rounded-[20px]"
+            />
           </div>
         </section>
       )}
 
-      {isFiltered ? (
-        <section className="space-y-4">
-          <motion.div layout className={CARD_GRID}>
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <ShowcaseCard key={project.title} project={project} onTagClick={setSelectedTag} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </section>
-      ) : (
-        ORIGIN_SECTIONS.map(({ origin, title }) => {
-          const sectionProjects = (groups.get(origin) ?? []).filter((p) => !inGallery(p));
-          const extra = origin === 'kaggle' ? playground : [];
-          if (sectionProjects.length + extra.length === 0) return null;
-          const asIndex = INDEX_ORIGINS.has(origin);
-          const isCollapsed =
-            !expanded.has(origin) &&
-            sectionProjects.length + extra.length > SECTION_PREVIEW_COUNT[origin];
-          const shown = isCollapsed
-            ? sectionProjects.slice(0, SECTION_PREVIEW_COUNT[origin])
-            : sectionProjects;
-          return (
-            <section key={origin} className="space-y-10 pt-16" aria-labelledby={`origin-${origin}`}>
-              <SectionHeading
-                id={`origin-${origin}`}
-                title={title}
-                aside={sectionProjects.length + extra.length}
-              />
-              {shown.length > 0 &&
-                (asIndex ? (
-                  <ProjectIndex projects={shown} />
-                ) : (
-                  <div className={CARD_GRID}>
-                    {shown.map((project) => (
-                      <ShowcaseCard
-                        key={project.title}
-                        project={project}
-                        onTagClick={setSelectedTag}
-                      />
-                    ))}
-                  </div>
-                ))}
-              {isCollapsed && (
-                <div className="flex justify-center">
-                  <button type="button" onClick={() => expand(origin)} className="btn-secondary">
-                    Show all {sectionProjects.length + extra.length} in {title}
-                  </button>
-                </div>
-              )}
-              {extra.length > 0 && !isCollapsed && <PlaygroundTable episodes={extra} />}
-            </section>
-          );
-        })
-      )}
-    </div>
+      <section id="hackathons" className="band band-pale" aria-labelledby="hackathons-heading">
+        <BandHead
+          id="hackathons-heading"
+          kicker="Hackathons"
+          title={`${inWords(hackathons.length)} more builds from hackathons and events`}
+        >
+          FarmLens and Kiva Loan Funding Speed also began at hackathon events. They are in{' '}
+          <a href="#work" className="link">
+            selected work
+          </a>
+          .
+        </BandHead>
+        <ul className="cards">
+          {hackathons.map((project) => (
+            <HackathonCard key={project.title} project={project} />
+          ))}
+        </ul>
+      </section>
+
+      <section id="more" className="band" aria-labelledby="more-heading">
+        <BandHead
+          id="more-heading"
+          kicker="Everything else"
+          title={`${list.length} more, in one list you can filter`}
+        >
+          Kaggle competitions, other projects and coursework. Each row opens its{' '}
+          <mark>code on GitHub</mark>.
+        </BandHead>
+        <div className="mb-6 flex flex-wrap gap-x-6 gap-y-3.5">
+          <div>
+            <p className="small mb-1.5">Where it comes from</p>
+            <Segmented
+              label="Where it comes from"
+              options={ORIGIN_OPTIONS}
+              value={origin}
+              onChange={(id) => {
+                setOrigin(id);
+                setShowAll(false);
+              }}
+            />
+          </div>
+          <div>
+            <p className="small mb-1.5">Kind of work</p>
+            <Segmented
+              label="Kind of work"
+              options={SKILL_OPTIONS}
+              value={skill}
+              onChange={(id) => {
+                setSkill(id);
+                setShowAll(false);
+              }}
+            />
+          </div>
+        </div>
+        <p className="mb-3 font-semibold" aria-live="polite">
+          {matches.length} {matches.length === 1 ? 'project' : 'projects'}
+        </p>
+        <ul className="rows">
+          {rows.map(({ project }) => (
+            <ListRow key={project.title} project={project} />
+          ))}
+        </ul>
+        {matches.length > rows.length && (
+          <div className="mt-6">
+            <button type="button" className="btn btn-quiet" onClick={() => setShowAll(true)}>
+              Show all {matches.length}
+            </button>
+          </div>
+        )}
+      </section>
+    </>
   );
 }

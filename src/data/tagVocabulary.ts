@@ -5,26 +5,21 @@
 
 export type TagGroup = 'ai' | 'ml' | 'data' | 'analytics' | 'tools';
 
-export const TAG_GROUPS: Record<TagGroup, { label: string; chip: string }> = {
+export const TAG_GROUPS: Record<TagGroup, { label: string }> = {
   ai: {
     label: 'AI & Agents',
-    chip: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   },
   ml: {
     label: 'Machine Learning',
-    chip: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   },
   data: {
     label: 'Data Engineering',
-    chip: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   },
   analytics: {
     label: 'Analytics & Viz',
-    chip: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   },
   tools: {
     label: 'Tools',
-    chip: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   },
 };
 

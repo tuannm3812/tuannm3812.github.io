@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { selectedWork, splitKeyTerms } from './selectedWork';
 import { PROJECT_CARDS } from './projectCards';
@@ -18,6 +19,18 @@ describe('selectedWork copy rules', () => {
       expect(p.subtitle.split(/\s+/).length, p.id).toBeLessThanOrEqual(15);
       expect(p.stack.length, p.id).toBeGreaterThanOrEqual(3);
       expect(p.stack.length, p.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('has every poster file the page and its viewer use', () => {
+    for (const p of selectedWork) {
+      const files = [
+        p.thumb,
+        p.thumb.replace('-thumb', '-large'),
+        p.poster,
+        p.poster.replace(/\.pdf$/, '.jpg'),
+      ];
+      for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
     }
   });
 

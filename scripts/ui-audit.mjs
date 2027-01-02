@@ -17,6 +17,11 @@ export const RULES = [
       // Blog and Contact are lazy routes, so their imports stay off first paint.
       !/src[\\/](lib[\\/](firebase|reliability)|hooks[\\/]useBlogComments|pages[\\/](Blog|Contact)\.tsx)/.test(file),
   },
+  {
+    id: 'dark-mode',
+    message: 'the site is light only since 1 Jan 2027; a dark: class would follow the visitor\'s system setting',
+    test: (line) => /(^|[\s"'`])dark:[a-z[]/.test(line),
+  },
 ];
 
 // Lines that may break a rule on purpose carry `ui-audit-ignore: <rule-id>`.
