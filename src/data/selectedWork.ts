@@ -159,6 +159,26 @@ export const selectedWork: SelectedWork[] = [
     code: 'https://github.com/tuannm3812/ai-meal-planner',
   },
   {
+    id: 'dinksight',
+    group: 'product',
+    label: 'Computer Vision · Sports Analytics',
+    title: 'Dinksight',
+    subtitle: 'One camera can follow four players and a ball, but not call bounces',
+    role: 'Computer Vision Engineer',
+    thumb: '/assets/posters/dinksight-thumb.webp',
+    poster: '/assets/posters/dinksight.jpg',
+    alt: 'Poster: Your doubles match, turned into insights',
+    question: 'How much of a pickleball doubles match can [[one camera]] measure?',
+    built:
+      'A match review app that plays the video beside [[a court map]] with player paths, rallies, team spacing and landing spots.',
+    // Numbers from the repo README and case study, marked finished on 2 Jan 2027.
+    answer:
+      'It found [[103 of 104]] visible players in a club clip, and the ball within 10 pixels on [[802 of 887]] ball frames of a broadcast match.',
+    limit:
+      'Tested on short parts of two recordings. Finding bounces automatically was not reliable enough, so a person checks the landing spots.',
+    stack: ['Computer Vision', 'Dashboards', 'Python'],
+  },
+  {
     id: 'farmlens',
     group: 'event',
     label: 'Hackathon Build · Crop Suitability',

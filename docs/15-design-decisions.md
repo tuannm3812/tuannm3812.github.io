@@ -5,6 +5,14 @@ first. Each entry says what it supersedes. Rules live in
 [12](12-design-guideline.md) and [13](13-ui-patterns.md); this file records who
 decided and when.
 
+## 2 January 2027 — Dinksight is finished
+
+Mike finished Dinksight and asked for the site to match. It leaves the "Building
+now" band, which is removed, and joins Selected work as the ninth project, after
+AI Meal Planner. Its "Not yet" line says that automatic bounce finding missed
+its bar. The resume line changes from "Building" to "Built". Mike also merged
+the 1 January redesign ("ok merge"), including the poster-led Projects page.
+
 ## 1 January 2027 — New look from the results website format, no dark mode
 
 Mike asked to restyle the portfolio in the format of his own website guideline

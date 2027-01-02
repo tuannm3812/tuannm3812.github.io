@@ -268,7 +268,7 @@ export const resumeData: ResumeData = {
       impact: 'Pickleball doubles footage turned into court positions, movement and ball tracks',
       stack: ['Python', 'Computer Vision', 'Object Tracking', 'React'],
       points: [
-        'Building computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres, ball tracking and a bounce landing map in a React match dashboard.',
+        'Built computer vision for single-camera pickleball doubles footage: four-player tracking, court calibration in metres, ball tracking and a landing map of checked bounces in a React match dashboard.',
         'Found 103 of 104 visible players and kept 802 of 887 ball frames within 10 px, with court calibration accurate to a median 0.06 m near the camera.',
       ],
     },

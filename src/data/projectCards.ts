@@ -54,8 +54,8 @@ export const PROJECT_CARDS: Record<string, ProjectCardCopy> = {
       "Collects Sydney's live bus, train, metro, light rail and ferry feeds into a lakehouse.",
     tags: ['Lakehouse', 'Big Data', 'Python'],
   },
-  // Flagship (Mike, 21 Nov). Still being built (repo README, 27 Dec): ball tracking
-  // and the bounce check are open, ball speed not started. Private repo.
+  // Flagship (Mike, 21 Nov). Finished (repo README, 2 Jan 2027): automatic bounce
+  // finding was stopped and ball speed was not attempted. Private repo.
   Dinksight: {
     title: 'Dinksight',
     description:

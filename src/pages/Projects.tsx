@@ -10,7 +10,7 @@ import type { Project } from '../data/resume';
 import { getProjectCard } from '../lib/projectCards';
 import { LIST_ORIGINS, getProjectPageGroups, type ListOrigin } from '../lib/projectPage';
 
-const { building, hackathons, list } = getProjectPageGroups();
+const { hackathons, list } = getProjectPageGroups();
 
 const ORIGIN_OPTIONS: { id: 'all' | ListOrigin; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -288,37 +288,6 @@ export default function Projects() {
         </div>
       </section>
       {open && <PosterViewer work={open} onClose={() => setOpen(null)} />}
-
-      {building && (
-        <section className="band band-light" aria-labelledby="building-heading">
-          <div className="split">
-            <div>
-              <p className="kicker">Building now</p>
-              <h2 id="building-heading">Dinksight reads a pickleball match from video</h2>
-              <p className="lead mt-5">
-                {getProjectCard(building).description} Ball tracking and the bounce check are still
-                being built.
-              </p>
-              <a
-                href="/assets/posters/dinksight.jpg"
-                target="_blank"
-                rel="noreferrer"
-                className="btn mt-6"
-              >
-                Open the poster
-              </a>
-            </div>
-            <img
-              src="/assets/posters/dinksight-thumb.webp"
-              alt="Dinksight poster: your doubles match, turned into insights"
-              width={1200}
-              height={848}
-              loading="lazy"
-              className="w-full rounded-[20px]"
-            />
-          </div>
-        </section>
-      )}
 
       <section id="hackathons" className="band band-pale" aria-labelledby="hackathons-heading">
         <BandHead
