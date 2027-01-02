@@ -39,6 +39,26 @@ what should not be touched.
 - Follow-up, risk, or blocker for the next agent.
 ```
 
+## 2027-01-02 - Claude Code (Dinksight finished)
+
+**Branch:** `claude/project-thread-6r21ip`
+**Scope:** Dinksight moves from "Building now" to Selected work.
+
+**Changed**
+
+- `selectedWork.ts`: Dinksight entry, numbers from its README and case study.
+- `projectPage.ts`, `Projects.tsx`: the "Building now" band is removed.
+- `resume.ts`, `scripts/resume/resume.html` and the resume PDF: "Built", and
+  the landing map is described as checked bounces.
+
+**Verified**
+
+- `npm run check`; the page at four widths; the PDF compared with the old one.
+
+**Open / Handoff**
+
+- Mike's resume content file outside this repo still says "Building".
+
 ## 2027-01-01 - Claude Code (Projects page: posters first)
 
 **Branch:** `claude/project-thread-6r21ip`

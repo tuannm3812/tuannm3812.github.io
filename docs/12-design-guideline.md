@@ -109,7 +109,7 @@ Every project card and Home gallery entry follows these rules. The copy lives in
 any break.
 
 - **Where a project shows:** `src/lib/projectPage.ts` gives each one a single
-  place: Selected work, Building now, a hackathon card, or a row in the list.
+  place: Selected work, a hackathon card, or a row in the list.
   A row has title, description and tags.
 - **Label:** `Type of Work · Origin`, built from the first tag's group and
   `projectOrigin.ts` ("Machine Learning · Hackathon").

@@ -12,21 +12,15 @@ export const LIST_ORIGINS: { id: ListOrigin; label: string }[] = [
   { id: 'coursework', label: 'Coursework' },
 ];
 
-/** The flagship project that has its own "Building now" band. */
-const BUILDING = 'Dinksight';
-
 /**
  * Sorts every project into one place on the Projects page: Selected work, the
- * "Building now" band, the hackathon cards or the filterable list. Self-initiated
- * work without a place above joins "Other projects", so nothing is dropped.
+ * hackathon cards or the filterable list. Self-initiated work without a place
+ * above joins "Other projects", so nothing is dropped.
  */
 export function getProjectPageGroups() {
   const all = getPortfolioProjects();
   const selected = new Set(selectedWork.map((work) => work.title));
-  const building = all.find((project) => project.title === BUILDING);
-  const rest = all.filter(
-    (project) => project !== building && !selected.has(getProjectCard(project).title),
-  );
+  const rest = all.filter((project) => !selected.has(getProjectCard(project).title));
   const { groups, playground } = groupProjectsByOrigin(rest);
   const byOrigin: Record<ListOrigin, Project[]> = {
     kaggle: [...groups.get('kaggle')!, ...playground],
@@ -35,7 +29,6 @@ export function getProjectPageGroups() {
   };
   return {
     all,
-    building,
     hackathons: groups.get('hackathon')!,
     list: LIST_ORIGINS.flatMap(({ id }) =>
       byOrigin[id].map((project) => ({ origin: id, project })),
